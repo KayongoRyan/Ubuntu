@@ -208,18 +208,22 @@ export default function Home() {
         <div className="mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:relative lg:h-[639px] lg:px-0">
           {featured.map((stay, index) => {
             const position = stayCardPositions[index];
+            const shortName = stay.name.split(" ")[0];
             return (
               <Link
                 key={stay.id}
                 to={`/stays/${stay.slug}`}
                 className={`group block lg:absolute lg:top-0 lg:h-full lg:w-[30.14%] ${position.left}`}
               >
-                <h2 className="display-title text-[clamp(1.7rem,2.8vw,2.5rem)] text-pine lg:absolute lg:left-[12.7%] lg:top-[12.2%] lg:z-10 lg:h-[68px] lg:w-[74.4%] lg:text-center lg:text-[30px] lg:leading-[1.1]">
-                  {stay.name}
+                <h2
+                  aria-label={stay.name}
+                  className="display-title text-[clamp(1.7rem,2.8vw,2.5rem)] text-pine lg:absolute lg:left-[12.7%] lg:top-[12.2%] lg:z-10 lg:h-[68px] lg:w-[74.4%] lg:text-center lg:text-[40px] lg:font-normal lg:leading-[49px]"
+                >
+                  {shortName}
                 </h2>
 
                 <div
-                  className={`mt-6 overflow-hidden lg:absolute lg:left-0 lg:z-0 lg:mt-0 lg:h-[66.2%] lg:w-full ${position.imageTop}`}
+                  className={`relative mt-6 overflow-hidden lg:absolute lg:left-0 lg:z-0 lg:mt-0 lg:h-[66.2%] lg:w-full ${position.imageTop}`}
                 >
                   <img
                     src={stay.image}
@@ -227,9 +231,13 @@ export default function Home() {
                     loading="lazy"
                     className="aspect-[434/423] w-full object-cover transition duration-700 group-hover:scale-105 lg:h-full"
                   />
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 bg-pine/20"
+                  />
                 </div>
 
-                <span className="outline-btn mt-7 border-forest/70 text-forest group-hover:bg-forest group-hover:text-cream lg:absolute lg:left-[25.6%] lg:top-[78.6%] lg:mt-0 lg:h-[68px] lg:w-[48.8%] lg:py-0">
+                <span className="outline-btn mt-7 border-forest/70 text-forest group-hover:bg-forest group-hover:text-cream lg:absolute lg:left-[25.6%] lg:top-[78.6%] lg:mt-0 lg:h-[68px] lg:w-[48.8%] lg:rounded-[10px] lg:border-cream lg:py-0 lg:text-[18.7px] lg:font-medium lg:tracking-[0.02em] lg:text-cream lg:group-hover:bg-cream lg:group-hover:text-forest">
                   Learn more
                 </span>
               </Link>
