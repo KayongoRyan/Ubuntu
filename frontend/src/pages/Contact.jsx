@@ -14,24 +14,21 @@ import { useDocumentTitle } from "../lib/useDocumentTitle.js";
 
 const faqs = [
   {
-    question: "How do I book a stay?",
+    question: "Payment schedule",
     answer:
-      "Find a place you love, choose your dates and send a request. We confirm availability within 24 hours, then share secure payment details. No booking fee, no mark-up.",
+      "50% of the total amount is due at time of reservation. The remaining amount is to be paid 1 day(s) before arrival.",
   },
   {
-    question: "Can I change or cancel my booking?",
-    answer:
-      "Most stays offer free cancellation up to 48 hours before check-in. The exact policy is shown on each stay page and repeated in your confirmation.",
+    question: "Cancellation Policy",
+    answer: "All paid prepayments are non-refundable.",
   },
   {
-    question: "Do you work with hosts?",
-    answer:
-      "Always. If you have a lodge, villa, riad or a spare courtyard house worth sharing, write to hosting@ubuntustays.com with a few photos and a little about the place.",
+    question: "Security deposit",
+    answer: "No security deposit is due.",
   },
   {
-    question: "Is my payment secure?",
-    answer:
-      "This is currently a frontend demo, so no payments are processed yet. The production flow will use a reputable payment provider with 3D Secure.",
+    question: "Check-in / Check-out",
+    answer: "Check-in 03:00 PM — Check-out 11:00 AM.",
   },
 ];
 
@@ -58,9 +55,9 @@ export default function Contact() {
   return (
     <>
       <PageHeader
-        eyebrow="Say hello"
-        title="Tell us where you're going."
-        description="A question about a stay, a special request, or an idea for the collection — a real person will read it."
+        eyebrow="Contact"
+        title="Contact us"
+        description="Email: ubunturesidenceltd@gmail.com · Phone: +250783833360 · Website: ubunturesidencerwanda.com"
       />
 
       <section className="py-16 sm:py-20">
@@ -75,8 +72,7 @@ export default function Contact() {
                   Message received, {form.name.trim().split(/\s+/)[0]}.
                 </h2>
                 <p className="mt-3 max-w-md text-sm leading-relaxed text-forest/55">
-                  Thanks for writing. We usually reply within one working day.
-                  If it's urgent, email us at hello@ubuntustays.com.
+                  Thanks for writing. Our home is your home. Feel free, feel at peace, and truly feel at home.
                 </p>
                 <div className="mt-8 flex flex-wrap gap-3">
                   <button
@@ -112,7 +108,7 @@ export default function Contact() {
                         htmlFor="contact-name"
                         className="text-xs font-semibold text-forest/65"
                       >
-                        Your name *
+                        Name *
                       </label>
                       <input
                         id="contact-name"
@@ -191,10 +187,10 @@ export default function Contact() {
 
                   <div className="flex flex-wrap items-center justify-between gap-4">
                     <p className="text-xs text-forest/40">
-                      We usually reply within one working day.
+                      Email: ubunturesidenceltd@gmail.com
                     </p>
                     <button type="submit" className="btn btn-primary">
-                      Send message
+                      Send
                       <ArrowRight size={16} />
                     </button>
                   </div>
@@ -208,24 +204,25 @@ export default function Contact() {
               {
                 icon: Mail,
                 title: "Email",
-                lines: ["hello@ubuntustays.com"],
-                href: "mailto:hello@ubuntustays.com",
+                lines: ["ubunturesidenceltd@gmail.com"],
+                href: "mailto:ubunturesidenceltd@gmail.com",
               },
               {
                 icon: MessageCircle,
-                title: "Hosting enquiries",
-                lines: ["hosting@ubuntustays.com"],
-                href: "mailto:hosting@ubuntustays.com",
+                title: "Phone",
+                lines: ["+250783833360"],
+                href: "tel:+250783833360",
               },
               {
                 icon: MapPin,
                 title: "Find us",
-                lines: ["Westlands, Nairobi, Kenya"],
+                lines: ["Musanze, Rwanda."],
               },
               {
                 icon: Clock,
-                title: "Office hours",
-                lines: ["Mon–Fri · 8am–6pm EAT"],
+                title: "Website",
+                lines: ["ubunturesidencerwanda.com"],
+                href: "https://ubunturesidencerwanda.com/",
               },
             ].map(({ icon: Icon, title, lines, href }) => (
               <div
@@ -259,16 +256,15 @@ export default function Contact() {
             ))}
 
             <div className="rounded-[1.3rem] bg-forest p-6 text-cream">
-              <p className="font-display text-xl">Have a place worth sharing?</p>
+              <p className="font-display text-xl">About host</p>
               <p className="mt-2 text-sm leading-relaxed text-cream/55">
-                We're always looking for small, characterful stays with hosts
-                who care.
+                Ubuntu management
               </p>
               <a
-                href="mailto:hosting@ubuntustays.com"
+                href="mailto:ubunturesidenceltd@gmail.com"
                 className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-gold transition hover:text-cream"
               >
-                Become a host
+                Contact us
                 <ArrowRight size={15} />
               </a>
             </div>
@@ -278,8 +274,8 @@ export default function Contact() {
 
       <section className="border-t border-line bg-sand/40 py-16 sm:py-20">
         <div className="container-page max-w-3xl">
-          <p className="eyebrow">Before you write</p>
-          <h2 className="mt-3 text-3xl sm:text-4xl">A few quick answers</h2>
+          <p className="eyebrow">Policy and notes</p>
+          <h2 className="mt-3 text-3xl sm:text-4xl">Standard price</h2>
           <div className="mt-8 divide-y divide-line border-y border-line">
             {faqs.map((faq) => (
               <details key={faq.question} className="group py-5">

@@ -13,7 +13,7 @@ import {
 import { Link } from "react-router-dom";
 import MusanzeMap from "../components/MusanzeMap.jsx";
 import Reveal from "../components/Reveal.jsx";
-import { destinations, stays } from "../data/stays.js";
+import { stays } from "../data/stays.js";
 import { useDocumentTitle } from "../lib/useDocumentTitle.js";
 
 const heroImage =
@@ -49,43 +49,52 @@ const natureImages = [
 const stayCardOffsets = ["lg:mt-[39px]", "lg:mt-0", "lg:mt-[39px]"];
 
 const amenities = [
-  { icon: Waves, label: "Private pool" },
-  { icon: Flame, label: "Fire pit" },
-  { icon: BedDouble, label: "Luxury king bed" },
-  { icon: ShowerHead, label: "Outdoor shower" },
-  { icon: Sparkles, label: "Daily housekeeping" },
+  { icon: Waves, label: "Hot tub" },
+  { icon: Flame, label: "Fireplace" },
+  { icon: BedDouble, label: "4 king bed" },
+  { icon: ShowerHead, label: "7 bath" },
+  { icon: Sparkles, label: "Chef" },
+];
+
+const locationHighlights = [
+  "Mountain",
+  "River",
+  "Rural",
+  "Village",
+  "Gated community",
+  "Private garden",
 ];
 
 const testimonials = [
   {
     quote:
-      "We came for two nights and stayed for five. The team knew every trail — and exactly when to leave us alone.",
-    name: "Amina K.",
-    stay: "Mara River Lodge",
+      "Our home is your home. Feel free, feel at peace, and truly feel at home.",
+    name: "Ubuntu Residence",
+    stay: "Musanze, Rwanda",
   },
   {
     quote:
-      "The kind of place where breakfast turns into lunch and nobody minds. Our villa felt like it had been waiting for us.",
-    name: "Daniel & Wanjiru",
-    stay: "Swahili Sands Villa",
+      "Experience holistic living, personalized service, and the authentic spirit of “Ubuntu” — a stay where cultural warmth meets contemporary ease...",
+    name: "Ubuntu Residence",
+    stay: "Musanze, Rwanda",
   },
   {
     quote:
-      "I've stayed in a lot of city hotels. This one got the small things right — the light, the coffee, the quiet.",
-    name: "Thandi M.",
-    stay: "Table Mountain Retreat",
+      "Perfect for families, friends & professionals seeking serenity, modern comfort, & cultural warmth near Volcanoes.",
+    name: "Ubuntu Residence",
+    stay: "Musanze, Rwanda",
   },
   {
     quote:
-      "Our host sent a dinner recommendation that turned into the best evening of the trip. That's the difference here.",
-    name: "Colin R.",
-    stay: "The Arusha House",
+      "Nestled in Musanze, Rwanda, Ubuntu Residence is a spacious 4BR sanctuary.",
+    name: "Ubuntu Residence",
+    stay: "Musanze, Rwanda",
   },
   {
     quote:
-      "Quiet, beautiful and completely unhurried. We have already picked our next stay from the same collection.",
-    name: "Leila & Tom",
-    stay: "Stone Town Loft",
+      "Ubuntu Residence values serenity, spaciousness, and holistic living.",
+    name: "Ubuntu Residence",
+    stay: "Musanze, Rwanda",
   },
 ];
 
@@ -123,7 +132,7 @@ const reelVideoSources = [
 ];
 
 function Marquee() {
-  const line = "LOVED BY TRAVELLERS ↟ HUNDREDS OF 5-STAR REVIEWS ↟ ";
+  const line = "SERENITY ↟ SPACIOUSNESS ↟ HOLISTIC LIVING ↟ ";
   return (
     <div className="overflow-hidden bg-clay py-2 text-cream" aria-hidden="true">
       <div className="marquee-track whitespace-nowrap text-[11px] font-medium uppercase tracking-[0.22em]">
@@ -190,7 +199,7 @@ function ReelVideoCard({ reel }) {
 }
 
 export default function Home() {
-  useDocumentTitle("Handpicked stays across Africa");
+  useDocumentTitle("Luxury 4BR Chalet in Musanze | Ubuntu Residence");
 
   const featured = stays.filter((stay) => stay.featured).slice(0, 3);
   const reelVideos = stays.slice(0, 6).map((stay, index) => ({
@@ -214,20 +223,20 @@ export default function Home() {
 
         <div className="container-page relative z-10 flex flex-col items-center py-28 text-center text-cream sm:py-32">
           <h1 className="display-title max-w-[1120px] text-[clamp(2.6rem,6.2vw,4.6rem)]">
-            Stay somewhere worth writing home about
+            Ikaze - Welcome
           </h1>
-          <p className="mt-7 max-w-[900px] text-[clamp(1rem,2.3vw,2.1rem)] font-light uppercase leading-snug tracking-[0.01em]">
-            Handpicked lodges, villas and city hideaways across Africa
+          <p className="mt-7 max-w-[900px] text-[clamp(1rem,2.3vw,2.1rem)] font-light leading-snug tracking-[0.01em]">
+            Experience the majesty of Musanze with an exclusive stay at Ubuntu Residence.
           </p>
           <Link to="/stays" className="outline-btn mt-10 border-cream/80 text-cream hover:bg-cream hover:text-forest">
-            Book your stay
+            Book Now
           </Link>
-          <div className="mt-10 flex flex-wrap items-center justify-center gap-x-7 gap-y-2 text-[10px] font-medium uppercase tracking-[0.18em] text-cream/65">
+          <div className="mt-10 flex flex-wrap items-center justify-center gap-x-7 gap-y-2 text-[10px] font-bold uppercase tracking-[0.18em] text-cream/65">
             <span className="inline-flex items-center gap-2">
-              <Star size={12} className="fill-gold text-gold" /> 4.9 average rating
+              <Star size={12} className="fill-gold text-gold" /> 8 Guests
             </span>
-            <span>9 destinations</span>
-            <span>One considered collection</span>
+            <span>4 Bedrooms</span>
+            <span>7 Bathrooms</span>
           </div>
         </div>
       </section>
@@ -238,7 +247,7 @@ export default function Home() {
           <div className="relative grid grid-cols-2 gap-6 lg:block lg:h-[632px] lg:gap-0">
             <div className="col-span-2 lg:absolute lg:left-[23.2%] lg:top-[13.6%] lg:z-10 lg:w-[34.5%]">
               <h2 className="display-title text-[clamp(2rem,3.4vw,2.6rem)] lg:text-[40px] lg:leading-[1.05]">
-                Everything you need to recharge in nature
+                The entire house to yourself
               </h2>
             </div>
 
@@ -266,19 +275,17 @@ export default function Home() {
             ))}
 
             <div className="col-span-2 lg:absolute lg:left-[27%] lg:top-[46%] lg:z-10 lg:w-[38.3%]">
-              <p className="text-[11px] uppercase leading-[1.85] tracking-[0.05em] text-cream/75">
-                Three considered collections, one promise: a place with soul.
-                Lodges near the wild, villas by the water and quiet city
-                hideaways — each one chosen by us, and worth the journey.
+              <p className="text-[11px] leading-[1.85] tracking-[0.05em] text-cream/75">
+                Unlike a hotel, you enjoy the entire house to yourself, offering total privacy and uninterrupted views of the volcanoes. Whether you&apos;re here for the gorillas or a quiet retreat, our doors are open.
               </p>
             </div>
 
             <div className="col-span-2 lg:absolute lg:left-[27%] lg:top-[68.5%] lg:z-10 lg:w-[46%]">
               <div className="flex flex-wrap items-center gap-x-6 gap-y-2 border-y border-cream/20 py-4 text-[10px] font-medium uppercase tracking-[0.16em] text-cream/55">
-                <span>Private pools</span>
-                <span>Outdoor showers</span>
-                <span>Slow mornings</span>
-                <span>Room to reconnect</span>
+                <span>Entire house</span>
+                <span>Volcano views</span>
+                <span>Gorilla trekking</span>
+                <span>Quiet retreat</span>
               </div>
             </div>
           </div>
@@ -312,12 +319,12 @@ export default function Home() {
                     />
                     <span
                       aria-hidden="true"
-                      className="pointer-events-none absolute inset-0 bg-[rgba(47,47,36,0.18)]"
+                      className="pointer-events-none absolute inset-0 bg-[rgba(45,45,45,0.18)]"
                     />
                   </div>
 
                   <span className="relative z-20 mt-[24px] flex h-[59px] w-[166px] items-center justify-center rounded-[10px] border border-forest bg-cream text-center text-[17px] font-medium leading-normal tracking-[0.02em] text-forest transition group-hover:bg-forest group-hover:text-cream lg:mt-[28px] lg:h-[68px] lg:w-[212px] lg:text-[18.7px]">
-                    Learn more
+                    VIEW MORE
                   </span>
                 </Link>
               </Reveal>
@@ -338,11 +345,11 @@ export default function Home() {
         </div>
         <div className="flex flex-col justify-center px-6 py-16 sm:px-12 lg:px-16">
           <Reveal>
-            <p className="text-[clamp(1rem,1.7vw,1.5rem)] font-light uppercase tracking-[0.04em] text-moss">
-              Featured amenities
+            <p className="font-subtitle text-[clamp(1rem,1.7vw,1.5rem)] font-bold uppercase tracking-[0.04em] text-moss">
+              Highlights
             </p>
             <h2 className="display-title mt-4 max-w-[560px] text-[clamp(2rem,3vw,2.5rem)]">
-              For travellers seeking a slower escape
+              Amenities
             </h2>
             <div className="mt-12 grid grid-cols-3 gap-x-4 gap-y-9 sm:grid-cols-5">
               {amenities.map(({ icon: Icon, label }) => (
@@ -364,12 +371,12 @@ export default function Home() {
       <section className="bg-cream py-20 lg:py-24">
         <div className="container-page">
           <h2 className="display-title text-center text-[clamp(2rem,3.2vw,2.9rem)] text-pine">
-            What guests <br /> are saying
+            Reviews
           </h2>
           <div className="mt-14 grid gap-6 md:grid-cols-3">
             {testimonials.map((testimonial, index) => (
               <Reveal
-                key={testimonial.name}
+                key={`${testimonial.stay}-${index}`}
                 delay={index * 70}
                 className={index % 2 === 0 ? "md:mt-16" : ""}
               >
@@ -397,10 +404,10 @@ export default function Home() {
       <section className="bg-forest py-16 text-cream lg:py-20">
         <div className="text-center">
           <h2 className="display-title text-[clamp(1.7rem,2.8vw,2.5rem)] text-moss">
-            Real experiences
+            Follow Our Story
           </h2>
-          <p className="mt-2 text-[11px] font-medium uppercase tracking-[0.2em] text-moss/70">
-            At Ubuntu Stays
+          <p className="mt-2 text-[11px] font-bold uppercase tracking-[0.2em] text-moss/70">
+            @ubunturesidencerwanda
           </p>
         </div>
         <div className="no-scrollbar mt-10 flex gap-4 overflow-x-auto px-5 sm:px-8 lg:px-[58px]">
@@ -415,18 +422,18 @@ export default function Home() {
         <div className="container-page grid gap-12 lg:grid-cols-2 lg:gap-16">
           <Reveal>
             <h1 className="display-title text-[clamp(3.5rem,7vw,5.1rem)] text-pine">
-              Meet your <br /> hosts
+              About host
             </h1>
             <div className="relative mt-10 flex items-end gap-4">
               <img
                 src={hostImages[0]}
-                alt="A Ubuntu Stays host"
+                alt="Ubuntu management"
                 loading="lazy"
                 className="aspect-[490/348] w-[66%] object-cover"
               />
               <img
                 src={hostImages[1]}
-                alt="A Ubuntu Stays host outdoors"
+                alt="Ubuntu management outdoors"
                 loading="lazy"
                 className="aspect-[267/388] w-[32%] object-cover"
               />
@@ -434,18 +441,14 @@ export default function Home() {
           </Reveal>
 
           <Reveal delay={120} className="flex flex-col justify-center">
-            <p className="max-w-[420px] text-[13px] font-medium uppercase leading-[1.9] tracking-[0.02em] text-pine">
-              We are the people behind Ubuntu Stays — travellers who kept
-              coming home with the same story: the best places were always the
-              ones somebody took the time to recommend.
+            <p className="max-w-[420px] text-[13px] font-bold uppercase leading-[1.9] tracking-[0.02em] text-pine">
+              Ubuntu management
             </p>
             <p className="mt-7 max-w-[420px] text-[13px] leading-[1.9] text-pine/65">
-              So we started visiting every stay ourselves. We look for hosts
-              who care about the small things, houses with a point of view, and
-              the kind of welcome that stays with you long after you leave.
+              Contact us — Email: ubunturesidenceltd@gmail.com · Phone: +250783833360 · Website: ubunturesidencerwanda.com
             </p>
-            <p className="mt-6 text-[11px] font-medium uppercase tracking-[0.16em] text-pine/55">
-              We can&apos;t wait to host you
+            <p className="mt-6 text-[11px] font-bold uppercase tracking-[0.16em] text-pine/55">
+              Musanze, Rwanda.
             </p>
             <Link to="/about" className="btn btn-primary mt-8 w-fit">
               Contact us <ArrowRight size={15} />
@@ -464,31 +467,29 @@ export default function Home() {
           </Reveal>
           <Reveal delay={120}>
             <h2 className="display-title text-[clamp(2rem,3.2vw,2.5rem)] text-pine">
-              Our location
+              Map
             </h2>
             <p className="mt-6 max-w-[460px] text-[13px] leading-[1.9] text-pine/65">
-              Our stays sit near the places worth travelling for — old towns,
-              empty beaches, national parks and the quiet in between. Here is
-              where to begin.
+              Nestled in Musanze, Rwanda, Ubuntu Residence is a spacious 4BR sanctuary. Ideal for leisure, work, or long-term guests, it features two sunlit courtyards, a relaxing jacuzzi, cozy fireplace, fully equipped kitchen, and reliable Wi-Fi.
             </p>
             <div className="mt-9 grid max-w-[520px] gap-x-10 gap-y-5 sm:grid-cols-2">
-              {destinations.slice(0, 6).map((destination) => (
+              {locationHighlights.map((highlight) => (
                 <Link
-                  key={destination.name}
-                  to={`/stays?destination=${encodeURIComponent(destination.name)}`}
+                  key={highlight}
+                  to="/stays"
                   className="group border-b border-pine/15 pb-3"
                 >
-                  <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-pine transition group-hover:text-clay">
-                    {destination.name}
+                  <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-pine transition group-hover:text-clay">
+                    {highlight}
                   </p>
                   <p className="mt-1 text-[11px] text-pine/50">
-                    {destination.country} · {destination.stays} stays
+                    Musanze, Rwanda
                   </p>
                 </Link>
               ))}
             </div>
             <Link to="/stays" className="btn btn-primary mt-10 w-fit">
-              Explore stays <ArrowRight size={15} />
+              View more pictures <ArrowRight size={15} />
             </Link>
           </Reveal>
         </div>

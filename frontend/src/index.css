@@ -1,20 +1,23 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: "Poppins", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Poppins", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Open Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Merriweather", Georgia, serif;
+  --font-subtitle: "Ubuntu", ui-sans-serif, system-ui, sans-serif;
+  --font-title: "Roboto", ui-sans-serif, system-ui, sans-serif;
+  --font-button: "Nunito", ui-sans-serif, system-ui, sans-serif;
 
-  --color-cream: #f9f5f3;
-  --color-sand: #efe9e2;
-  --color-sand-deep: #ded7ce;
-  --color-forest: #22231b;
-  --color-pine: #2f2f24;
-  --color-moss: #87826e;
-  --color-clay: #724d31;
-  --color-clay-dark: #5b3b25;
-  --color-clay-soft: #e9ded1;
-  --color-gold: #87826e;
-  --color-line: #ded9d0;
+  --color-cream: #f9f7f2;
+  --color-sand: #f1ede6;
+  --color-sand-deep: #e0e0e0;
+  --color-forest: #2d2d2d;
+  --color-pine: #2d2d2d;
+  --color-moss: #52898a;
+  --color-clay: #8b4513;
+  --color-clay-dark: #924b37;
+  --color-clay-soft: #e2bfb5;
+  --color-gold: #c5a059;
+  --color-line: #e0e0e0;
 }
 
 @layer base {
@@ -34,11 +37,11 @@
   }
 
   ::selection {
-    @apply bg-clay text-cream;
+    @apply bg-gold text-forest;
   }
 
   :where(a, button, input, select, textarea, summary):focus-visible {
-    @apply outline-none ring-2 ring-clay/60 ring-offset-2 ring-offset-cream;
+    @apply outline-none ring-2 ring-gold/70 ring-offset-2 ring-offset-cream;
   }
 }
 
@@ -48,19 +51,19 @@
   }
 
   .eyebrow {
-    @apply text-[11px] font-medium uppercase tracking-[0.24em] text-moss;
+    @apply font-subtitle text-[11px] font-bold uppercase tracking-[0.24em] text-moss;
   }
 
   .display-title {
-    @apply font-display font-light uppercase leading-[0.95] tracking-[-0.035em];
+    @apply font-display font-bold leading-[1.05] tracking-[-0.01em];
   }
 
   .outline-btn {
-    @apply inline-flex items-center justify-center gap-3 border border-current px-8 py-4 text-[11px] font-medium uppercase tracking-[0.2em] transition duration-300;
+    @apply font-button inline-flex items-center justify-center gap-3 border border-current px-8 py-4 text-[11px] font-bold uppercase tracking-[0.2em] transition duration-300;
   }
 
   .btn {
-    @apply inline-flex items-center justify-center gap-2 px-7 py-3.5 text-[11px] font-medium uppercase tracking-[0.18em] transition duration-300 disabled:cursor-not-allowed disabled:opacity-50;
+    @apply font-button inline-flex items-center justify-center gap-2 px-7 py-3.5 text-[11px] font-bold uppercase tracking-[0.18em] transition duration-300 disabled:cursor-not-allowed disabled:opacity-50;
   }
 
   .btn-primary {

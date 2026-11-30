@@ -3,7 +3,7 @@
   "private": true,
   "version": "0.1.0",
   "type": "module",
-  "description": "Ubuntu Stays — hotel & accommodation frontend",
+  "description": "Ubuntu Residence Rwanda — chalet accommodation frontend",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
