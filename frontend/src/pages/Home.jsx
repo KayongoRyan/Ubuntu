@@ -20,22 +20,26 @@ const natureImages = [
   {
     src: "https://images.unsplash.com/photo-1547471080-7cc2caa01a7e?auto=format&fit=crop&w=900&q=80",
     alt: "Wildlife in the African bush",
-    className: "left-[4%] top-0 h-[205px] w-[31%]",
+    className:
+      "col-span-2 aspect-[276/205] sm:col-span-1 lg:absolute lg:left-[7.85%] lg:top-[4.6%] lg:z-0 lg:h-[32.4%] lg:w-[19.17%]",
   },
   {
     src: "https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?auto=format&fit=crop&w=900&q=80",
     alt: "A quiet pool at a private villa",
-    className: "right-[2%] top-[6%] h-[205px] w-[44%]",
+    className:
+      "col-span-2 aspect-[386/205] sm:col-span-1 lg:absolute lg:left-[69.2%] lg:top-[9%] lg:z-0 lg:h-[32.4%] lg:w-[26.8%]",
   },
   {
     src: "https://images.unsplash.com/photo-1505691938895-1758d7feb511?auto=format&fit=crop&w=800&q=80",
     alt: "A calm, considered bedroom",
-    className: "bottom-[2%] left-0 h-[285px] w-[26%]",
+    className:
+      "col-span-2 aspect-[221/285] sm:col-span-1 lg:absolute lg:left-[4%] lg:top-[50.5%] lg:z-20 lg:h-[45.1%] lg:w-[15.3%]",
   },
   {
     src: "https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=800&q=80",
     alt: "An open living space at a stay",
-    className: "bottom-0 right-[7%] h-[285px] w-[27%]",
+    className:
+      "col-span-2 aspect-[221/285] sm:col-span-1 lg:absolute lg:left-[76.8%] lg:top-[37%] lg:z-20 lg:h-[45.1%] lg:w-[15.3%]",
   },
 ];
 
@@ -140,45 +144,56 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Recharge section: dark field with a two-column text / photo-collage grid */}
-      <section className="bg-forest py-20 text-cream lg:py-24">
-        <div className="container-page grid items-center gap-14 lg:grid-cols-2 lg:gap-20">
-          <Reveal>
-            <h2 className="display-title max-w-[520px] text-[clamp(2rem,3.4vw,2.6rem)]">
-              Everything you need to recharge in nature
-            </h2>
-            <p className="mt-7 max-w-lg text-[13px] leading-[1.9] text-cream/70">
-              Three kinds of escape, one promise: a place with soul. Charleston
-              cabins, silent coastlines and lodges where the wild is right
-              outside your door — each one chosen by us, and worth the journey.
-            </p>
-            <Link
-              to="/stays"
-              className="outline-btn mt-9 border-cream/70 text-cream hover:bg-cream hover:text-forest"
-            >
-              Explore the collection
-            </Link>
-          </Reveal>
+      {/* Recharge section: a full-width editorial collage with centred copy */}
+      <section className="bg-forest py-16 text-cream lg:py-0">
+        <div className="mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-0">
+          <div className="relative grid grid-cols-2 gap-6 lg:block lg:h-[632px] lg:gap-0">
+            <div className="col-span-2 lg:absolute lg:left-[23.2%] lg:top-[13.6%] lg:z-10 lg:w-[34.5%]">
+              <h2 className="display-title text-[clamp(2rem,3.4vw,2.6rem)] lg:text-[40px] lg:leading-[1.05]">
+                Everything you need to recharge in nature
+              </h2>
+            </div>
 
-          <Reveal delay={120}>
-            <div className="relative h-[520px] w-full">
-              {natureImages.map((image) => (
+            <div className="hidden text-moss lg:absolute lg:left-[67%] lg:top-[4.6%] lg:z-10 lg:block lg:h-[13.4%] lg:w-[4.3%]">
+              <svg viewBox="0 0 60 85" className="h-full w-full" aria-hidden="true">
+                <path
+                  d="M30 84V34M30 34 8 60M30 34l22 26M30 34 14 20M30 34 46 20M30 34V8"
+                  stroke="currentColor"
+                  strokeWidth="1"
+                  fill="none"
+                />
+                <circle cx="30" cy="8" r="6" stroke="currentColor" strokeWidth="1" fill="none" />
+              </svg>
+            </div>
+
+            {natureImages.map((image) => (
+              <div key={image.src} className={image.className}>
                 <img
-                  key={image.src}
                   src={image.src}
                   alt={image.alt}
                   loading="lazy"
-                  className={`absolute object-cover ${image.className}`}
+                  className="h-full w-full object-cover"
                 />
-              ))}
-              <div className="absolute right-[4%] top-0 hidden h-[85px] w-[62px] items-center justify-center text-moss lg:flex">
-                <svg viewBox="0 0 60 85" className="h-full w-full" aria-hidden="true">
-                  <path d="M30 84V34M30 34 8 60M30 34l22 26M30 34 14 20M30 34 46 20M30 34V8" stroke="currentColor" strokeWidth="1" fill="none" />
-                  <circle cx="30" cy="8" r="6" stroke="currentColor" strokeWidth="1" fill="none" />
-                </svg>
+              </div>
+            ))}
+
+            <div className="col-span-2 lg:absolute lg:left-[27%] lg:top-[46%] lg:z-10 lg:w-[38.3%]">
+              <p className="text-[11px] uppercase leading-[1.85] tracking-[0.05em] text-cream/75">
+                Three considered collections, one promise: a place with soul.
+                Lodges near the wild, villas by the water and quiet city
+                hideaways — each one chosen by us, and worth the journey.
+              </p>
+            </div>
+
+            <div className="col-span-2 lg:absolute lg:left-[27%] lg:top-[68.5%] lg:z-10 lg:w-[46%]">
+              <div className="flex flex-wrap items-center gap-x-6 gap-y-2 border-y border-cream/20 py-4 text-[10px] font-medium uppercase tracking-[0.16em] text-cream/55">
+                <span>Private pools</span>
+                <span>Outdoor showers</span>
+                <span>Slow mornings</span>
+                <span>Room to reconnect</span>
               </div>
             </div>
-          </Reveal>
+          </div>
         </div>
       </section>
 
