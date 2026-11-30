@@ -20,7 +20,7 @@ The name comes from the Nguni phrase _umuntu ngumuntu ngabantu_ — a person is 
 
 ## Frontend scope (current phase)
 
-- [x] Responsive marketing homepage with search
+- [x] Responsive editorial homepage with featured stays, amenities and guest stories
 - [x] Collection page with destination, type, price and sort filters
 - [x] Stay detail page with gallery, amenities, location, house rules and booking panel
 - [x] Wishlist persisted in `localStorage`
@@ -32,7 +32,7 @@ The name comes from the Nguni phrase _umuntu ngumuntu ngabantu_ — a person is 
 
 | Route | Purpose |
 | --- | --- |
-| `/` | Landing page and search entry point |
+| `/` | Editorial landing page and collection entry point |
 | `/stays` | Browse and filter the collection |
 | `/stays/:slug` | Stay details and booking request |
 | `/wishlist` | Saved stays |
@@ -41,17 +41,18 @@ The name comes from the Nguni phrase _umuntu ngumuntu ngabantu_ — a person is 
 
 ## Design language
 
-- **Display:** Fraunces (serif, editorial)
-- **Body:** Manrope (clean sans)
+- **Typography:** Poppins throughout, with lightweight uppercase editorial headings and small tracked micro-labels.
 - **Palette**
-  - Cream `#faf6ee`
-  - Sand `#f2e9da`
-  - Forest `#14251c`
-  - Pine `#1f3a2c`
-  - Clay `#bd6644`
-  - Gold `#c7a76b`
-- **Motifs:** arches, generous white space, uppercase micro-labels, rounded imagery, small gold stars.
-- **Interaction:** soft scroll reveals, image zoom on hover, sticky booking panel on desktop, immediate booking panel on mobile.
+  - Cream `#f9f5f3`
+  - Sand `#efe9e2`
+  - Forest `#22231b`
+  - Pine `#2f2f24`
+  - Clay `#724d31`
+  - Sage `#87826e`
+- **Layout:** full-bleed sections, two-column collages, three-column stay cards, staggered testimonial cards and tall image reels.
+- **Motifs:** uppercase editorial copy, thin rules, outlined buttons, circular map framing and warm dark/light alternation.
+- **Interaction:** soft scroll reveals, image zoom on hover, a scrolling marquee, sticky booking panel on desktop and immediate booking panel on mobile.
+- The landing page composition is inspired by Hidden Pines, adapted with Ubuntu Stays copy, colours and imagery.
 
 ## Prototype notes
 

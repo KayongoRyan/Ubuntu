@@ -1,20 +1,20 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Fraunces", ui-serif, Georgia, serif;
+  --font-sans: "Poppins", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Poppins", ui-sans-serif, system-ui, sans-serif;
 
-  --color-cream: #faf6ee;
-  --color-sand: #f2e9da;
-  --color-sand-deep: #e6d7c3;
-  --color-forest: #14251c;
-  --color-pine: #1f3a2c;
-  --color-moss: #5f7264;
-  --color-clay: #bd6644;
-  --color-clay-dark: #a85738;
-  --color-clay-soft: #f0d9cd;
-  --color-gold: #c7a76b;
-  --color-line: #e4dacb;
+  --color-cream: #f9f5f3;
+  --color-sand: #efe9e2;
+  --color-sand-deep: #ded7ce;
+  --color-forest: #22231b;
+  --color-pine: #2f2f24;
+  --color-moss: #87826e;
+  --color-clay: #724d31;
+  --color-clay-dark: #5b3b25;
+  --color-clay-soft: #e9ded1;
+  --color-gold: #87826e;
+  --color-line: #ded9d0;
 }
 
 @layer base {
@@ -23,7 +23,7 @@
   }
 
   body {
-    @apply bg-cream font-sans text-forest antialiased;
+    @apply bg-cream font-sans text-pine antialiased;
   }
 
   h1,
@@ -44,15 +44,23 @@
 
 @layer components {
   .container-page {
-    @apply mx-auto w-full max-w-[1280px] px-5 sm:px-8 lg:px-12;
+    @apply mx-auto w-full max-w-[1400px] px-5 sm:px-8 lg:px-[58px];
   }
 
   .eyebrow {
-    @apply text-[11px] font-bold uppercase tracking-[0.24em] text-clay;
+    @apply text-[11px] font-medium uppercase tracking-[0.24em] text-moss;
+  }
+
+  .display-title {
+    @apply font-display font-light uppercase leading-[0.95] tracking-[-0.035em];
+  }
+
+  .outline-btn {
+    @apply inline-flex items-center justify-center gap-3 border border-current px-8 py-4 text-[11px] font-medium uppercase tracking-[0.2em] transition duration-300;
   }
 
   .btn {
-    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold transition duration-300 disabled:cursor-not-allowed disabled:opacity-50;
+    @apply inline-flex items-center justify-center gap-2 px-7 py-3.5 text-[11px] font-medium uppercase tracking-[0.18em] transition duration-300 disabled:cursor-not-allowed disabled:opacity-50;
   }
 
   .btn-primary {
@@ -64,23 +72,23 @@
   }
 
   .btn-outline {
-    @apply border border-forest/20 text-forest hover:border-forest hover:bg-forest hover:text-cream;
+    @apply border border-pine/25 text-pine hover:border-pine hover:bg-pine hover:text-cream;
   }
 
   .btn-ghost {
-    @apply text-forest hover:bg-forest/5;
+    @apply text-pine hover:bg-pine/5;
   }
 
   .field-label {
-    @apply text-[10px] font-bold uppercase tracking-[0.18em] text-forest/45;
+    @apply text-[10px] font-medium uppercase tracking-[0.18em] text-pine/45;
   }
 
   .field {
-    @apply w-full bg-transparent text-sm font-medium text-forest placeholder:text-forest/35 focus:outline-none;
+    @apply w-full bg-transparent text-sm font-medium text-pine placeholder:text-pine/35 focus:outline-none;
   }
 
   .card {
-    @apply rounded-[1.6rem] border border-line bg-white;
+    @apply border border-line bg-white;
   }
 }
 
@@ -111,6 +119,29 @@
   animation: hero-zoom 1.8s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 26s linear infinite;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -122,7 +153,8 @@
     transition: none;
   }
 
-  .hero-image {
+  .hero-image,
+  .marquee-track {
     animation: none;
   }
 }

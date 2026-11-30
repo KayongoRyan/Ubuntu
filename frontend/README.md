@@ -49,7 +49,7 @@ src/
 
 | Route | Description |
 | --- | --- |
-| `/` | Hero search, featured stays, destinations, benefits, testimonials |
+| `/` | Editorial hero, photo collage, featured stays, amenities, marquee, guest stories, image reel, hosts and destinations |
 | `/stays` | Collection with destination, type, price and sort filters |
 | `/stays/:slug` | Gallery, amenities, map, booking panel and related stays |
 | `/wishlist` | Saved stays, persisted in `localStorage` |
@@ -58,10 +58,11 @@ src/
 
 ## Design system
 
-- **Display font:** Fraunces
-- **Body font:** Manrope
-- **Palette:** cream, sand, forest green, clay and muted gold
+- **Font:** Poppins for headings and body copy
+- **Palette:** cream `#f9f5f3`, forest `#22231b`, pine `#2f2f24`, clay `#724d31` and sage `#87826e`
+- **Layout language:** full-bleed sections, collage grids, uppercase editorial headings and staggered cards
 - Tokens live in `src/index.css` under `@theme`
+- The landing page follows the section rhythm and grid ideas from Hidden Pines, rebuilt around Ubuntu Stays content.
 
 ## Notes
 
