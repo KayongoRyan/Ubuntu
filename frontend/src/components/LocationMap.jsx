@@ -1,8 +1,8 @@
 import { MapPin } from "lucide-react";
 
-export default function LocationMap({ location }) {
+export default function LocationMap({ location, className = "h-64" }) {
   return (
-    <div className="relative h-64 overflow-hidden bg-[#eee8d9]">
+    <div className={`relative overflow-hidden bg-[#eee8d9] ${className}`}>
       <svg
         className="absolute inset-0 h-full w-full"
         viewBox="0 0 800 320"

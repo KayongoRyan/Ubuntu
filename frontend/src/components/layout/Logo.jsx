@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 
 export default function Logo({ tone = "dark", className = "" }) {
   const light = tone === "light";
-  const ink = light ? "#faf6ee" : "#14251c";
+  const ink = light ? "#f9f5f3" : "#22231b";
 
   return (
     <Link
@@ -23,7 +23,7 @@ export default function Logo({ tone = "dark", className = "" }) {
           strokeWidth="2.4"
           strokeLinecap="round"
         />
-        <circle cx="17.5" cy="21" r="5.5" fill="#bd6644" />
+        <circle cx="17.5" cy="21" r="5.5" fill="#724d31" />
         <path
           d="M8.5 35V24M26.5 35V24"
           stroke={ink}
@@ -33,7 +33,7 @@ export default function Logo({ tone = "dark", className = "" }) {
       </svg>
       <span className="leading-none">
         <span
-          className="block font-display text-[22px] leading-none tracking-tight"
+          className="block text-[19px] font-medium uppercase leading-none tracking-[0.02em]"
           style={{ color: ink }}
         >
           Ubuntu

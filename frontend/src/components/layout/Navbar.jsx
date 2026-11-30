@@ -1,11 +1,5 @@
 import { useEffect, useState } from "react";
-import {
-  ArrowRight,
-  Heart,
-  Menu,
-  Sparkles,
-  X,
-} from "lucide-react";
+import { ArrowRight, Heart, Menu, X } from "lucide-react";
 import { Link, NavLink, useLocation } from "react-router-dom";
 import { useWishlist } from "../../context/WishlistContext.jsx";
 import Logo from "./Logo.jsx";
@@ -19,12 +13,21 @@ const links = [
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const { count } = useWishlist();
   const location = useLocation();
+  const isHome = location.pathname === "/";
 
   useEffect(() => {
     setOpen(false);
   }, [location.pathname, location.hash]);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
@@ -42,28 +45,30 @@ export default function Navbar() {
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [open]);
 
+  const headerClasses = [
+    "sticky top-0 z-40 w-full text-cream transition-colors duration-300",
+    isHome ? "-mb-[90px]" : "bg-forest",
+    scrolled ? "bg-forest/95 backdrop-blur-md" : isHome ? "bg-transparent" : "",
+  ]
+    .filter(Boolean)
+    .join(" ");
+
   return (
     <>
-      <div className="bg-forest text-cream/75">
-        <div className="container-page flex h-9 items-center justify-center gap-3 text-center text-[10px] font-semibold uppercase tracking-[0.16em] sm:text-[11px]">
-          <Sparkles size={12} className="hidden text-gold sm:block" />
-          <span>Book direct — our best rate, always</span>
-          <span className="hidden text-cream/30 sm:inline">·</span>
-          <span className="hidden sm:inline">Free cancellation on most stays</span>
-        </div>
-      </div>
+      <header className={headerClasses}>
+        <div className="mx-auto flex h-[90px] w-full max-w-[1400px] items-center justify-between gap-6 px-5 sm:px-8 lg:px-[58px]">
+          <Logo tone="light" />
 
-      <header className="sticky top-0 z-40 border-b border-line/80 bg-cream/95 backdrop-blur-md">
-        <div className="container-page flex h-[76px] items-center justify-between gap-6">
-          <Logo />
-
-          <nav aria-label="Main navigation" className="hidden items-center gap-8 lg:flex">
+          <nav
+            aria-label="Main navigation"
+            className="hidden items-center gap-8 lg:flex xl:gap-10"
+          >
             {links.map((link) =>
               link.hash ? (
                 <Link
                   key={link.label}
                   to={link.to}
-                  className="text-sm font-medium text-forest/65 transition hover:text-forest"
+                  className="text-[11px] font-medium uppercase tracking-[0.16em] text-cream/80 transition hover:text-cream"
                 >
                   {link.label}
                 </Link>
@@ -72,8 +77,8 @@ export default function Navbar() {
                   key={link.label}
                   to={link.to}
                   className={({ isActive }) =>
-                    `text-sm font-medium transition hover:text-forest ${
-                      isActive ? "text-forest" : "text-forest/65"
+                    `text-[11px] font-medium uppercase tracking-[0.16em] transition hover:text-cream ${
+                      isActive ? "text-cream" : "text-cream/80"
                     }`
                   }
                 >
@@ -83,73 +88,83 @@ export default function Navbar() {
             )}
           </nav>
 
-          <div className="flex items-center gap-1.5 sm:gap-3">
+          <div className="flex items-center gap-2 sm:gap-4">
             <Link
               to="/wishlist"
               aria-label={`Wishlist${count ? `, ${count} saved` : ""}`}
-              className="relative grid h-10 w-10 place-items-center rounded-full text-forest transition hover:bg-sand"
+              className="relative grid h-10 w-10 place-items-center text-cream/85 transition hover:text-cream"
             >
-              <Heart size={19} />
+              <Heart size={18} />
               {count > 0 && (
-                <span className="absolute -right-0.5 -top-0.5 grid h-[18px] min-w-[18px] place-items-center rounded-full bg-clay px-1 text-[10px] font-bold leading-none text-cream">
+                <span className="absolute -right-0.5 top-0 grid h-[17px] min-w-[17px] place-items-center rounded-full bg-clay px-1 text-[9px] font-semibold leading-none text-cream">
                   {count}
                 </span>
               )}
             </Link>
             <Link
               to="/stays"
-              className="btn btn-primary hidden h-10 px-5 py-0 sm:inline-flex"
+              className="hidden border border-cream/75 px-6 py-3.5 text-[11px] font-medium uppercase tracking-[0.18em] text-cream transition hover:bg-cream hover:text-forest sm:inline-flex"
             >
-              Book a stay
+              Book now
             </Link>
             <button
               type="button"
               onClick={() => setOpen(true)}
               aria-label="Open menu"
               aria-expanded={open}
-              className="grid h-10 w-10 place-items-center rounded-full text-forest transition hover:bg-sand lg:hidden"
+              className="grid h-10 w-10 place-items-center text-cream lg:hidden"
             >
-              <Menu size={21} />
+              <Menu size={22} />
             </button>
           </div>
         </div>
       </header>
 
       {open && (
-        <div className="fixed inset-0 z-[60] flex flex-col bg-cream lg:hidden" role="dialog" aria-modal="true" aria-label="Site menu">
-          <div className="flex h-[76px] shrink-0 items-center justify-between border-b border-line px-5 sm:px-8">
-            <Logo />
+        <div
+          className="fixed inset-0 z-[60] flex flex-col bg-forest text-cream lg:hidden"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Site menu"
+        >
+          <div className="flex h-[90px] shrink-0 items-center justify-between border-b border-cream/15 px-5 sm:px-8">
+            <Logo tone="light" />
             <button
               type="button"
               onClick={() => setOpen(false)}
               aria-label="Close menu"
-              className="grid h-10 w-10 place-items-center rounded-full text-forest transition hover:bg-sand"
+              className="grid h-10 w-10 place-items-center text-cream"
             >
-              <X size={22} />
+              <X size={24} />
             </button>
           </div>
 
-          <nav aria-label="Mobile navigation" className="flex flex-1 flex-col justify-center px-5 sm:px-8">
+          <nav
+            aria-label="Mobile navigation"
+            className="flex flex-1 flex-col justify-center px-5 sm:px-8"
+          >
             {links.map((link, index) => (
               <Link
                 key={link.label}
                 to={link.to}
-                className="group flex items-baseline gap-4 border-b border-line/70 py-4"
+                className="group flex items-baseline gap-4 border-b border-cream/15 py-4"
               >
-                <span className="text-[10px] font-bold tracking-[0.18em] text-clay">
+                <span className="text-[10px] font-medium tracking-[0.18em] text-moss">
                   0{index + 1}
                 </span>
-                <span className="font-display text-[2rem] leading-tight text-forest transition group-hover:text-clay">
+                <span className="text-[2rem] font-light uppercase tracking-tight transition group-hover:text-moss">
                   {link.label}
                 </span>
               </Link>
             ))}
             <Link
               to="/wishlist"
-              className="group flex items-baseline gap-4 border-b border-line/70 py-4"
+              className="group flex items-baseline gap-4 border-b border-cream/15 py-4"
             >
-              <span className="text-[10px] font-bold tracking-[0.18em] text-clay">05</span>
-              <span className="font-display text-[2rem] leading-tight text-forest transition group-hover:text-clay">
+              <span className="text-[10px] font-medium tracking-[0.18em] text-moss">
+                05
+              </span>
+              <span className="text-[2rem] font-light uppercase tracking-tight transition group-hover:text-moss">
                 Wishlist{count > 0 ? ` (${count})` : ""}
               </span>
             </Link>
@@ -159,7 +174,7 @@ export default function Navbar() {
             <Link to="/stays" className="btn btn-primary w-full">
               Find your stay <ArrowRight size={16} />
             </Link>
-            <p className="mt-4 text-center text-[11px] font-medium uppercase tracking-[0.18em] text-forest/40">
+            <p className="mt-4 text-center text-[10px] font-medium uppercase tracking-[0.18em] text-cream/40">
               Nairobi · Cape Town · Zanzibar
             </p>
           </div>

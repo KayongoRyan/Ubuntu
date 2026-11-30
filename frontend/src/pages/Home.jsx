@@ -1,344 +1,282 @@
 import {
   ArrowRight,
-  ArrowUpRight,
-  BadgeCheck,
-  CalendarCheck,
-  Check,
-  HeartHandshake,
-  KeyRound,
+  BedDouble,
+  Flame,
+  ShowerHead,
+  Sparkles,
   Star,
+  Waves,
 } from "lucide-react";
 import { Link } from "react-router-dom";
+import LocationMap from "../components/LocationMap.jsx";
 import Reveal from "../components/Reveal.jsx";
-import SearchBar from "../components/SearchBar.jsx";
-import SectionHeading from "../components/SectionHeading.jsx";
-import StayCard from "../components/StayCard.jsx";
 import { destinations, stays } from "../data/stays.js";
 import { useDocumentTitle } from "../lib/useDocumentTitle.js";
 
 const heroImage =
   "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=2400&q=80";
-const ctaImage =
-  "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=2200&q=80";
 
-const benefits = [
+const natureImages = [
   {
-    icon: BadgeCheck,
-    title: "Book direct, pay less",
-    text: "No platform mark-ups. The rate you see is the rate the host set.",
+    src: "https://images.unsplash.com/photo-1547471080-7cc2caa01a7e?auto=format&fit=crop&w=900&q=80",
+    alt: "Wildlife in the African bush",
+    className: "left-[4%] top-0 h-[205px] w-[31%]",
   },
   {
-    icon: HeartHandshake,
-    title: "Hosts, not call centres",
-    text: "Message the people who actually live there. They usually reply in minutes.",
+    src: "https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?auto=format&fit=crop&w=900&q=80",
+    alt: "A quiet pool at a private villa",
+    className: "right-[2%] top-[6%] h-[205px] w-[44%]",
   },
   {
-    icon: CalendarCheck,
-    title: "Flexible by default",
-    text: "Free cancellation up to 48 hours before check-in on most stays.",
+    src: "https://images.unsplash.com/photo-1505691938895-1758d7feb511?auto=format&fit=crop&w=800&q=80",
+    alt: "A calm, considered bedroom",
+    className: "bottom-[2%] left-0 h-[285px] w-[26%]",
   },
   {
-    icon: KeyRound,
-    title: "Every stay, visited",
-    text: "We tour, photograph and approve each property ourselves. No surprises.",
+    src: "https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=800&q=80",
+    alt: "An open living space at a stay",
+    className: "bottom-0 right-[7%] h-[285px] w-[27%]",
   },
+];
+
+const amenities = [
+  { icon: Waves, label: "Private pool" },
+  { icon: Flame, label: "Fire pit" },
+  { icon: BedDouble, label: "Luxury king bed" },
+  { icon: ShowerHead, label: "Outdoor shower" },
+  { icon: Sparkles, label: "Daily housekeeping" },
 ];
 
 const testimonials = [
   {
     quote:
-      "We booked for two nights and stayed for five. The team knew every bird, every trail — and exactly when to leave us alone.",
+      "We came for two nights and stayed for five. The team knew every trail — and exactly when to leave us alone.",
     name: "Amina K.",
-    trip: "Stayed at Mara River Lodge",
-    initials: "AK",
+    stay: "Mara River Lodge",
   },
   {
     quote:
       "The kind of place where breakfast turns into lunch and nobody minds. Our villa felt like it had been waiting for us.",
     name: "Daniel & Wanjiru",
-    trip: "Stayed at Swahili Sands Villa",
-    initials: "DW",
+    stay: "Swahili Sands Villa",
   },
   {
     quote:
       "I've stayed in a lot of city hotels. This one got the small things right — the light, the coffee, the quiet.",
     name: "Thandi M.",
-    trip: "Stayed at Table Mountain Retreat",
-    initials: "TM",
+    stay: "Table Mountain Retreat",
+  },
+  {
+    quote:
+      "Our host sent a dinner recommendation that turned into the best evening of the trip. That's the difference here.",
+    name: "Colin R.",
+    stay: "The Arusha House",
+  },
+  {
+    quote:
+      "Quiet, beautiful and completely unhurried. We have already picked our next stay from the same collection.",
+    name: "Leila & Tom",
+    stay: "Stone Town Loft",
   },
 ];
 
+const hostImages = [
+  "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=1000&q=80",
+  "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=800&q=80",
+];
+
+function Marquee() {
+  const line = "LOVED BY TRAVELLERS ↟ HUNDREDS OF 5-STAR REVIEWS ↟ ";
+  return (
+    <div className="overflow-hidden bg-clay py-2 text-cream" aria-hidden="true">
+      <div className="marquee-track whitespace-nowrap text-[11px] font-medium uppercase tracking-[0.22em]">
+        <span>{line.repeat(4)}</span>
+        <span>{line.repeat(4)}</span>
+      </div>
+    </div>
+  );
+}
+
 export default function Home() {
   useDocumentTitle("Handpicked stays across Africa");
-  const featuredStays = stays.filter((stay) => stay.featured).slice(0, 3);
-  const lodge = stays.find((stay) => stay.slug === "mara-river-lodge");
-  const lodgeImage = lodge?.gallery?.[1] ?? lodge?.image;
+
+  const featured = stays.filter((stay) => stay.featured).slice(0, 3);
+  const reelImages = stays.slice(0, 6).map((stay) => ({
+    src: stay.gallery?.[1] ?? stay.image,
+    name: stay.name,
+    slug: stay.slug,
+  }));
 
   return (
     <>
-      <section className="relative isolate overflow-hidden bg-forest">
+      {/* Full-bleed hero with the reference site's centred editorial stack */}
+      <section className="relative isolate flex min-h-[720px] items-center overflow-hidden bg-clay lg:min-h-[738px]">
         <img
           src={heroImage}
-          alt="A palm-lined pool at a boutique resort"
+          alt="A quiet lodge framed by palms"
           fetchPriority="high"
           className="hero-image absolute inset-0 h-full w-full object-cover"
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-forest/85 via-forest/45 to-forest/5" />
-        <div className="absolute inset-0 bg-gradient-to-t from-forest/75 via-transparent to-forest/20" />
+        <div className="absolute inset-0 bg-clay/85" />
+        <div className="absolute inset-0 bg-gradient-to-b from-black/20 via-transparent to-black/25" />
 
-        <div className="container-page relative flex min-h-[calc(100svh-7rem)] flex-col justify-center py-16 sm:py-24">
-          <div className="max-w-3xl">
-            <p className="eyebrow text-gold">Handpicked stays across Africa</p>
-            <h1 className="mt-5 text-balance text-5xl leading-[0.98] text-cream sm:text-6xl lg:text-7xl xl:text-[5.2rem]">
-              Stay somewhere worth{" "}
-              <em className="font-light italic text-gold">writing home</em>{" "}
-              about.
-            </h1>
-            <p className="mt-6 max-w-xl text-base leading-relaxed text-cream/75 sm:text-lg">
-              From river lodges in the Mara to quiet riads by the sea — we find
-              the stays that make the trip.
-            </p>
-          </div>
-
-          <div className="mt-10 sm:mt-12">
-            <SearchBar />
-          </div>
-
-          <div className="mt-10 flex flex-wrap items-center gap-x-7 gap-y-3 border-t border-cream/15 pt-6 text-sm text-cream/65">
-            <span className="flex items-center gap-2">
-              <Star size={14} className="fill-gold text-gold" />
-              4.9 average guest rating
+        <div className="container-page relative z-10 flex flex-col items-center py-28 text-center text-cream sm:py-32">
+          <h1 className="display-title max-w-[1120px] text-[clamp(2.6rem,6.2vw,4.6rem)]">
+            Stay somewhere worth writing home about
+          </h1>
+          <p className="mt-7 max-w-[900px] text-[clamp(1rem,2.3vw,2.1rem)] font-light uppercase leading-snug tracking-[0.01em]">
+            Handpicked lodges, villas and city hideaways across Africa
+          </p>
+          <Link to="/stays" className="outline-btn mt-10 border-cream/80 text-cream hover:bg-cream hover:text-forest">
+            Book your stay
+          </Link>
+          <div className="mt-10 flex flex-wrap items-center justify-center gap-x-7 gap-y-2 text-[10px] font-medium uppercase tracking-[0.18em] text-cream/65">
+            <span className="inline-flex items-center gap-2">
+              <Star size={12} className="fill-gold text-gold" /> 4.9 average rating
             </span>
-            <span className="hidden h-4 w-px bg-cream/20 sm:block" />
-            <span>9 destinations, one standard</span>
-            <span className="hidden h-4 w-px bg-cream/20 sm:block" />
-            <span>120+ handpicked stays</span>
+            <span>9 destinations</span>
+            <span>One considered collection</span>
           </div>
         </div>
       </section>
 
-      <section className="py-20 sm:py-28">
-        <div className="container-page">
+      {/* Recharge section: dark field with a two-column text / photo-collage grid */}
+      <section className="bg-forest py-20 text-cream lg:py-24">
+        <div className="container-page grid items-center gap-14 lg:grid-cols-2 lg:gap-20">
           <Reveal>
-            <SectionHeading
-              eyebrow="The collection"
-              title="Handpicked for slow mornings"
-              description="Small places with big character, chosen for the way they feel — not the number of rooms."
-              action={
-                <Link
-                  to="/stays"
-                  className="group inline-flex items-center gap-2 text-sm font-semibold text-forest"
-                >
-                  Explore all stays
-                  <ArrowRight
-                    size={16}
-                    className="transition group-hover:translate-x-1"
-                  />
-                </Link>
-              }
-            />
+            <h2 className="display-title max-w-[520px] text-[clamp(2rem,3.4vw,2.6rem)]">
+              Everything you need to recharge in nature
+            </h2>
+            <p className="mt-7 max-w-lg text-[13px] leading-[1.9] text-cream/70">
+              Three kinds of escape, one promise: a place with soul. Charleston
+              cabins, silent coastlines and lodges where the wild is right
+              outside your door — each one chosen by us, and worth the journey.
+            </p>
+            <Link
+              to="/stays"
+              className="outline-btn mt-9 border-cream/70 text-cream hover:bg-cream hover:text-forest"
+            >
+              Explore the collection
+            </Link>
           </Reveal>
 
-          <div className="mt-12 grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
-            {featuredStays.map((stay, index) => (
-              <Reveal key={stay.id} delay={index * 90}>
-                <StayCard stay={stay} />
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section id="destinations" className="scroll-mt-20 bg-forest py-20 text-cream sm:py-28">
-        <div className="container-page">
-          <Reveal>
-            <SectionHeading
-              tone="light"
-              eyebrow="Go somewhere"
-              title="Places with a pulse"
-              description="Mountains, coastlines, old towns and open plains. Start with a place, and we'll find the door."
-              action={
-                <Link
-                  to="/stays"
-                  className="group inline-flex items-center gap-2 text-sm font-semibold text-cream/80 transition hover:text-cream"
-                >
-                  All destinations
-                  <ArrowRight
-                    size={16}
-                    className="transition group-hover:translate-x-1"
-                  />
-                </Link>
-              }
-            />
-          </Reveal>
-
-          <div className="mt-12 grid grid-cols-2 gap-4 lg:grid-cols-4 lg:gap-6">
-            {destinations.map((destination, index) => (
-              <Reveal
-                key={destination.name}
-                delay={index * 80}
-                className={index % 2 === 1 ? "lg:mt-12" : ""}
-              >
-                <Link
-                  to={`/stays?destination=${encodeURIComponent(destination.name)}`}
-                  className="group relative block overflow-hidden rounded-[1.5rem]"
-                >
-                  <img
-                    src={destination.image}
-                    alt={`${destination.name}, ${destination.country}`}
-                    loading="lazy"
-                    className="aspect-[3/4] w-full object-cover transition duration-700 group-hover:scale-105"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-forest/90 via-forest/25 to-transparent" />
-                  <span className="absolute right-4 top-4 grid h-9 w-9 place-items-center rounded-full bg-cream/10 text-cream opacity-0 backdrop-blur transition group-hover:opacity-100">
-                    <ArrowUpRight size={16} />
-                  </span>
-                  <div className="absolute inset-x-0 bottom-0 p-5">
-                    <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-gold">
-                      {destination.country}
-                    </p>
-                    <h3 className="mt-1 font-display text-2xl leading-tight">
-                      {destination.name}
-                    </h3>
-                    <p className="mt-1 text-xs text-cream/55">
-                      {destination.stays} stays
-                    </p>
-                  </div>
-                </Link>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="border-b border-line bg-sand/60 py-14">
-        <div className="container-page grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
-          {benefits.map(({ icon: Icon, title, text }, index) => (
-            <Reveal key={title} delay={index * 60}>
-              <div className="flex gap-4">
-                <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-forest/10 bg-cream text-clay">
-                  <Icon size={18} />
-                </span>
-                <div>
-                  <h3 className="text-sm font-semibold text-forest">{title}</h3>
-                  <p className="mt-1.5 text-[13px] leading-relaxed text-forest/55">
-                    {text}
-                  </p>
-                </div>
-              </div>
-            </Reveal>
-          ))}
-        </div>
-      </section>
-
-      {lodge && (
-        <section className="py-20 sm:py-28">
-          <div className="container-page grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
-            <Reveal className="relative">
-              <div className="overflow-hidden rounded-b-[2rem] rounded-t-[8rem] bg-sand sm:rounded-t-[11rem]">
+          <Reveal delay={120}>
+            <div className="relative h-[520px] w-full">
+              {natureImages.map((image) => (
                 <img
-                  src={lodgeImage}
-                  alt={lodge.name}
+                  key={image.src}
+                  src={image.src}
+                  alt={image.alt}
                   loading="lazy"
-                  className="aspect-[4/5] w-full object-cover"
+                  className={`absolute object-cover ${image.className}`}
                 />
+              ))}
+              <div className="absolute right-[4%] top-0 hidden h-[85px] w-[62px] items-center justify-center text-moss lg:flex">
+                <svg viewBox="0 0 60 85" className="h-full w-full" aria-hidden="true">
+                  <path d="M30 84V34M30 34 8 60M30 34l22 26M30 34 14 20M30 34 46 20M30 34V8" stroke="currentColor" strokeWidth="1" fill="none" />
+                  <circle cx="30" cy="8" r="6" stroke="currentColor" strokeWidth="1" fill="none" />
+                </svg>
               </div>
-              <div className="absolute bottom-6 right-4 rounded-2xl bg-cream px-5 py-4 shadow-xl shadow-forest/15 sm:right-6">
-                <div className="flex items-center gap-1">
-                  {Array.from({ length: 5 }).map((_, index) => (
-                    <Star
-                      key={index}
-                      size={12}
-                      className="fill-gold text-gold"
-                    />
-                  ))}
-                </div>
-                <p className="mt-1.5 text-xs font-semibold text-forest">
-                  4.9 from {lodge.reviews} guests
-                </p>
-              </div>
-            </Reveal>
-
-            <Reveal delay={120}>
-              <p className="eyebrow">Stay of the season</p>
-              <h2 className="mt-4 text-balance text-4xl leading-[1.05] sm:text-5xl">
-                The Mara, from your{" "}
-                <em className="italic text-clay">veranda</em>.
-              </h2>
-              <p className="mt-5 text-base leading-relaxed text-forest/60">
-                {lodge.description}
-              </p>
-              <blockquote className="mt-8 border-l-2 border-clay pl-5 font-display text-xl italic leading-relaxed text-forest/75">
-                “We came for the migration and stayed for the mornings —
-                coffee, elephants, and absolutely nothing on the agenda.”
-              </blockquote>
-              <div className="mt-8 grid grid-cols-1 gap-3 text-sm text-forest/70 sm:grid-cols-2">
-                {[
-                  "Private river deck",
-                  "Twice-daily game drives",
-                  "All meals included",
-                  "Guide-led walks",
-                ].map((item) => (
-                  <p key={item} className="flex items-center gap-2.5">
-                    <span className="grid h-5 w-5 place-items-center rounded-full bg-pine/10 text-pine">
-                      <Check size={11} strokeWidth={3} />
-                    </span>
-                    {item}
-                  </p>
-                ))}
-              </div>
-              <Link
-                to={`/stays/${lodge.slug}`}
-                className="btn btn-primary group mt-9"
-              >
-                Explore the lodge
-                <ArrowRight
-                  size={16}
-                  className="transition group-hover:translate-x-1"
-                />
-              </Link>
-            </Reveal>
-          </div>
-        </section>
-      )}
-
-      <section className="bg-sand/50 py-20 sm:py-28">
-        <div className="container-page">
-          <Reveal>
-            <SectionHeading
-              eyebrow="Guest stories"
-              title="The kind of place you tell people about"
-              description="A few notes from guests who found their way home."
-            />
+            </div>
           </Reveal>
-          <div className="mt-12 grid gap-5 md:grid-cols-3">
+        </div>
+      </section>
+
+      {/* Three stays, three equal columns: centred title, image, then link */}
+      <section id="destinations" className="scroll-mt-20 bg-cream py-16 lg:py-20">
+        <div className="container-page">
+          <div className="grid gap-12 md:grid-cols-3 md:gap-10 lg:gap-11">
+            {featured.map((stay, index) => (
+              <Reveal key={stay.id} delay={index * 90}>
+                <Link to={`/stays/${stay.slug}`} className="group block text-center">
+                  <h2 className="display-title text-[clamp(1.7rem,2.8vw,2.5rem)] text-pine">
+                    {stay.name}
+                  </h2>
+                  <div className="mt-6 overflow-hidden">
+                    <img
+                      src={stay.image}
+                      alt={stay.location}
+                      loading="lazy"
+                      className="aspect-[434/423] w-full object-cover transition duration-700 group-hover:scale-105"
+                    />
+                  </div>
+                  <span className="outline-btn mt-7 border-forest/70 text-forest group-hover:bg-forest group-hover:text-cream">
+                    Learn more
+                  </span>
+                </Link>
+              </Reveal>
+            ))}
+          </div>
+          <div className="mt-14 text-center">
+            <Link
+              to="/stays"
+              className="inline-flex items-center gap-2 border-b border-clay pb-1 text-[11px] font-medium uppercase tracking-[0.2em] text-clay"
+            >
+              View all stays <ArrowRight size={14} />
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* Split feature: half-bleed photograph on the left, amenity row on the right */}
+      <section className="grid bg-pine text-cream lg:grid-cols-2">
+        <div className="relative min-h-[380px] overflow-hidden lg:min-h-[502px]">
+          <img
+            src="https://images.unsplash.com/photo-1533105079780-92b9be482077?auto=format&fit=crop&w=1400&q=80"
+            alt="Guests unwinding after a day outdoors"
+            loading="lazy"
+            className="absolute inset-0 h-full w-full object-cover"
+          />
+        </div>
+        <div className="flex flex-col justify-center px-6 py-16 sm:px-12 lg:px-16">
+          <Reveal>
+            <p className="text-[clamp(1rem,1.7vw,1.5rem)] font-light uppercase tracking-[0.04em] text-moss">
+              Featured amenities
+            </p>
+            <h2 className="display-title mt-4 max-w-[560px] text-[clamp(2rem,3vw,2.5rem)]">
+              For travellers seeking a slower escape
+            </h2>
+            <div className="mt-12 grid grid-cols-3 gap-x-4 gap-y-9 sm:grid-cols-5">
+              {amenities.map(({ icon: Icon, label }) => (
+                <div key={label} className="flex flex-col items-center text-center">
+                  <Icon size={46} strokeWidth={0.9} className="text-cream/85" />
+                  <span className="mt-4 text-[9px] font-medium uppercase leading-relaxed tracking-[0.13em] text-cream/70">
+                    {label}
+                  </span>
+                </div>
+              ))}
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
+      <Marquee />
+
+      {/* Guest stories: a staggered three-column wall of review cards */}
+      <section className="bg-cream py-20 lg:py-24">
+        <div className="container-page">
+          <h2 className="display-title text-center text-[clamp(2rem,3.2vw,2.9rem)] text-pine">
+            What guests <br /> are saying
+          </h2>
+          <div className="mt-14 grid gap-6 md:grid-cols-3">
             {testimonials.map((testimonial, index) => (
-              <Reveal key={testimonial.name} delay={index * 90}>
-                <figure className="flex h-full flex-col rounded-[1.5rem] border border-line bg-cream p-7">
-                  <div className="flex items-center gap-1">
-                    {Array.from({ length: 5 }).map((_, starIndex) => (
-                      <Star
-                        key={starIndex}
-                        size={13}
-                        className="fill-gold text-gold"
-                      />
+              <Reveal
+                key={testimonial.name}
+                delay={index * 70}
+                className={index % 2 === 0 ? "md:mt-16" : ""}
+              >
+                <figure className="flex h-full flex-col border-t border-pine/25 pt-6">
+                  <div className="flex gap-1 text-clay">
+                    {Array.from({ length: 5 }).map((_, star) => (
+                      <Star key={star} size={12} className="fill-current" />
                     ))}
                   </div>
-                  <blockquote className="mt-5 flex-1 font-display text-xl leading-relaxed text-forest/85">
+                  <blockquote className="mt-5 flex-1 text-[13px] leading-[1.9] text-pine/80">
                     “{testimonial.quote}”
                   </blockquote>
-                  <figcaption className="mt-6 flex items-center gap-3 border-t border-line pt-5">
-                    <span className="grid h-10 w-10 place-items-center rounded-full bg-sand text-xs font-bold text-forest/70">
-                      {testimonial.initials}
-                    </span>
-                    <div>
-                      <p className="text-sm font-semibold text-forest">
-                        {testimonial.name}
-                      </p>
-                      <p className="text-xs text-forest/45">
-                        {testimonial.trip}
-                      </p>
-                    </div>
+                  <figcaption className="mt-7 text-[10px] font-medium uppercase tracking-[0.16em] text-pine/55">
+                    {testimonial.name} <span className="mx-1 text-moss">·</span>{" "}
+                    {testimonial.stay}
                   </figcaption>
                 </figure>
               </Reveal>
@@ -347,37 +285,119 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="relative isolate overflow-hidden bg-forest">
-        <img
-          src={ctaImage}
-          alt="A quiet beach at golden hour"
-          loading="lazy"
-          className="absolute inset-0 h-full w-full object-cover"
-        />
-        <div className="absolute inset-0 bg-forest/70" />
-        <div className="container-page relative py-24 text-center sm:py-32">
-          <p className="eyebrow text-gold">Pack light, stay long</p>
-          <h2 className="mx-auto mt-4 max-w-3xl text-balance text-4xl leading-[1.05] text-cream sm:text-5xl lg:text-6xl">
-            Your next good story starts with a stay.
+      {/* Tall social-style reel: a horizontally scrolling filmstrip */}
+      <section className="bg-forest py-16 text-cream lg:py-20">
+        <div className="text-center">
+          <h2 className="display-title text-[clamp(1.7rem,2.8vw,2.5rem)] text-moss">
+            Real experiences
           </h2>
-          <p className="mx-auto mt-5 max-w-xl text-cream/75">
-            Tell us how you like to travel. We'll point you to the right door.
+          <p className="mt-2 text-[11px] font-medium uppercase tracking-[0.2em] text-moss/70">
+            At Ubuntu Stays
           </p>
-          <div className="mt-9 flex flex-wrap justify-center gap-3">
+        </div>
+        <div className="no-scrollbar mt-10 flex gap-4 overflow-x-auto px-5 sm:px-8 lg:px-[58px]">
+          {reelImages.map((reel, index) => (
             <Link
-              to="/stays"
-              className="btn bg-cream text-forest hover:bg-sand"
+              key={`${reel.slug}-${index}`}
+              to={`/stays/${reel.slug}`}
+              className="group relative aspect-[383/680] w-[230px] shrink-0 overflow-hidden sm:w-[300px] lg:w-[383px]"
             >
-              Find your stay
-              <ArrowRight size={16} />
+              <img
+                src={reel.src}
+                alt={`A stay at ${reel.name}`}
+                loading="lazy"
+                className="h-full w-full object-cover transition duration-700 group-hover:scale-105"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-forest/75 via-transparent to-transparent opacity-0 transition group-hover:opacity-100" />
+              <span className="absolute bottom-6 left-6 translate-y-2 text-[11px] font-medium uppercase tracking-[0.18em] text-cream opacity-0 transition group-hover:translate-y-0 group-hover:opacity-100">
+                {reel.name}
+              </span>
             </Link>
-            <Link
-              to="/contact"
-              className="btn border border-cream/30 text-cream hover:bg-cream/10"
-            >
-              Talk to a human
+          ))}
+        </div>
+      </section>
+
+      {/* Hosts: oversized stacked title beside copy and a paired photo composition */}
+      <section className="bg-cream py-20 lg:py-24">
+        <div className="container-page grid gap-12 lg:grid-cols-2 lg:gap-16">
+          <Reveal>
+            <h1 className="display-title text-[clamp(3.5rem,7vw,5.1rem)] text-pine">
+              Meet your <br /> hosts
+            </h1>
+            <div className="relative mt-10 flex items-end gap-4">
+              <img
+                src={hostImages[0]}
+                alt="A Ubuntu Stays host"
+                loading="lazy"
+                className="aspect-[490/348] w-[68%] object-cover"
+              />
+              <img
+                src={hostImages[1]}
+                alt="A Ubuntu Stays host outdoors"
+                loading="lazy"
+                className="aspect-[267/388] w-[34%] object-cover"
+              />
+            </div>
+          </Reveal>
+
+          <Reveal delay={120} className="flex flex-col justify-center">
+            <p className="max-w-[420px] text-[13px] font-medium uppercase leading-[1.9] tracking-[0.02em] text-pine">
+              We are the people behind Ubuntu Stays — travellers who kept
+              coming home with the same story: the best places were always the
+              ones somebody took the time to recommend.
+            </p>
+            <p className="mt-7 max-w-[420px] text-[13px] leading-[1.9] text-pine/65">
+              So we started visiting every stay ourselves. We look for hosts
+              who care about the small things, houses with a point of view, and
+              the kind of welcome that stays with you long after you leave.
+            </p>
+            <p className="mt-6 text-[11px] font-medium uppercase tracking-[0.16em] text-pine/55">
+              We can&apos;t wait to host you
+            </p>
+            <Link to="/about" className="btn btn-primary mt-8 w-fit">
+              Contact us <ArrowRight size={15} />
             </Link>
-          </div>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* Location: circular map illustration on the left, travel notes on the right */}
+      <section className="bg-sand/50 py-20 lg:py-24">
+        <div className="container-page grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
+          <Reveal>
+            <div className="mx-auto aspect-square w-full max-w-[601px] overflow-hidden rounded-full border border-clay/20">
+              <LocationMap location="Across Africa" className="h-full min-h-0" />
+            </div>
+          </Reveal>
+          <Reveal delay={120}>
+            <h2 className="display-title text-[clamp(2rem,3.2vw,2.5rem)] text-pine">
+              Our location
+            </h2>
+            <p className="mt-6 max-w-[460px] text-[13px] leading-[1.9] text-pine/65">
+              Our stays sit near the places worth travelling for — old towns,
+              empty beaches, national parks and the quiet in between. Here is
+              where to begin.
+            </p>
+            <div className="mt-9 grid max-w-[520px] gap-x-10 gap-y-5 sm:grid-cols-2">
+              {destinations.slice(0, 6).map((destination) => (
+                <Link
+                  key={destination.name}
+                  to={`/stays?destination=${encodeURIComponent(destination.name)}`}
+                  className="group border-b border-pine/15 pb-3"
+                >
+                  <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-pine transition group-hover:text-clay">
+                    {destination.name}
+                  </p>
+                  <p className="mt-1 text-[11px] text-pine/50">
+                    {destination.country} · {destination.stays} stays
+                  </p>
+                </Link>
+              ))}
+            </div>
+            <Link to="/stays" className="btn btn-primary mt-10 w-fit">
+              Explore stays <ArrowRight size={15} />
+            </Link>
+          </Reveal>
         </div>
       </section>
     </>

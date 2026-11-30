@@ -40,7 +40,7 @@ Built with:
 
 Pages included:
 
-- `/` — Landing page with search, featured stays and destinations
+- `/` — Editorial landing page with featured stays, amenities, guest stories and destinations
 - `/stays` — Filterable collection of stays
 - `/stays/:slug` — Stay details, gallery and booking panel
 - `/wishlist` — Saved stays (persisted in localStorage)
