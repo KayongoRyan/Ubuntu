@@ -2,12 +2,12 @@ import { Link } from "react-router-dom";
 
 export default function Logo({ tone = "dark", className = "" }) {
   const light = tone === "light";
-  const ink = light ? "#f9f5f3" : "#22231b";
+  const ink = light ? "#f9f7f2" : "#2d2d2d";
 
   return (
     <Link
       to="/"
-      aria-label="Ubuntu Stays home"
+      aria-label="Ubuntu Residence home"
       className={`inline-flex items-center gap-2.5 ${className}`}
     >
       <svg
@@ -23,7 +23,7 @@ export default function Logo({ tone = "dark", className = "" }) {
           strokeWidth="2.4"
           strokeLinecap="round"
         />
-        <circle cx="17.5" cy="21" r="5.5" fill="#724d31" />
+        <circle cx="17.5" cy="21" r="5.5" fill="#c5a059" />
         <path
           d="M8.5 35V24M26.5 35V24"
           stroke={ink}
@@ -33,16 +33,16 @@ export default function Logo({ tone = "dark", className = "" }) {
       </svg>
       <span className="leading-none">
         <span
-          className="block text-[19px] font-medium uppercase leading-none tracking-[0.02em]"
+          className="font-display block text-[19px] font-bold uppercase leading-none tracking-[0.02em]"
           style={{ color: ink }}
         >
           Ubuntu
         </span>
         <span
-          className="mt-1 block text-[8px] font-bold uppercase tracking-[0.34em]"
-          style={{ color: ink, opacity: 0.55 }}
+          className="font-button mt-1 block text-[8px] font-bold uppercase tracking-[0.28em]"
+          style={{ color: ink, opacity: 0.6 }}
         >
-          Stays
+          Residence
         </span>
       </span>
     </Link>

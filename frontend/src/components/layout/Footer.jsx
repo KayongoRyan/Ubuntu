@@ -4,17 +4,17 @@ import { Link } from "react-router-dom";
 import Logo from "./Logo.jsx";
 
 const explore = [
-  { label: "All stays", to: "/stays" },
-  { label: "Wishlist", to: "/wishlist" },
-  { label: "Our story", to: "/about" },
+  { label: "Availability", to: "/stays" },
+  { label: "Overview", to: "/about" },
+  { label: "Gallery", to: "/stays" },
   { label: "Contact", to: "/contact" },
 ];
 
 const destinationLinks = [
-  { label: "Maasai Mara", to: "/stays?destination=Maasai%20Mara" },
-  { label: "Zanzibar", to: "/stays?destination=Zanzibar" },
-  { label: "Cape Town", to: "/stays?destination=Cape%20Town" },
-  { label: "Lamu", to: "/stays?destination=Lamu" },
+  { label: "Mountain", to: "/stays" },
+  { label: "River", to: "/stays" },
+  { label: "Village", to: "/stays" },
+  { label: "Musanze, Rwanda.", to: "/stays" },
 ];
 
 export default function Footer() {
@@ -34,12 +34,11 @@ export default function Footer() {
         <div className="grid gap-12 lg:grid-cols-[1.5fr_0.7fr_0.8fr] lg:gap-16">
           <div>
             <Logo tone="light" />
-            <h2 className="mt-9 text-[clamp(1.4rem,2vw,1.75rem)] font-light uppercase tracking-[-0.01em]">
-              Join our mailing list
+            <h2 className="mt-9 text-[clamp(1.4rem,2vw,1.75rem)] font-bold tracking-[-0.01em]">
+              Follow Our Story
             </h2>
             <p className="mt-3 max-w-[430px] text-[11px] leading-[1.9] text-cream/60">
-              Be the first to hear about new stays, quiet corners and the
-              occasional good story.
+              @ubunturesidencerwanda
             </p>
 
             {subscribed ? (
@@ -57,14 +56,14 @@ export default function Footer() {
                   required
                   value={email}
                   onChange={(event) => setEmail(event.target.value)}
-                  placeholder="Your email address"
+                  placeholder="Email"
                   className="min-w-0 flex-1 border-b border-cream/35 bg-transparent pb-3 text-[12px] text-cream placeholder:text-cream/35 focus:border-cream focus:outline-none"
                 />
                 <button
                   type="submit"
                   className="border-b border-cream/70 pb-3 text-[11px] font-medium uppercase tracking-[0.16em] text-cream transition hover:border-cream"
                 >
-                  Sign up
+                  Send
                 </button>
               </form>
             )}
@@ -72,7 +71,7 @@ export default function Footer() {
 
           <div>
             <h3 className="text-[11px] font-medium uppercase tracking-[0.2em] text-moss">
-              Explore
+              Home
             </h3>
             <ul className="mt-6 space-y-3">
               {explore.map((link) => (
@@ -90,7 +89,7 @@ export default function Footer() {
 
           <div>
             <h3 className="text-[11px] font-medium uppercase tracking-[0.2em] text-moss">
-              Destinations
+              Map
             </h3>
             <ul className="mt-6 space-y-3">
               {destinationLinks.map((link) => (
@@ -106,8 +105,8 @@ export default function Footer() {
             </ul>
             <div className="mt-8 flex gap-4">
               {[
-                { label: "Instagram", href: "https://instagram.com" },
-                { label: "Facebook", href: "https://facebook.com" },
+                { label: "Instagram", href: "https://instagram.com/ubunturesidencerwanda" },
+                { label: "Pinterest", href: "https://pin.it/6D4uTtIE6" },
               ].map(({ label, href }) => (
                 <a
                   key={label}
@@ -124,8 +123,8 @@ export default function Footer() {
         </div>
 
         <div className="mt-14 flex flex-col gap-4 border-t border-cream/10 pt-6 text-[10px] font-medium uppercase tracking-[0.14em] text-cream/40 sm:flex-row sm:items-center sm:justify-between">
-          <p>© {new Date().getFullYear()} Ubuntu Stays. All rights reserved.</p>
-          <p>Handpicked stays, honest hospitality.</p>
+          <p>© 2026 Ubuntu Residence Rwanda All rights reserved - Powered by Lodgify</p>
+          <p>Musanze, Rwanda. Email: ubunturesidenceltd@gmail.com</p>
         </div>
       </div>
     </footer>

@@ -5,9 +5,9 @@ import { useWishlist } from "../../context/WishlistContext.jsx";
 import Logo from "./Logo.jsx";
 
 const links = [
-  { label: "Stays", to: "/stays" },
-  { label: "Destinations", to: "/#destinations", hash: true },
-  { label: "Our story", to: "/about" },
+  { label: "Availability", to: "/stays" },
+  { label: "Gallery", to: "/#destinations", hash: true },
+  { label: "Overview", to: "/about" },
   { label: "Contact", to: "/contact" },
 ];
 
@@ -105,7 +105,7 @@ export default function Navbar() {
               to="/stays"
               className="hidden border border-cream/75 px-6 py-3.5 text-[11px] font-medium uppercase tracking-[0.18em] text-cream transition hover:bg-cream hover:text-forest sm:inline-flex"
             >
-              Book now
+              Book Now
             </Link>
             <button
               type="button"
@@ -172,10 +172,10 @@ export default function Navbar() {
 
           <div className="shrink-0 px-5 pb-8 sm:px-8">
             <Link to="/stays" className="btn btn-primary w-full">
-              Find your stay <ArrowRight size={16} />
+              Book Now <ArrowRight size={16} />
             </Link>
-            <p className="mt-4 text-center text-[10px] font-medium uppercase tracking-[0.18em] text-cream/40">
-              Nairobi · Cape Town · Zanzibar
+            <p className="mt-4 text-center text-[10px] font-bold uppercase tracking-[0.18em] text-cream/40">
+              Musanze, Rwanda.
             </p>
           </div>
         </div>

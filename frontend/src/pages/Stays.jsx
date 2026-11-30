@@ -11,7 +11,7 @@ import { useDocumentTitle } from "../lib/useDocumentTitle.js";
 const DEFAULT_MAX_PRICE = 450;
 
 export default function Stays() {
-  useDocumentTitle("Find your stay");
+  useDocumentTitle("Availability");
   const [searchParams, setSearchParams] = useSearchParams();
   const destinationParam = searchParams.get("destination") ?? "";
   const guestsParam = Number(searchParams.get("guests")) || 0;
@@ -73,14 +73,14 @@ export default function Stays() {
 
   const heading = destination
     ? `Stays in ${destination}`
-    : "Every stay in the collection";
+    : "Ubuntu Residence";
 
   return (
     <>
       <PageHeader
-        eyebrow="The collection"
-        title="Find your kind of stay"
-        description="Nine small places with big character. Filter by place, style and budget — then take your time."
+        eyebrow="Availability"
+        title="Ubuntu Residence"
+        description="Perfect for families, friends & professionals seeking serenity, modern comfort, & cultural warmth near Volcanoes."
       >
         <div className="mt-10 grid gap-4 rounded-[1.5rem] border border-line bg-cream p-5 shadow-lg shadow-forest/5 sm:grid-cols-2 lg:grid-cols-[1.1fr_1fr_1.2fr_0.9fr_auto] lg:items-stretch">
           <div className="rounded-xl border border-line bg-white px-4 py-3">
