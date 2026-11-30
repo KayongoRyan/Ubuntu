@@ -1,0 +1,128 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Fraunces", ui-serif, Georgia, serif;
+
+  --color-cream: #faf6ee;
+  --color-sand: #f2e9da;
+  --color-sand-deep: #e6d7c3;
+  --color-forest: #14251c;
+  --color-pine: #1f3a2c;
+  --color-moss: #5f7264;
+  --color-clay: #bd6644;
+  --color-clay-dark: #a85738;
+  --color-clay-soft: #f0d9cd;
+  --color-gold: #c7a76b;
+  --color-line: #e4dacb;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-cream font-sans text-forest antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display font-normal;
+  }
+
+  ::selection {
+    @apply bg-clay text-cream;
+  }
+
+  :where(a, button, input, select, textarea, summary):focus-visible {
+    @apply outline-none ring-2 ring-clay/60 ring-offset-2 ring-offset-cream;
+  }
+}
+
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-[1280px] px-5 sm:px-8 lg:px-12;
+  }
+
+  .eyebrow {
+    @apply text-[11px] font-bold uppercase tracking-[0.24em] text-clay;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold transition duration-300 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .btn-primary {
+    @apply bg-forest text-cream hover:bg-pine;
+  }
+
+  .btn-clay {
+    @apply bg-clay text-cream hover:bg-clay-dark;
+  }
+
+  .btn-outline {
+    @apply border border-forest/20 text-forest hover:border-forest hover:bg-forest hover:text-cream;
+  }
+
+  .btn-ghost {
+    @apply text-forest hover:bg-forest/5;
+  }
+
+  .field-label {
+    @apply text-[10px] font-bold uppercase tracking-[0.18em] text-forest/45;
+  }
+
+  .field {
+    @apply w-full bg-transparent text-sm font-medium text-forest placeholder:text-forest/35 focus:outline-none;
+  }
+
+  .card {
+    @apply rounded-[1.6rem] border border-line bg-white;
+  }
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity 700ms ease,
+    transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@keyframes hero-zoom {
+  from {
+    transform: scale(1.06);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+.hero-image {
+  animation: hero-zoom 1.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .hero-image {
+    animation: none;
+  }
+}
