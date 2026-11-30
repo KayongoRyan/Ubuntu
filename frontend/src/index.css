@@ -90,6 +90,62 @@
     @apply w-full bg-transparent text-sm font-medium text-pine placeholder:text-pine/35 focus:outline-none;
   }
 
+  .reference-nav-link {
+    position: relative;
+    font-family: "Open Sans", ui-sans-serif, system-ui, sans-serif;
+    font-size: 16px;
+    line-height: 1.15;
+    font-weight: 400;
+    color: #ffffff;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .reference-nav-link::after {
+    content: "";
+    display: block;
+    width: 0;
+    height: 2px;
+    margin-top: 4px;
+    background-color: #b75e45;
+    transition: width 300ms ease-in;
+  }
+
+  .reference-nav-link:hover::after,
+  .reference-nav-link.active::after {
+    width: 100%;
+  }
+
+  .reference-mobile-link {
+    font-family: "Open Sans", ui-sans-serif, system-ui, sans-serif;
+    font-size: 16px;
+    line-height: 1.15;
+    font-weight: 400;
+    color: #b75e45;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .reference-book-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 40px;
+    border-radius: 57px;
+    background-color: #b75e45;
+    color: #000000;
+    font-family: "Nunito", ui-sans-serif, system-ui, sans-serif;
+    font-size: 16px;
+    line-height: 1.15;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background-color 200ms ease;
+  }
+
+  .reference-book-btn:hover {
+    background-color: #924b37;
+  }
+
   .card {
     @apply border border-line bg-white;
   }
