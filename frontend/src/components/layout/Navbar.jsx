@@ -26,14 +26,7 @@ function isLinkActive(link, location) {
   );
 }
 
-function NavItems({ links, location, variant = "nav", onNavigate }) {
-  const className =
-    variant === "menu"
-      ? "haven-menu-link"
-      : variant === "mobile"
-        ? "reference-mobile-link"
-        : "reference-nav-link";
-
+function NavItems({ links, location, onNavigate }) {
   return links.map((link) => {
     const active = isLinkActive(link, location);
 
@@ -43,7 +36,7 @@ function NavItems({ links, location, variant = "nav", onNavigate }) {
           to={link.to}
           onClick={onNavigate}
           aria-current={active ? "page" : undefined}
-          className={`${className}${active ? " active" : ""}`}
+          className={`haven-menu-link${active ? " active" : ""}`}
         >
           {link.label}
         </Link>
@@ -79,9 +72,8 @@ function MenuButton({ open, onClick, className = "" }) {
       onClick={onClick}
       aria-label={open ? "Close menu" : "Open menu"}
       aria-expanded={open}
-      className={`flex items-center justify-between font-sans text-[14px] transition-colors duration-200 ${
-        open ? "bg-[#0c388d] text-white" : "bg-[#f6f6f6] text-[#252320]"
-      } ${className}`}
+      aria-controls="site-menu"
+      className={`flex items-center justify-between bg-[#f6f6f6] font-sans text-[14px] text-[#252320] transition-colors duration-200 hover:bg-[#ededed] ${className}`}
     >
       <span className="pl-3 md:pl-5">Menu</span>
       <span className="mr-3 flex w-[18px] flex-col gap-[6px] md:mr-5 md:w-[60px] md:gap-[7px]" aria-hidden="true">
@@ -101,13 +93,6 @@ export default function Navbar() {
   }, [location.pathname, location.hash]);
 
   useEffect(() => {
-    document.body.style.overflow = open ? "hidden" : "";
-    return () => {
-      document.body.style.overflow = "";
-    };
-  }, [open]);
-
-  useEffect(() => {
     if (!open) return undefined;
     const onKeyDown = (event) => {
       if (event.key === "Escape") setOpen(false);
@@ -119,42 +104,40 @@ export default function Navbar() {
   const toggle = () => setOpen((current) => !current);
 
   return (
-    <>
-      <header className="sticky top-0 z-40 w-full bg-[#2e2e2e] text-white">
-        <div className="relative flex h-[104px] w-full items-center justify-between px-6">
-          <BrandLogo />
+    <header className="sticky top-0 z-40 w-full bg-[#2e2e2e] text-white">
+      <div className="relative flex h-[104px] w-full items-center justify-between px-6">
+        <BrandLogo />
 
-          <div className="absolute left-1/2 top-1/2 hidden -translate-x-1/2 -translate-y-1/2 md:block">
-            <MenuButton open={open} onClick={toggle} className="h-[64px] w-[420px]" />
-          </div>
-
-          <div className="ml-auto flex items-center gap-4">
-            <div className="hidden md:block">
-              <BookNow />
-            </div>
-            <MenuButton open={open} onClick={toggle} className="h-[64px] w-[92px] md:hidden" />
-          </div>
+        <div className="absolute left-1/2 top-1/2 hidden -translate-x-1/2 -translate-y-1/2 md:block">
+          <MenuButton open={open} onClick={toggle} className="h-[64px] w-[420px]" />
         </div>
-      </header>
 
-      {open && (
-        <div
-          className="fixed inset-x-0 bottom-0 top-[104px] z-[60] overflow-y-auto bg-[#0c388d] text-white"
-          role="dialog"
-          aria-modal="true"
-          aria-label="Site menu"
-        >
-          <nav aria-label="Menu navigation" className="mx-auto w-full max-w-[420px] px-6 pt-2">
-            <ul className="flex flex-col">
-              <NavItems links={links} location={location} variant="menu" onNavigate={() => setOpen(false)} />
-            </ul>
-          </nav>
-
-          <div className="mx-auto w-full max-w-[420px] px-6 pb-12 pt-8">
-            <BookNow className="!bg-white !px-8 !py-2.5 !text-[14px] !text-[#0c388d]" />
+        <div className="ml-auto flex items-center gap-4">
+          <div className="hidden md:block">
+            <BookNow />
           </div>
+          <MenuButton open={open} onClick={toggle} className="h-[64px] w-[92px] md:hidden" />
         </div>
-      )}
-    </>
+      </div>
+
+      <div
+        id="site-menu"
+        aria-label="Site menu"
+        aria-hidden={!open}
+        className={`absolute right-6 top-[104px] z-[60] w-[calc(100vw-48px)] max-w-[420px] bg-[#f6f6f6] text-[#252320] shadow-[0_18px_40px_rgba(0,0,0,0.22)] transition-[opacity,transform] duration-300 ease-out md:left-1/2 md:right-auto md:-translate-x-1/2 ${
+          open ? "pointer-events-auto translate-y-0 opacity-100" : "pointer-events-none -translate-y-2 opacity-0"
+        }`}
+      >
+        <nav aria-label="Menu navigation" className="px-6 pb-6 pt-2">
+          <ul className="flex flex-col">
+            <NavItems links={links} location={location} onNavigate={() => setOpen(false)} />
+          </ul>
+        </nav>
+
+        <div className="px-6 pb-8">
+          <BookNow className="!px-8 !py-2.5 !text-[14px]" />
+        </div>
+      </div>
+    </header>
   );
 }
