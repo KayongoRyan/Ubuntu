@@ -205,35 +205,36 @@ export default function Home() {
           {featured.map((stay, index) => {
             const shortName = stay.name.split(" ")[0];
             return (
-              <Link
-                key={stay.id}
-                to={`/stays/${stay.slug}`}
-                className={`group flex flex-col items-center text-center ${stayCardOffsets[index]}`}
-              >
-                <h2
-                  aria-label={stay.name}
-                  className="display-title text-[22px] font-normal leading-[27.104px] text-pine lg:text-[40px] lg:leading-[49.28px]"
+              <Reveal key={stay.id} delay={index * 80} className={stayCardOffsets[index]}>
+                <Link
+                  to={`/stays/${stay.slug}`}
+                  className="group flex flex-col items-center text-center"
                 >
-                  {shortName}
-                </h2>
+                  <h2
+                    aria-label={stay.name}
+                    className="display-title text-[22px] font-normal leading-[27.104px] text-pine lg:text-[40px] lg:leading-[49.28px]"
+                  >
+                    {shortName}
+                  </h2>
 
-                <div className="relative mt-[8px] aspect-[343/374] w-full overflow-hidden rounded-[10px] lg:mt-[14px] lg:aspect-[434/423]">
-                  <img
-                    src={stay.image}
-                    alt={stay.location}
-                    loading="lazy"
-                    className="h-full w-full object-cover transition duration-700 group-hover:scale-105"
-                  />
-                  <span
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-0 bg-[rgba(47,47,36,0.18)]"
-                  />
-                </div>
+                  <div className="relative mt-[8px] aspect-[343/374] w-full overflow-hidden rounded-[10px] lg:sticky lg:top-[238px] lg:z-10 lg:mt-[14px] lg:aspect-[434/423]">
+                    <img
+                      src={stay.image}
+                      alt={stay.location}
+                      loading="lazy"
+                      className="h-full w-full object-cover transition duration-700 group-hover:scale-105"
+                    />
+                    <span
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-0 bg-[rgba(47,47,36,0.18)]"
+                    />
+                  </div>
 
-                <span className="mt-[24px] flex h-[59px] w-[166px] items-center justify-center rounded-[10px] border border-forest bg-transparent text-center text-[17px] font-medium leading-normal tracking-[0.02em] text-forest transition group-hover:bg-forest group-hover:text-cream lg:mt-[28px] lg:h-[68px] lg:w-[212px] lg:text-[18.7px]">
-                  Learn more
-                </span>
-              </Link>
+                  <span className="relative z-20 mt-[24px] flex h-[59px] w-[166px] items-center justify-center rounded-[10px] border border-forest bg-cream text-center text-[17px] font-medium leading-normal tracking-[0.02em] text-forest transition group-hover:bg-forest group-hover:text-cream lg:mt-[28px] lg:h-[68px] lg:w-[212px] lg:text-[18.7px]">
+                    Learn more
+                  </span>
+                </Link>
+              </Reveal>
             );
           })}
         </div>
