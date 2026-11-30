@@ -2,13 +2,18 @@ import { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
 import { Link, useLocation } from "react-router-dom";
 
-const links = [
+const leftLinks = [
   { label: "Home", to: "/", end: true },
   { label: "The Residence", to: "/about" },
   { label: "Gallery", to: "/#destinations", hash: "#destinations" },
+];
+
+const rightLinks = [
   { label: "Experiences", to: "/stays" },
   { label: "Location", to: "/#map", hash: "#map" },
 ];
+
+const allLinks = [...leftLinks, ...rightLinks];
 
 function isLinkActive(link, location) {
   const basePath = link.to.split("#")[0] || "/";
@@ -27,7 +32,7 @@ function isLinkActive(link, location) {
   );
 }
 
-function NavItems({ location, mobile, onNavigate }) {
+function NavItems({ links, location, mobile, onNavigate }) {
   return links.map((link) => {
     const active = isLinkActive(link, location);
     const className = mobile ? "reference-mobile-link" : "reference-nav-link";
@@ -45,6 +50,18 @@ function NavItems({ location, mobile, onNavigate }) {
       </li>
     );
   });
+}
+
+function BrandLogo() {
+  return (
+    <Link to="/" aria-label="Ubuntu Residence home" className="block">
+      <img
+        src="/ubuntu-residence-logo.png"
+        alt="Ubuntu Residence Rwanda"
+        className="h-[64px] w-[64px] object-contain"
+      />
+    </Link>
+  );
 }
 
 function BookNow({ className = "" }) {
@@ -87,51 +104,53 @@ export default function Navbar() {
           isHome ? "absolute top-0 bg-transparent" : "sticky top-0 bg-[#2e2e2e]"
         }`}
       >
-        <div className="flex h-[117px] w-full items-center justify-between px-8 pt-2">
-          <Link to="/" aria-label="Ubuntu Residence home" className="shrink-0">
-            <img
-              src="/ubuntu-residence-logo.png"
-              alt="Ubuntu Residence Rwanda"
-              className="h-[109px] w-[109px] object-contain"
-            />
-          </Link>
-
-          <nav aria-label="Main navigation" className="hidden xl:block">
-            <ul className="flex items-baseline gap-8">
-              <NavItems location={location} />
+        <div className="relative flex h-[88px] w-full items-center px-6">
+          <nav
+            aria-label="Main navigation"
+            className="hidden w-full items-center justify-between xl:flex"
+          >
+            <ul className="flex items-center gap-6">
+              <NavItems links={leftLinks} location={location} />
+            </ul>
+            <ul className="flex items-center gap-6">
+              <NavItems links={rightLinks} location={location} />
               <li>
                 <BookNow />
               </li>
             </ul>
           </nav>
 
+          <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2">
+            <BrandLogo />
+          </div>
+
           <button
             type="button"
             onClick={() => setOpen((current) => !current)}
             aria-label={open ? "Close menu" : "Open menu"}
             aria-expanded={open}
-            className="grid h-10 w-10 place-items-center text-[#b75e45] xl:hidden"
+            className="ml-auto grid h-10 w-10 place-items-center text-[#b75e45] xl:hidden"
           >
-            {open ? <X size={24} strokeWidth={1.6} /> : <Menu size={24} strokeWidth={1.6} />}
+            {open ? <X size={22} strokeWidth={1.5} /> : <Menu size={22} strokeWidth={1.5} />}
           </button>
         </div>
       </header>
 
       {open && (
         <div
-          className="fixed inset-x-0 bottom-0 top-[113px] z-[60] flex flex-col bg-white text-[#b75e45] xl:hidden"
+          className="fixed inset-x-0 bottom-0 top-[88px] z-[60] flex flex-col bg-white text-[#b75e45] xl:hidden"
           role="dialog"
           aria-modal="true"
           aria-label="Site menu"
         >
           <nav aria-label="Mobile navigation" className="flex flex-1 items-center justify-center px-8">
-            <ul className="flex flex-col gap-[31px] text-center">
-              <NavItems location={location} mobile onNavigate={() => setOpen(false)} />
+            <ul className="flex flex-col gap-7 text-center">
+              <NavItems links={allLinks} location={location} mobile onNavigate={() => setOpen(false)} />
             </ul>
           </nav>
 
-          <div className="flex flex-col items-center pb-10">
-            <BookNow className="!px-9 !py-2.5 !text-[14px]" />
+          <div className="flex flex-col items-center pb-8">
+            <BookNow className="!px-8 !py-2.5 !text-[14px]" />
           </div>
         </div>
       )}

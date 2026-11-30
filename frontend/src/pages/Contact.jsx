@@ -272,7 +272,7 @@ export default function Contact() {
         </div>
       </section>
 
-      <section id="rates" className="scroll-mt-[117px] border-t border-line bg-sand/40 py-16 sm:py-20">
+      <section id="rates" className="scroll-mt-[88px] border-t border-line bg-sand/40 py-16 sm:py-20">
         <div className="container-page max-w-3xl">
           <p className="eyebrow">Policy and notes</p>
           <h2 className="mt-3 text-3xl sm:text-4xl">Standard price</h2>
