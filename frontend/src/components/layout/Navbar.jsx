@@ -52,6 +52,7 @@ function BrandLogo() {
         src="/ubuntu-residence-logo.png"
         alt="Ubuntu Residence Rwanda"
         className="h-[88px] w-[88px] object-contain"
+        style={{ filter: "brightness(0) drop-shadow(0 0 2px rgba(255,255,255,0.95))" }}
       />
     </Link>
   );
@@ -104,7 +105,7 @@ export default function Navbar() {
   const toggle = () => setOpen((current) => !current);
 
   return (
-    <header className="sticky top-0 z-40 w-full bg-[#2e2e2e] text-white">
+    <header className="sticky top-0 z-40 w-full bg-transparent text-[#252320]">
       <div className="relative flex h-[104px] w-full items-center justify-between px-6">
         <BrandLogo />
 
