@@ -4,11 +4,10 @@ import { Link, useLocation } from "react-router-dom";
 
 const links = [
   { label: "Home", to: "/", end: true },
-  { label: "Overview", to: "/about" },
-  { label: "Availability", to: "/stays" },
+  { label: "The Residence", to: "/about" },
   { label: "Gallery", to: "/#destinations", hash: "#destinations" },
-  { label: "Contact", to: "/contact" },
-  { label: "Reviews", to: "/#reviews", hash: "#reviews" },
+  { label: "Experiences", to: "/stays" },
+  { label: "Location", to: "/#map", hash: "#map" },
 ];
 
 function isLinkActive(link, location) {
@@ -46,31 +45,6 @@ function NavItems({ location, mobile, onNavigate }) {
       </li>
     );
   });
-}
-
-function LanguageCurrency({ mobile = false }) {
-  return (
-    <div
-      className={`flex items-center ${
-        mobile ? "gap-6 text-[#b75e45]" : "gap-1 text-white"
-      }`}
-    >
-      <button
-        type="button"
-        aria-label="Change Language"
-        className="font-sans text-[16px] leading-5 transition hover:underline"
-      >
-        {mobile ? "English" : "EN"}
-      </button>
-      <button
-        type="button"
-        aria-label="Change Currency"
-        className="font-sans text-[16px] leading-5 transition hover:underline"
-      >
-        EUR
-      </button>
-    </div>
-  );
 }
 
 function BookNow({ className = "" }) {
@@ -126,9 +100,6 @@ export default function Navbar() {
             <ul className="flex items-baseline gap-8">
               <NavItems location={location} />
               <li>
-                <LanguageCurrency />
-              </li>
-              <li>
                 <BookNow />
               </li>
             </ul>
@@ -159,8 +130,7 @@ export default function Navbar() {
             </ul>
           </nav>
 
-          <div className="flex flex-col items-center gap-4 pb-10">
-            <LanguageCurrency mobile />
+          <div className="flex flex-col items-center pb-10">
             <BookNow className="!px-9 !py-2.5 !text-[14px]" />
           </div>
         </div>
