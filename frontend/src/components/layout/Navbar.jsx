@@ -2,18 +2,13 @@ import { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
 import { Link, useLocation } from "react-router-dom";
 
-const leftLinks = [
+const links = [
   { label: "Home", to: "/", end: true },
   { label: "The Residence", to: "/about" },
   { label: "Gallery", to: "/#destinations", hash: "#destinations" },
-];
-
-const rightLinks = [
-  { label: "Experiences", to: "/stays" },
+  { label: "Experience", to: "/stays" },
   { label: "Location", to: "/#map", hash: "#map" },
 ];
-
-const allLinks = [...leftLinks, ...rightLinks];
 
 function isLinkActive(link, location) {
   const basePath = link.to.split("#")[0] || "/";
@@ -99,35 +94,32 @@ export default function Navbar() {
   return (
     <>
       <header className="sticky top-0 z-40 w-full bg-[#2e2e2e] text-white">
-        <div className="relative flex h-[104px] w-full items-center px-6">
-          <nav
-            aria-label="Main navigation"
-            className="hidden w-full items-center justify-between md:flex"
-          >
-            <ul className="flex items-center gap-6">
-              <NavItems links={leftLinks} location={location} />
-            </ul>
-            <ul className="flex items-center gap-6">
-              <NavItems links={rightLinks} location={location} />
-              <li>
-                <BookNow />
-              </li>
-            </ul>
-          </nav>
-
-          <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2">
+        <div className="grid h-[104px] w-full grid-cols-[1fr_auto_1fr] items-center px-6">
+          <div className="justify-self-start">
             <BrandLogo />
           </div>
 
-          <button
-            type="button"
-            onClick={() => setOpen((current) => !current)}
-            aria-label={open ? "Close menu" : "Open menu"}
-            aria-expanded={open}
-            className="ml-auto grid h-10 w-10 place-items-center text-[#b75e45] md:hidden"
-          >
-            {open ? <X size={22} strokeWidth={1.5} /> : <Menu size={22} strokeWidth={1.5} />}
-          </button>
+          <nav aria-label="Main navigation" className="hidden justify-self-center md:block">
+            <ul className="flex items-center gap-7">
+              <NavItems links={links} location={location} />
+            </ul>
+          </nav>
+
+          <div className="justify-self-end">
+            <div className="hidden md:block">
+              <BookNow />
+            </div>
+
+            <button
+              type="button"
+              onClick={() => setOpen((current) => !current)}
+              aria-label={open ? "Close menu" : "Open menu"}
+              aria-expanded={open}
+              className="grid h-10 w-10 place-items-center text-[#b75e45] md:hidden"
+            >
+              {open ? <X size={22} strokeWidth={1.5} /> : <Menu size={22} strokeWidth={1.5} />}
+            </button>
+          </div>
         </div>
       </header>
 
@@ -140,7 +132,7 @@ export default function Navbar() {
         >
           <nav aria-label="Mobile navigation" className="flex flex-1 items-center justify-center px-8">
             <ul className="flex flex-col gap-7 text-center">
-              <NavItems links={allLinks} location={location} mobile onNavigate={() => setOpen(false)} />
+              <NavItems links={links} location={location} mobile onNavigate={() => setOpen(false)} />
             </ul>
           </nav>
 
