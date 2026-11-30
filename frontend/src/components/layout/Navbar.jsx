@@ -7,8 +7,6 @@ const links = [
   { label: "Overview", to: "/about" },
   { label: "Availability", to: "/stays" },
   { label: "Gallery", to: "/#destinations", hash: "#destinations" },
-  { label: "Rates", to: "/contact#rates", hash: "#rates" },
-  { label: "Map", to: "/#map", hash: "#map" },
   { label: "Contact", to: "/contact" },
   { label: "Reviews", to: "/#reviews", hash: "#reviews" },
 ];
