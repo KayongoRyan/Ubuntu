@@ -1,7 +1,10 @@
+import { useRef, useState } from "react";
 import {
   ArrowRight,
   BedDouble,
   Flame,
+  Pause,
+  Play,
   ShowerHead,
   Sparkles,
   Star,
@@ -128,6 +131,61 @@ function Marquee() {
         <span>{line.repeat(4)}</span>
       </div>
     </div>
+  );
+}
+
+function ReelVideoCard({ reel }) {
+  const videoRef = useRef(null);
+  const [playing, setPlaying] = useState(false);
+
+  const togglePlayback = () => {
+    const video = videoRef.current;
+    if (!video) return;
+
+    if (video.paused) {
+      video.play().catch(() => setPlaying(false));
+    } else {
+      video.pause();
+    }
+  };
+
+  return (
+    <article className="group relative aspect-[383/680] w-[230px] shrink-0 overflow-hidden sm:w-[300px] lg:w-[383px]">
+      <video
+        ref={videoRef}
+        src={reel.src}
+        poster={reel.poster}
+        muted
+        loop
+        playsInline
+        preload="none"
+        aria-hidden="true"
+        onPlay={() => setPlaying(true)}
+        onPause={() => setPlaying(false)}
+        className="h-full w-full object-cover transition duration-700 group-hover:scale-105"
+      />
+      <button
+        type="button"
+        onClick={togglePlayback}
+        aria-label={`${playing ? "Pause" : "Play"} video for ${reel.name}`}
+        className="absolute inset-0 z-10 flex items-center justify-center transition hover:bg-forest/20 focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-cream"
+      >
+        <span className="flex h-14 w-14 items-center justify-center rounded-full border border-cream/60 bg-forest/50 text-cream backdrop-blur-sm transition group-hover:scale-105">
+          {playing ? (
+            <Pause size={20} className="fill-current" />
+          ) : (
+            <Play size={20} className="ml-0.5 fill-current" />
+          )}
+        </span>
+      </button>
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-forest/75 via-transparent to-transparent opacity-0 transition group-hover:opacity-100 group-focus-within:opacity-100" />
+      <Link
+        to={`/stays/${reel.slug}`}
+        className="absolute bottom-6 left-6 z-20 translate-y-2 text-[11px] font-medium uppercase tracking-[0.18em] text-cream opacity-0 transition hover:text-white focus-visible:translate-y-0 focus-visible:opacity-100 group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:translate-y-0 group-focus-within:opacity-100"
+      >
+        {reel.name}
+      </Link>
+    </article>
   );
 }
 
@@ -347,28 +405,7 @@ export default function Home() {
         </div>
         <div className="no-scrollbar mt-10 flex gap-4 overflow-x-auto px-5 sm:px-8 lg:px-[58px]">
           {reelVideos.map((reel, index) => (
-            <Link
-              key={`${reel.slug}-${index}`}
-              to={`/stays/${reel.slug}`}
-              aria-label={`Explore ${reel.name}`}
-              className="group relative aspect-[383/680] w-[230px] shrink-0 overflow-hidden sm:w-[300px] lg:w-[383px]"
-            >
-              <video
-                src={reel.src}
-                poster={reel.poster}
-                autoPlay
-                muted
-                loop
-                playsInline
-                preload="metadata"
-                aria-hidden="true"
-                className="h-full w-full object-cover transition duration-700 group-hover:scale-105"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-forest/75 via-transparent to-transparent opacity-0 transition group-hover:opacity-100" />
-              <span className="absolute bottom-6 left-6 translate-y-2 text-[11px] font-medium uppercase tracking-[0.18em] text-cream opacity-0 transition group-hover:translate-y-0 group-hover:opacity-100">
-                {reel.name}
-              </span>
-            </Link>
+            <ReelVideoCard key={`${reel.slug}-${index}`} reel={reel} />
           ))}
         </div>
       </section>
