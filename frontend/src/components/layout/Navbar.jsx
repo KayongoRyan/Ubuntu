@@ -74,7 +74,7 @@ function MenuButton({ open, onClick, className = "" }) {
       aria-label={open ? "Close menu" : "Open menu"}
       aria-expanded={open}
       aria-controls="site-menu"
-      className={`flex items-center justify-between bg-[#f6f6f6] font-sans text-[14px] text-[#252320] transition-colors duration-200 hover:bg-[#ededed] ${className}`}
+      className={`flex items-center justify-between bg-transparent font-sans text-[14px] text-[#252320] transition-opacity duration-200 hover:opacity-70 ${className}`}
     >
       <span className="pl-3 md:pl-5">Menu</span>
       <span className="mr-3 flex w-[18px] flex-col gap-[6px] md:mr-5 md:w-[60px] md:gap-[7px]" aria-hidden="true">
