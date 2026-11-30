@@ -91,6 +91,34 @@ const hostImages = [
   "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=800&q=80",
 ];
 
+const reelVideoSources = [
+  {
+    src: "https://assets.mixkit.co/active_storage/video_items/100174/1721166924/100174-video-360.mp4",
+    poster:
+      "https://assets.mixkit.co/active_storage/video_items/100174/1721166924/100174-video-thumb-360-0.jpg",
+  },
+  {
+    src: "https://assets.mixkit.co/videos/40657/40657-360.mp4",
+    poster: "https://assets.mixkit.co/videos/40657/40657-thumb-360-0.jpg",
+  },
+  {
+    src: "https://assets.mixkit.co/videos/51501/51501-360.mp4",
+    poster: "https://assets.mixkit.co/videos/51501/51501-thumb-360-0.jpg",
+  },
+  {
+    src: "https://assets.mixkit.co/videos/51791/51791-360.mp4",
+    poster: "https://assets.mixkit.co/videos/51791/51791-thumb-360-0.jpg",
+  },
+  {
+    src: "https://assets.mixkit.co/videos/51502/51502-360.mp4",
+    poster: "https://assets.mixkit.co/videos/51502/51502-thumb-360-0.jpg",
+  },
+  {
+    src: "https://assets.mixkit.co/videos/26112/26112-360.mp4",
+    poster: "https://assets.mixkit.co/videos/26112/26112-thumb-360-0.jpg",
+  },
+];
+
 function Marquee() {
   const line = "LOVED BY TRAVELLERS ↟ HUNDREDS OF 5-STAR REVIEWS ↟ ";
   return (
@@ -107,8 +135,8 @@ export default function Home() {
   useDocumentTitle("Handpicked stays across Africa");
 
   const featured = stays.filter((stay) => stay.featured).slice(0, 3);
-  const reelImages = stays.slice(0, 6).map((stay) => ({
-    src: stay.gallery?.[1] ?? stay.image,
+  const reelVideos = stays.slice(0, 6).map((stay, index) => ({
+    ...reelVideoSources[index],
     name: stay.name,
     slug: stay.slug,
   }));
@@ -318,16 +346,22 @@ export default function Home() {
           </p>
         </div>
         <div className="no-scrollbar mt-10 flex gap-4 overflow-x-auto px-5 sm:px-8 lg:px-[58px]">
-          {reelImages.map((reel, index) => (
+          {reelVideos.map((reel, index) => (
             <Link
               key={`${reel.slug}-${index}`}
               to={`/stays/${reel.slug}`}
+              aria-label={`Explore ${reel.name}`}
               className="group relative aspect-[383/680] w-[230px] shrink-0 overflow-hidden sm:w-[300px] lg:w-[383px]"
             >
-              <img
+              <video
                 src={reel.src}
-                alt={`A stay at ${reel.name}`}
-                loading="lazy"
+                poster={reel.poster}
+                autoPlay
+                muted
+                loop
+                playsInline
+                preload="metadata"
+                aria-hidden="true"
                 className="h-full w-full object-cover transition duration-700 group-hover:scale-105"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-forest/75 via-transparent to-transparent opacity-0 transition group-hover:opacity-100" />
