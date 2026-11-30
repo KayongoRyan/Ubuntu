@@ -75,7 +75,6 @@ function BookNow({ className = "" }) {
 export default function Navbar() {
   const [open, setOpen] = useState(false);
   const location = useLocation();
-  const isHome = location.pathname === "/";
 
   useEffect(() => {
     setOpen(false);
@@ -99,11 +98,7 @@ export default function Navbar() {
 
   return (
     <>
-      <header
-        className={`z-40 w-full text-white transition-colors duration-300 ${
-          isHome ? "absolute top-0 bg-transparent" : "sticky top-0 bg-[#2e2e2e]"
-        }`}
-      >
+      <header className="sticky top-0 z-40 w-full bg-[#2e2e2e] text-white">
         <div className="relative flex h-[104px] w-full items-center px-6">
           <nav
             aria-label="Main navigation"
