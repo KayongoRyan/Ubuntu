@@ -368,7 +368,7 @@ export default function Home() {
       <Marquee />
 
       {/* Guest stories: a staggered three-column wall of review cards */}
-      <section className="bg-cream py-20 lg:py-24">
+      <section id="reviews" className="scroll-mt-[117px] bg-cream py-20 lg:py-24">
         <div className="container-page">
           <h2 className="display-title text-center text-[clamp(2rem,3.2vw,2.9rem)] text-pine">
             Reviews
@@ -458,7 +458,7 @@ export default function Home() {
       </section>
 
       {/* Location: circular map illustration on the left, travel notes on the right */}
-      <section className="bg-sand/50 py-20 lg:py-24">
+      <section id="map" className="scroll-mt-[117px] bg-sand/50 py-20 lg:py-24">
         <div className="container-page grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
           <Reveal>
             <div className="mx-auto aspect-square w-full max-w-[601px] overflow-hidden rounded-full border border-clay/20">

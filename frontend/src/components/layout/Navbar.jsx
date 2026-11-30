@@ -1,33 +1,96 @@
 import { useEffect, useState } from "react";
-import { ArrowRight, Heart, Menu, X } from "lucide-react";
-import { Link, NavLink, useLocation } from "react-router-dom";
-import { useWishlist } from "../../context/WishlistContext.jsx";
-import Logo from "./Logo.jsx";
+import { Menu, X } from "lucide-react";
+import { Link, useLocation } from "react-router-dom";
 
 const links = [
-  { label: "Availability", to: "/stays" },
-  { label: "Gallery", to: "/#destinations", hash: true },
+  { label: "Home", to: "/", end: true },
   { label: "Overview", to: "/about" },
+  { label: "Availability", to: "/stays" },
+  { label: "Gallery", to: "/#destinations", hash: "#destinations" },
+  { label: "Rates", to: "/contact#rates", hash: "#rates" },
+  { label: "Map", to: "/#map", hash: "#map" },
   { label: "Contact", to: "/contact" },
+  { label: "Reviews", to: "/#reviews", hash: "#reviews" },
 ];
+
+function isLinkActive(link, location) {
+  const basePath = link.to.split("#")[0] || "/";
+
+  if (link.hash) {
+    return location.pathname === basePath && location.hash === link.hash;
+  }
+
+  if (link.end) {
+    return location.pathname === basePath;
+  }
+
+  return (
+    location.pathname === basePath ||
+    location.pathname.startsWith(`${basePath === "/" ? "/" : `${basePath}/`}`)
+  );
+}
+
+function NavItems({ location, mobile, onNavigate }) {
+  return links.map((link) => {
+    const active = isLinkActive(link, location);
+    const className = mobile ? "reference-mobile-link" : "reference-nav-link";
+
+    return (
+      <li key={link.label}>
+        <Link
+          to={link.to}
+          onClick={onNavigate}
+          aria-current={active ? "page" : undefined}
+          className={`${className}${active ? " active" : ""}`}
+        >
+          {link.label}
+        </Link>
+      </li>
+    );
+  });
+}
+
+function LanguageCurrency({ mobile = false }) {
+  return (
+    <div
+      className={`flex items-center ${
+        mobile ? "gap-6 text-[#b75e45]" : "gap-1 text-white"
+      }`}
+    >
+      <button
+        type="button"
+        aria-label="Change Language"
+        className="font-sans text-[16px] leading-5 transition hover:underline"
+      >
+        {mobile ? "English" : "EN"}
+      </button>
+      <button
+        type="button"
+        aria-label="Change Currency"
+        className="font-sans text-[16px] leading-5 transition hover:underline"
+      >
+        EUR
+      </button>
+    </div>
+  );
+}
+
+function BookNow({ className = "" }) {
+  return (
+    <Link to="/stays" className={`reference-book-btn ${className}`}>
+      Book Now
+    </Link>
+  );
+}
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
-  const { count } = useWishlist();
   const location = useLocation();
   const isHome = location.pathname === "/";
 
   useEffect(() => {
     setOpen(false);
   }, [location.pathname, location.hash]);
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
 
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
@@ -45,138 +108,62 @@ export default function Navbar() {
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [open]);
 
-  const headerClasses = [
-    "sticky top-0 z-40 w-full text-cream transition-colors duration-300",
-    isHome ? "-mb-[90px]" : "bg-forest",
-    scrolled ? "bg-forest/95 backdrop-blur-md" : isHome ? "bg-transparent" : "",
-  ]
-    .filter(Boolean)
-    .join(" ");
-
   return (
     <>
-      <header className={headerClasses}>
-        <div className="mx-auto flex h-[90px] w-full max-w-[1400px] items-center justify-between gap-6 px-5 sm:px-8 lg:px-[58px]">
-          <Logo tone="light" />
+      <header
+        className={`z-40 w-full text-white transition-colors duration-300 ${
+          isHome ? "absolute top-0 bg-transparent" : "sticky top-0 bg-[#2e2e2e]"
+        }`}
+      >
+        <div className="flex h-[117px] w-full items-center justify-between px-8 pt-2">
+          <Link to="/" aria-label="Ubuntu Residence home" className="shrink-0">
+            <img
+              src="/ubuntu-residence-logo.png"
+              alt="Ubuntu Residence Rwanda"
+              className="h-[109px] w-[109px] object-contain"
+            />
+          </Link>
 
-          <nav
-            aria-label="Main navigation"
-            className="hidden items-center gap-8 lg:flex xl:gap-10"
-          >
-            {links.map((link) =>
-              link.hash ? (
-                <Link
-                  key={link.label}
-                  to={link.to}
-                  className="text-[11px] font-medium uppercase tracking-[0.16em] text-cream/80 transition hover:text-cream"
-                >
-                  {link.label}
-                </Link>
-              ) : (
-                <NavLink
-                  key={link.label}
-                  to={link.to}
-                  className={({ isActive }) =>
-                    `text-[11px] font-medium uppercase tracking-[0.16em] transition hover:text-cream ${
-                      isActive ? "text-cream" : "text-cream/80"
-                    }`
-                  }
-                >
-                  {link.label}
-                </NavLink>
-              ),
-            )}
+          <nav aria-label="Main navigation" className="hidden xl:block">
+            <ul className="flex items-baseline gap-8">
+              <NavItems location={location} />
+              <li>
+                <LanguageCurrency />
+              </li>
+              <li>
+                <BookNow />
+              </li>
+            </ul>
           </nav>
 
-          <div className="flex items-center gap-2 sm:gap-4">
-            <Link
-              to="/wishlist"
-              aria-label={`Wishlist${count ? `, ${count} saved` : ""}`}
-              className="relative grid h-10 w-10 place-items-center text-cream/85 transition hover:text-cream"
-            >
-              <Heart size={18} />
-              {count > 0 && (
-                <span className="absolute -right-0.5 top-0 grid h-[17px] min-w-[17px] place-items-center rounded-full bg-clay px-1 text-[9px] font-semibold leading-none text-cream">
-                  {count}
-                </span>
-              )}
-            </Link>
-            <Link
-              to="/stays"
-              className="hidden border border-cream/75 px-6 py-3.5 text-[11px] font-medium uppercase tracking-[0.18em] text-cream transition hover:bg-cream hover:text-forest sm:inline-flex"
-            >
-              Book Now
-            </Link>
-            <button
-              type="button"
-              onClick={() => setOpen(true)}
-              aria-label="Open menu"
-              aria-expanded={open}
-              className="grid h-10 w-10 place-items-center text-cream lg:hidden"
-            >
-              <Menu size={22} />
-            </button>
-          </div>
+          <button
+            type="button"
+            onClick={() => setOpen((current) => !current)}
+            aria-label={open ? "Close menu" : "Open menu"}
+            aria-expanded={open}
+            className="grid h-10 w-10 place-items-center text-[#b75e45] xl:hidden"
+          >
+            {open ? <X size={24} strokeWidth={1.6} /> : <Menu size={24} strokeWidth={1.6} />}
+          </button>
         </div>
       </header>
 
       {open && (
         <div
-          className="fixed inset-0 z-[60] flex flex-col bg-forest text-cream lg:hidden"
+          className="fixed inset-x-0 bottom-0 top-[113px] z-[60] flex flex-col bg-white text-[#b75e45] xl:hidden"
           role="dialog"
           aria-modal="true"
           aria-label="Site menu"
         >
-          <div className="flex h-[90px] shrink-0 items-center justify-between border-b border-cream/15 px-5 sm:px-8">
-            <Logo tone="light" />
-            <button
-              type="button"
-              onClick={() => setOpen(false)}
-              aria-label="Close menu"
-              className="grid h-10 w-10 place-items-center text-cream"
-            >
-              <X size={24} />
-            </button>
-          </div>
-
-          <nav
-            aria-label="Mobile navigation"
-            className="flex flex-1 flex-col justify-center px-5 sm:px-8"
-          >
-            {links.map((link, index) => (
-              <Link
-                key={link.label}
-                to={link.to}
-                className="group flex items-baseline gap-4 border-b border-cream/15 py-4"
-              >
-                <span className="text-[10px] font-medium tracking-[0.18em] text-moss">
-                  0{index + 1}
-                </span>
-                <span className="text-[2rem] font-light uppercase tracking-tight transition group-hover:text-moss">
-                  {link.label}
-                </span>
-              </Link>
-            ))}
-            <Link
-              to="/wishlist"
-              className="group flex items-baseline gap-4 border-b border-cream/15 py-4"
-            >
-              <span className="text-[10px] font-medium tracking-[0.18em] text-moss">
-                05
-              </span>
-              <span className="text-[2rem] font-light uppercase tracking-tight transition group-hover:text-moss">
-                Wishlist{count > 0 ? ` (${count})` : ""}
-              </span>
-            </Link>
+          <nav aria-label="Mobile navigation" className="flex flex-1 items-center justify-center px-8">
+            <ul className="flex flex-col gap-[31px] text-center">
+              <NavItems location={location} mobile onNavigate={() => setOpen(false)} />
+            </ul>
           </nav>
 
-          <div className="shrink-0 px-5 pb-8 sm:px-8">
-            <Link to="/stays" className="btn btn-primary w-full">
-              Book Now <ArrowRight size={16} />
-            </Link>
-            <p className="mt-4 text-center text-[10px] font-bold uppercase tracking-[0.18em] text-cream/40">
-              Musanze, Rwanda.
-            </p>
+          <div className="flex flex-col items-center gap-4 pb-10">
+            <LanguageCurrency mobile />
+            <BookNow className="!px-9 !py-2.5 !text-[14px]" />
           </div>
         </div>
       )}
