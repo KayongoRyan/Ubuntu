@@ -148,6 +148,24 @@
     background-color: #924b37;
   }
 
+  .haven-menu-link {
+    display: flex;
+    align-items: center;
+    min-height: 74px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+    font-family: "Open Sans", ui-sans-serif, system-ui, sans-serif;
+    font-size: 17px;
+    line-height: 1.2;
+    color: #ffffff;
+    text-decoration: none;
+    transition: opacity 200ms ease;
+  }
+
+  .haven-menu-link:hover,
+  .haven-menu-link.active {
+    opacity: 0.72;
+  }
+
   .card {
     @apply border border-line bg-white;
   }

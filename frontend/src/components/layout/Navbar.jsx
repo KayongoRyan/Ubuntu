@@ -1,5 +1,4 @@
 import { useEffect, useState } from "react";
-import { Menu, X } from "lucide-react";
 import { Link, useLocation } from "react-router-dom";
 
 const links = [
@@ -27,10 +26,16 @@ function isLinkActive(link, location) {
   );
 }
 
-function NavItems({ links, location, mobile, onNavigate }) {
+function NavItems({ links, location, variant = "nav", onNavigate }) {
+  const className =
+    variant === "menu"
+      ? "haven-menu-link"
+      : variant === "mobile"
+        ? "reference-mobile-link"
+        : "reference-nav-link";
+
   return links.map((link) => {
     const active = isLinkActive(link, location);
-    const className = mobile ? "reference-mobile-link" : "reference-nav-link";
 
     return (
       <li key={link.label}>
@@ -67,6 +72,26 @@ function BookNow({ className = "" }) {
   );
 }
 
+function MenuButton({ open, onClick, className = "" }) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      aria-label={open ? "Close menu" : "Open menu"}
+      aria-expanded={open}
+      className={`flex items-center justify-between font-sans text-[14px] transition-colors duration-200 ${
+        open ? "bg-[#0c388d] text-white" : "bg-[#f6f6f6] text-[#252320]"
+      } ${className}`}
+    >
+      <span className="pl-3 md:pl-5">Menu</span>
+      <span className="mr-3 flex w-[18px] flex-col gap-[6px] md:mr-5 md:w-[60px] md:gap-[7px]" aria-hidden="true">
+        <span className="block h-px w-full bg-current" />
+        <span className="block h-px w-full bg-current" />
+      </span>
+    </button>
+  );
+}
+
 export default function Navbar() {
   const [open, setOpen] = useState(false);
   const location = useLocation();
@@ -91,53 +116,42 @@ export default function Navbar() {
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [open]);
 
+  const toggle = () => setOpen((current) => !current);
+
   return (
     <>
       <header className="sticky top-0 z-40 w-full bg-[#2e2e2e] text-white">
-        <div className="grid h-[104px] w-full grid-cols-[1fr_auto_1fr] items-center px-6">
-          <div className="justify-self-start">
-            <BrandLogo />
+        <div className="relative flex h-[104px] w-full items-center justify-between px-6">
+          <BrandLogo />
+
+          <div className="absolute left-1/2 top-1/2 hidden -translate-x-1/2 -translate-y-1/2 md:block">
+            <MenuButton open={open} onClick={toggle} className="h-[64px] w-[420px]" />
           </div>
 
-          <nav aria-label="Main navigation" className="hidden justify-self-center md:block">
-            <ul className="flex items-center gap-7">
-              <NavItems links={links} location={location} />
-            </ul>
-          </nav>
-
-          <div className="justify-self-end">
+          <div className="ml-auto flex items-center gap-4">
             <div className="hidden md:block">
               <BookNow />
             </div>
-
-            <button
-              type="button"
-              onClick={() => setOpen((current) => !current)}
-              aria-label={open ? "Close menu" : "Open menu"}
-              aria-expanded={open}
-              className="grid h-10 w-10 place-items-center text-[#b75e45] md:hidden"
-            >
-              {open ? <X size={22} strokeWidth={1.5} /> : <Menu size={22} strokeWidth={1.5} />}
-            </button>
+            <MenuButton open={open} onClick={toggle} className="h-[64px] w-[92px] md:hidden" />
           </div>
         </div>
       </header>
 
       {open && (
         <div
-          className="fixed inset-x-0 bottom-0 top-[104px] z-[60] flex flex-col bg-white text-[#b75e45] md:hidden"
+          className="fixed inset-x-0 bottom-0 top-[104px] z-[60] overflow-y-auto bg-[#0c388d] text-white"
           role="dialog"
           aria-modal="true"
           aria-label="Site menu"
         >
-          <nav aria-label="Mobile navigation" className="flex flex-1 items-center justify-center px-8">
-            <ul className="flex flex-col gap-7 text-center">
-              <NavItems links={links} location={location} mobile onNavigate={() => setOpen(false)} />
+          <nav aria-label="Menu navigation" className="mx-auto w-full max-w-[420px] px-6 pt-2">
+            <ul className="flex flex-col">
+              <NavItems links={links} location={location} variant="menu" onNavigate={() => setOpen(false)} />
             </ul>
           </nav>
 
-          <div className="flex flex-col items-center pb-8">
-            <BookNow className="!px-8 !py-2.5 !text-[14px]" />
+          <div className="mx-auto w-full max-w-[420px] px-6 pb-12 pt-8">
+            <BookNow className="!bg-white !px-8 !py-2.5 !text-[14px] !text-[#0c388d]" />
           </div>
         </div>
       )}
