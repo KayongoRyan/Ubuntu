@@ -43,6 +43,12 @@ const natureImages = [
   },
 ];
 
+const stayCardPositions = [
+  { left: "lg:left-[4.03%]", imageTop: "lg:top-[10.64%]" },
+  { left: "lg:left-[34.93%]", imageTop: "lg:top-[4.54%]" },
+  { left: "lg:left-[65.83%]", imageTop: "lg:top-[10.64%]" },
+];
+
 const amenities = [
   { icon: Waves, label: "Private pool" },
   { icon: Flame, label: "Fire pit" },
@@ -197,39 +203,38 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Three stays, three equal columns: centred title, image, then link */}
-      <section id="destinations" className="scroll-mt-20 bg-cream py-16 lg:py-20">
-        <div className="container-page">
-          <div className="grid gap-12 md:grid-cols-3 md:gap-10 lg:gap-11">
-            {featured.map((stay, index) => (
-              <Reveal key={stay.id} delay={index * 90}>
-                <Link to={`/stays/${stay.slug}`} className="group block text-center">
-                  <h2 className="display-title text-[clamp(1.7rem,2.8vw,2.5rem)] text-pine">
-                    {stay.name}
-                  </h2>
-                  <div className="mt-6 overflow-hidden">
-                    <img
-                      src={stay.image}
-                      alt={stay.location}
-                      loading="lazy"
-                      className="aspect-[434/423] w-full object-cover transition duration-700 group-hover:scale-105"
-                    />
-                  </div>
-                  <span className="outline-btn mt-7 border-forest/70 text-forest group-hover:bg-forest group-hover:text-cream">
-                    Learn more
-                  </span>
-                </Link>
-              </Reveal>
-            ))}
-          </div>
-          <div className="mt-14 text-center">
-            <Link
-              to="/stays"
-              className="inline-flex items-center gap-2 border-b border-clay pb-1 text-[11px] font-medium uppercase tracking-[0.2em] text-clay"
-            >
-              View all stays <ArrowRight size={14} />
-            </Link>
-          </div>
+      {/* Three stays: staggered images with aligned title and button rows */}
+      <section id="destinations" className="scroll-mt-20 bg-cream py-16 lg:py-0">
+        <div className="mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:relative lg:h-[639px] lg:px-0">
+          {featured.map((stay, index) => {
+            const position = stayCardPositions[index];
+            return (
+              <Link
+                key={stay.id}
+                to={`/stays/${stay.slug}`}
+                className={`group block lg:absolute lg:top-0 lg:h-full lg:w-[30.14%] ${position.left}`}
+              >
+                <h2 className="display-title text-[clamp(1.7rem,2.8vw,2.5rem)] text-pine lg:absolute lg:left-[12.7%] lg:top-[12.2%] lg:z-10 lg:h-[68px] lg:w-[74.4%] lg:text-center lg:text-[30px] lg:leading-[1.1]">
+                  {stay.name}
+                </h2>
+
+                <div
+                  className={`mt-6 overflow-hidden lg:absolute lg:left-0 lg:z-0 lg:mt-0 lg:h-[66.2%] lg:w-full ${position.imageTop}`}
+                >
+                  <img
+                    src={stay.image}
+                    alt={stay.location}
+                    loading="lazy"
+                    className="aspect-[434/423] w-full object-cover transition duration-700 group-hover:scale-105 lg:h-full"
+                  />
+                </div>
+
+                <span className="outline-btn mt-7 border-forest/70 text-forest group-hover:bg-forest group-hover:text-cream lg:absolute lg:left-[25.6%] lg:top-[78.6%] lg:mt-0 lg:h-[68px] lg:w-[48.8%] lg:py-0">
+                  Learn more
+                </span>
+              </Link>
+            );
+          })}
         </div>
       </section>
 
