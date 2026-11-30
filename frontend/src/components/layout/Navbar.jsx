@@ -58,7 +58,7 @@ function BrandLogo() {
       <img
         src="/ubuntu-residence-logo.png"
         alt="Ubuntu Residence Rwanda"
-        className="h-[64px] w-[64px] object-contain"
+        className="h-[88px] w-[88px] object-contain"
       />
     </Link>
   );
@@ -104,10 +104,10 @@ export default function Navbar() {
           isHome ? "absolute top-0 bg-transparent" : "sticky top-0 bg-[#2e2e2e]"
         }`}
       >
-        <div className="relative flex h-[88px] w-full items-center px-6">
+        <div className="relative flex h-[104px] w-full items-center px-6">
           <nav
             aria-label="Main navigation"
-            className="hidden w-full items-center justify-between xl:flex"
+            className="hidden w-full items-center justify-between md:flex"
           >
             <ul className="flex items-center gap-6">
               <NavItems links={leftLinks} location={location} />
@@ -129,7 +129,7 @@ export default function Navbar() {
             onClick={() => setOpen((current) => !current)}
             aria-label={open ? "Close menu" : "Open menu"}
             aria-expanded={open}
-            className="ml-auto grid h-10 w-10 place-items-center text-[#b75e45] xl:hidden"
+            className="ml-auto grid h-10 w-10 place-items-center text-[#b75e45] md:hidden"
           >
             {open ? <X size={22} strokeWidth={1.5} /> : <Menu size={22} strokeWidth={1.5} />}
           </button>
@@ -138,7 +138,7 @@ export default function Navbar() {
 
       {open && (
         <div
-          className="fixed inset-x-0 bottom-0 top-[88px] z-[60] flex flex-col bg-white text-[#b75e45] xl:hidden"
+          className="fixed inset-x-0 bottom-0 top-[104px] z-[60] flex flex-col bg-white text-[#b75e45] md:hidden"
           role="dialog"
           aria-modal="true"
           aria-label="Site menu"
