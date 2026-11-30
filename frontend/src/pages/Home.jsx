@@ -11,7 +11,7 @@ import {
   Waves,
 } from "lucide-react";
 import { Link } from "react-router-dom";
-import LocationMap from "../components/LocationMap.jsx";
+import MusanzeMap from "../components/MusanzeMap.jsx";
 import Reveal from "../components/Reveal.jsx";
 import { destinations, stays } from "../data/stays.js";
 import { useDocumentTitle } from "../lib/useDocumentTitle.js";
@@ -422,13 +422,13 @@ export default function Home() {
                 src={hostImages[0]}
                 alt="A Ubuntu Stays host"
                 loading="lazy"
-                className="aspect-[490/348] w-[68%] object-cover"
+                className="aspect-[490/348] w-[66%] object-cover"
               />
               <img
                 src={hostImages[1]}
                 alt="A Ubuntu Stays host outdoors"
                 loading="lazy"
-                className="aspect-[267/388] w-[34%] object-cover"
+                className="aspect-[267/388] w-[32%] object-cover"
               />
             </div>
           </Reveal>
@@ -459,7 +459,7 @@ export default function Home() {
         <div className="container-page grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
           <Reveal>
             <div className="mx-auto aspect-square w-full max-w-[601px] overflow-hidden rounded-full border border-clay/20">
-              <LocationMap location="Across Africa" className="h-full min-h-0" />
+              <MusanzeMap className="h-full min-h-0" />
             </div>
           </Reveal>
           <Reveal delay={120}>
