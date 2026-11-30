@@ -43,23 +43,7 @@ const natureImages = [
   },
 ];
 
-const stayCardPositions = [
-  {
-    left: "lg:left-[4.03%]",
-    imageTop: "lg:top-[10.64%]",
-    buttonTop: "lg:top-[102.7%]",
-  },
-  {
-    left: "lg:left-[34.93%]",
-    imageTop: "lg:top-[4.54%]",
-    buttonTop: "lg:top-[111.9%]",
-  },
-  {
-    left: "lg:left-[65.83%]",
-    imageTop: "lg:top-[10.64%]",
-    buttonTop: "lg:top-[102.7%]",
-  },
-];
+const stayCardOffsets = ["lg:mt-[39px]", "lg:mt-0", "lg:mt-[39px]"];
 
 const amenities = [
   { icon: Waves, label: "Private pool" },
@@ -215,47 +199,40 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Three stays: stacked cards on mobile, staggered compositions on desktop */}
-      <section id="destinations" className="scroll-mt-20 bg-cream py-[52px] lg:py-0">
-        <div className="mx-auto w-full max-w-[1440px] pl-[23px] pr-[24px] lg:relative lg:h-[639px] lg:px-0">
+      {/* Three stays: title above each image, button below it */}
+      <section id="destinations" className="scroll-mt-20 bg-cream py-[52px] lg:py-[39px]">
+        <div className="mx-auto grid w-full max-w-[1324px] grid-cols-1 gap-[46px] pl-[23px] pr-[24px] sm:grid-cols-2 lg:grid-cols-3 lg:gap-[11px] lg:px-0">
           {featured.map((stay, index) => {
-            const position = stayCardPositions[index];
             const shortName = stay.name.split(" ")[0];
             return (
               <Link
                 key={stay.id}
                 to={`/stays/${stay.slug}`}
-                className={`group relative mb-[46px] block last:mb-0 lg:absolute lg:top-0 lg:mb-0 lg:h-full lg:w-[30.14%] ${position.left}`}
+                className={`group flex flex-col items-center text-center ${stayCardOffsets[index]}`}
               >
                 <h2
                   aria-label={stay.name}
-                  className="display-title mb-[8px] text-center text-[22px] font-normal leading-[27.104px] text-pine lg:absolute lg:left-[12.7%] lg:top-[12.2%] lg:z-10 lg:mb-0 lg:w-[74.4%] lg:text-[40px] lg:leading-[49.28px]"
+                  className="display-title text-[22px] font-normal leading-[27.104px] text-pine lg:text-[40px] lg:leading-[49.28px]"
                 >
                   {shortName}
                 </h2>
 
-                <div
-                  className={`relative aspect-[343/374] w-full lg:absolute lg:left-0 lg:z-0 lg:aspect-auto lg:h-[66.2%] lg:w-full ${position.imageTop}`}
-                >
-                  <div className="absolute inset-0 overflow-hidden rounded-[10px]">
-                    <img
-                      src={stay.image}
-                      alt={stay.location}
-                      loading="lazy"
-                      className="h-full w-full object-cover transition duration-700 group-hover:scale-105"
-                    />
-                    <span
-                      aria-hidden="true"
-                      className="pointer-events-none absolute inset-0 bg-[rgba(47,47,36,0.18)]"
-                    />
-                  </div>
-
+                <div className="relative mt-[8px] aspect-[343/374] w-full overflow-hidden rounded-[10px] lg:mt-[14px] lg:aspect-[434/423]">
+                  <img
+                    src={stay.image}
+                    alt={stay.location}
+                    loading="lazy"
+                    className="h-full w-full object-cover transition duration-700 group-hover:scale-105"
+                  />
                   <span
-                    className={`absolute bottom-[9.36%] left-1/2 flex h-[15.77%] w-[48.4%] -translate-x-1/2 items-center justify-center rounded-[10px] border border-cream bg-transparent text-center text-[17px] font-medium leading-normal tracking-[0.02em] text-cream transition hover:bg-cream hover:text-pine lg:bottom-auto lg:left-[25.6%] lg:h-[68px] lg:w-[48.8%] lg:-translate-x-0 lg:text-[18.7px] ${position.buttonTop}`}
-                  >
-                    Learn more
-                  </span>
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 bg-[rgba(47,47,36,0.18)]"
+                  />
                 </div>
+
+                <span className="mt-[24px] flex h-[59px] w-[166px] items-center justify-center rounded-[10px] border border-forest bg-transparent text-center text-[17px] font-medium leading-normal tracking-[0.02em] text-forest transition group-hover:bg-forest group-hover:text-cream lg:mt-[28px] lg:h-[68px] lg:w-[212px] lg:text-[18.7px]">
+                  Learn more
+                </span>
               </Link>
             );
           })}
