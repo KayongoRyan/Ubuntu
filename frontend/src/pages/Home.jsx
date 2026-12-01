@@ -1,5 +1,6 @@
 import { useRef, useState } from "react";
 import {
+  ArrowLeft,
   ArrowRight,
   BedDouble,
   Flame,
@@ -226,6 +227,9 @@ function ReelVideoCard({ reel }) {
 export default function Home() {
   useDocumentTitle("Luxury 4BR Chalet in Musanze | Ubuntu Residence");
 
+  const [testimonialIndex, setTestimonialIndex] = useState(0);
+  const activeTestimonial = testimonials[testimonialIndex];
+
   const reelVideos = stays.slice(0, 6).map((stay, index) => ({
     ...reelVideoSources[index],
     name: stay.name,
@@ -393,35 +397,114 @@ export default function Home() {
 
       <Marquee />
 
-      {/* Guest stories: a staggered three-column wall of review cards */}
-      <section id="reviews" className="scroll-mt-[104px] bg-cream py-20 lg:py-24">
+      {/* Testimonials: editorial quote carousel with progress rule and arrows */}
+      <section id="reviews" className="scroll-mt-[104px] bg-[#f1f1f1] py-20 lg:py-28">
         <div className="container-page">
-          <h2 className="display-title text-center text-[clamp(2rem,3.2vw,2.9rem)] text-pine">
-            Reviews
-          </h2>
-          <div className="mt-14 grid gap-6 md:grid-cols-3">
-            {testimonials.map((testimonial, index) => (
-              <Reveal
-                key={`${testimonial.stay}-${index}`}
-                delay={index * 70}
-                className={index % 2 === 0 ? "md:mt-16" : ""}
+          <div className="border-t border-pine/15" />
+          <p className="mt-4 text-[10px] font-semibold uppercase tracking-[0.2em] text-pine/60">
+            /Testimonials
+          </p>
+
+          <div className="mt-10 lg:mt-14 lg:grid lg:grid-cols-[200px_minmax(0,1fr)]">
+            <div
+              aria-hidden="true"
+              className="hidden select-none font-display text-[120px] leading-[0.62] text-pine/10 lg:block"
+            >
+              “
+            </div>
+
+            <div className="min-w-0">
+              <span
+                aria-hidden="true"
+                className="mb-2 block select-none font-display text-[64px] leading-[0.5] text-pine/10 lg:hidden"
               >
-                <figure className="flex h-full flex-col border-t border-pine/25 pt-6">
-                  <div className="flex gap-1 text-clay">
-                    {Array.from({ length: 5 }).map((_, star) => (
-                      <Star key={star} size={12} className="fill-current" />
-                    ))}
+                “
+              </span>
+
+              <div className="min-h-[155px] max-w-[840px] sm:min-h-[100px] lg:min-h-[132px]">
+                <blockquote
+                  key={testimonialIndex}
+                  aria-live="polite"
+                  className="quote-swap text-[clamp(1.45rem,2.4vw,2rem)] leading-[1.32] tracking-[-0.015em] text-pine"
+                >
+                  {activeTestimonial.quote}
+                </blockquote>
+              </div>
+
+              <div className="mt-12 max-w-[840px]">
+                <div
+                  className="relative h-[3px] w-full bg-pine/15"
+                  role="group"
+                  aria-label="Testimonial progress"
+                >
+                  <span
+                    aria-hidden="true"
+                    className="absolute inset-y-0 left-0 bg-pine transition-[width] duration-500 ease-out"
+                    style={{
+                      width: `${((testimonialIndex + 1) / testimonials.length) * 100}%`,
+                    }}
+                  />
+                  {testimonials.map((testimonial, index) => (
+                    <button
+                      key={testimonial.quote}
+                      type="button"
+                      onClick={() => setTestimonialIndex(index)}
+                      aria-label={`Show testimonial ${index + 1}`}
+                      aria-current={index === testimonialIndex ? "true" : undefined}
+                      className="absolute inset-y-0 after:absolute after:-inset-y-2 after:left-0 after:right-0 after:content-['']"
+                      style={{
+                        left: `${(index / testimonials.length) * 100}%`,
+                        width: `${100 / testimonials.length}%`,
+                      }}
+                    />
+                  ))}
+                </div>
+
+                <div className="mt-8 flex flex-wrap items-center justify-between gap-6">
+                  <div className="flex items-center gap-4">
+                    <div
+                      data-testimonial-avatar
+                      className="flex h-[46px] w-[46px] shrink-0 items-center justify-center bg-pine"
+                    >
+                      <span className="font-display text-[22px] leading-none text-cream">U</span>
+                    </div>
+                    <div>
+                      <p className="text-[17px] font-semibold leading-none text-pine">
+                        {activeTestimonial.name}
+                      </p>
+                      <p className="mt-2 text-[10px] font-medium uppercase tracking-[0.16em] text-pine/45">
+                        {activeTestimonial.stay}
+                      </p>
+                    </div>
                   </div>
-                  <blockquote className="mt-5 flex-1 text-[13px] leading-[1.9] text-pine/80">
-                    “{testimonial.quote}”
-                  </blockquote>
-                  <figcaption className="mt-7 text-[10px] font-medium uppercase tracking-[0.16em] text-pine/55">
-                    {testimonial.name} <span className="mx-1 text-moss">·</span>{" "}
-                    {testimonial.stay}
-                  </figcaption>
-                </figure>
-              </Reveal>
-            ))}
+
+                  <div className="flex items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={() => setTestimonialIndex((index) => Math.max(0, index - 1))}
+                      disabled={testimonialIndex === 0}
+                      aria-label="Previous testimonial"
+                      className="flex h-10 w-10 items-center justify-center bg-[#e4e4e4] text-pine transition-colors duration-300 hover:bg-[#d8d8d8] disabled:cursor-not-allowed disabled:text-pine/25 disabled:hover:bg-[#e4e4e4]"
+                    >
+                      <ArrowLeft size={16} strokeWidth={1.5} />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setTestimonialIndex((index) =>
+                          Math.min(testimonials.length - 1, index + 1),
+                        )
+                      }
+                      disabled={testimonialIndex === testimonials.length - 1}
+                      aria-label="Next testimonial"
+                      className="flex h-10 w-10 items-center justify-center bg-[#e4e4e4] text-pine transition-colors duration-300 hover:bg-pine hover:text-cream disabled:cursor-not-allowed disabled:text-pine/25 disabled:hover:bg-[#e4e4e4] disabled:hover:text-pine/25"
+                    >
+                      <ArrowRight size={16} strokeWidth={1.5} />
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </section>
