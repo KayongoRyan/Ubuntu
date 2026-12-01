@@ -52,7 +52,7 @@ const collageImages = [
     src: "https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=900&q=80",
     alt: "Lodge veranda framed by trees",
     className:
-      "col-span-2 aspect-[4/3] sm:col-span-1 sm:aspect-square lg:absolute lg:left-0 lg:top-[54%] lg:h-[32%] lg:w-[14.5%]",
+      "col-span-2 aspect-[4/3] sm:col-span-1 sm:aspect-square lg:absolute lg:left-0 lg:top-[57%] lg:h-[32%] lg:w-[14.5%]",
   },
   {
     src: "https://images.unsplash.com/photo-1505691938895-1758d7feb511?auto=format&fit=crop&w=800&q=80",
@@ -64,7 +64,7 @@ const collageImages = [
     src: "https://images.unsplash.com/photo-1547471080-7cc2caa01a7e?auto=format&fit=crop&w=900&q=80",
     alt: "Wildlife in the landscape near Musanze",
     className:
-      "aspect-square lg:absolute lg:left-[16%] lg:top-[34%] lg:h-[28%] lg:w-[14.5%]",
+      "aspect-square lg:absolute lg:left-[16%] lg:top-[400px] lg:h-[28%] lg:w-[14.5%]",
   },
   {
     src: "https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=900&q=80",
@@ -82,7 +82,7 @@ const collageImages = [
     src: "https://images.unsplash.com/photo-1533105079780-92b9be482077?auto=format&fit=crop&w=900&q=80",
     alt: "Guests relaxing after a day outdoors",
     className:
-      "aspect-[4/5] sm:aspect-[3/4] lg:absolute lg:left-[64%] lg:top-[40%] lg:h-[45%] lg:w-[14.5%]",
+      "aspect-[4/5] sm:aspect-[3/4] lg:absolute lg:left-[64%] lg:top-[50%] lg:h-[45%] lg:w-[14.5%]",
   },
   {
     src: "https://images.unsplash.com/photo-1516426122078-c23e76319801?auto=format&fit=crop&w=900&q=80",
@@ -355,10 +355,13 @@ export default function Home() {
       </section>
 
       {/* Editorial collage: bold statement, story notes and a black-and-white image wall */}
-      <section id="destinations" className="scroll-mt-[104px] bg-cream py-20 lg:py-24">
-        <div className="container-page">
-          <div className="relative lg:h-[700px]">
-            <Reveal className="max-w-[560px] lg:absolute lg:left-0 lg:top-0 lg:z-30 lg:w-[40%]">
+      <section
+        id="destinations"
+        className="scroll-mt-[104px] min-h-screen bg-cream py-20 lg:h-screen lg:overflow-hidden lg:py-0"
+      >
+        <div className="mx-auto w-full max-w-[1400px] px-5 sm:px-8 lg:max-w-none lg:px-0">
+          <div className="relative lg:h-screen">
+            <Reveal className="max-w-[560px] lg:absolute lg:left-[5.4%] lg:top-[16%] lg:z-30 lg:w-[38%]">
               <h2 className="font-sans text-[clamp(2.8rem,5vw,4.5rem)] font-bold leading-[1.02] tracking-[-0.04em] text-pine">
                 Beyond Stays.
                 <br />
@@ -377,7 +380,7 @@ export default function Home() {
 
             <Reveal
               delay={100}
-              className="mt-10 lg:absolute lg:left-[62%] lg:top-[12%] lg:z-30 lg:mt-0 lg:w-[18%]"
+              className="mt-10 lg:absolute lg:left-[62%] lg:top-[16%] lg:z-30 lg:mt-0 lg:w-[18%]"
             >
               <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-pine/45">
                 Moments
