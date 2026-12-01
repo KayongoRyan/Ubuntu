@@ -49,58 +49,28 @@ const natureImages = [
 
 const collageImages = [
   {
-    src: "https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=900&q=80",
-    alt: "Lodge veranda framed by trees",
+    src: "https://images.unsplash.com/photo-1505691938895-1758d7feb511?auto=format&fit=crop&w=900&q=80",
+    alt: "Softly lit lounge framed by tall windows",
     className:
-      "col-span-2 aspect-[4/3] sm:col-span-1 sm:aspect-square lg:absolute lg:left-0 lg:top-[57%] lg:h-[32%] lg:w-[14.5%]",
-  },
-  {
-    src: "https://images.unsplash.com/photo-1505691938895-1758d7feb511?auto=format&fit=crop&w=800&q=80",
-    alt: "Quiet bedroom with soft natural light",
-    className:
-      "aspect-[4/5] lg:absolute lg:left-[16.5%] lg:top-[68%] lg:h-[24%] lg:w-[13.5%]",
-  },
-  {
-    src: "https://images.unsplash.com/photo-1547471080-7cc2caa01a7e?auto=format&fit=crop&w=900&q=80",
-    alt: "Wildlife in the landscape near Musanze",
-    className:
-      "aspect-square lg:absolute lg:left-[16%] lg:top-[400px] lg:h-[28%] lg:w-[14.5%]",
+      "col-span-2 aspect-[4/3] sm:col-span-2 sm:aspect-[16/10] lg:absolute lg:left-[46%] lg:top-[6%] lg:h-[38%] lg:w-[27%]",
   },
   {
     src: "https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=900&q=80",
-    alt: "Open living space with considered details",
+    alt: "Guest bedroom with a tufted sofa",
     className:
-      "col-span-2 aspect-[16/10] sm:col-span-1 sm:aspect-[4/5] lg:absolute lg:left-[47%] lg:top-[23%] lg:h-[36%] lg:w-[14.5%]",
-  },
-  {
-    src: "https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?auto=format&fit=crop&w=900&q=80",
-    alt: "Private pool reflecting the sky",
-    className:
-      "aspect-[4/5] lg:absolute lg:left-[31.5%] lg:top-[62%] lg:h-[33%] lg:w-[13.5%]",
+      "col-span-2 aspect-[16/10] sm:col-span-1 sm:aspect-square lg:absolute lg:left-[71%] lg:top-[58%] lg:h-[42%] lg:w-[29%]",
   },
   {
     src: "https://images.unsplash.com/photo-1533105079780-92b9be482077?auto=format&fit=crop&w=900&q=80",
-    alt: "Guests relaxing after a day outdoors",
+    alt: "Whitewashed steps above the water",
     className:
-      "aspect-[4/5] sm:aspect-[3/4] lg:absolute lg:left-[64%] lg:top-[50%] lg:h-[45%] lg:w-[14.5%]",
-  },
-  {
-    src: "https://images.unsplash.com/photo-1516426122078-c23e76319801?auto=format&fit=crop&w=900&q=80",
-    alt: "Open landscape at golden hour",
-    className:
-      "aspect-[4/3] lg:absolute lg:left-[84.5%] lg:top-0 lg:h-[30%] lg:w-[15.5%]",
+      "aspect-[4/5] sm:aspect-[3/4] lg:absolute lg:left-[75%] lg:top-0 lg:h-[52%] lg:w-[25%]",
   },
   {
     src: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=900&q=80",
-    alt: "Still water and open sky",
+    alt: "Warm light over calm water",
     className:
-      "aspect-[3/4] lg:absolute lg:left-[84.5%] lg:top-[33%] lg:h-[40%] lg:w-[15.5%]",
-  },
-  {
-    src: "https://images.unsplash.com/photo-1564501049412-61c2a3083791?auto=format&fit=crop&w=900&q=80",
-    alt: "Garden courtyard at the residence",
-    className:
-      "col-span-2 aspect-[16/9] sm:col-span-1 lg:absolute lg:left-[84.5%] lg:top-[76%] lg:h-[19%] lg:w-[15.5%]",
+      "aspect-[4/5] sm:col-span-2 sm:aspect-[16/10] lg:absolute lg:left-[46%] lg:top-[46%] lg:h-[30%] lg:w-[23%]",
   },
 ];
 
@@ -376,26 +346,23 @@ export default function Home() {
               >
                 See the Stories
               </Link>
-            </Reveal>
 
-            <Reveal
-              delay={100}
-              className="mt-10 lg:absolute lg:left-[62%] lg:top-[16%] lg:z-30 lg:mt-0 lg:w-[18%]"
-            >
-              <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-pine/45">
-                Moments
-              </p>
-              <ul className="mt-5 flex flex-col gap-4 lg:gap-5">
-                {storyBullets.map((item) => (
-                  <li
-                    key={item}
-                    className="flex items-center gap-3 text-[15px] font-medium text-pine"
-                  >
-                    <ArrowUpRight size={16} strokeWidth={1.5} className="shrink-0 text-pine" />
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
+              <div className="mt-10 lg:mt-12 lg:max-w-[240px]">
+                <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-pine/45">
+                  Moments
+                </p>
+                <ul className="mt-5 flex flex-col gap-4">
+                  {storyBullets.map((item) => (
+                    <li
+                      key={item}
+                      className="flex items-center gap-3 text-[15px] font-medium text-pine"
+                    >
+                      <ArrowUpRight size={16} strokeWidth={1.5} className="shrink-0 text-pine" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             </Reveal>
 
             <div className="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:absolute lg:inset-0 lg:z-0 lg:mt-0 lg:block">
