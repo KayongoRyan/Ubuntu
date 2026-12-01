@@ -66,7 +66,11 @@ function BookNow({ className = "" }) {
   );
 }
 
-function MenuButton({ open, onClick, className = "" }) {
+function MenuButton({ open, onClick, scrolled, className = "" }) {
+  const surface = scrolled
+    ? "bg-[#f6f6f6] hover:bg-[#ededed]"
+    : "bg-transparent hover:opacity-70";
+
   return (
     <button
       type="button"
@@ -74,7 +78,7 @@ function MenuButton({ open, onClick, className = "" }) {
       aria-label={open ? "Close menu" : "Open menu"}
       aria-expanded={open}
       aria-controls="site-menu"
-      className={`flex items-center justify-between bg-transparent font-sans text-[14px] text-[#252320] transition-opacity duration-200 hover:opacity-70 ${className}`}
+      className={`flex items-center justify-between font-sans text-[14px] text-[#252320] transition-[background-color,opacity] duration-200 ${surface} ${className}`}
     >
       <span className="pl-3 md:pl-5">Menu</span>
       <span className="mr-3 flex w-[18px] flex-col gap-[6px] md:mr-5 md:w-[60px] md:gap-[7px]" aria-hidden="true">
@@ -87,11 +91,19 @@ function MenuButton({ open, onClick, className = "" }) {
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const location = useLocation();
 
   useEffect(() => {
     setOpen(false);
   }, [location.pathname, location.hash]);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 0);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   useEffect(() => {
     if (!open) return undefined;
@@ -110,14 +122,14 @@ export default function Navbar() {
         <BrandLogo />
 
         <div className="absolute left-1/2 top-1/2 hidden -translate-x-1/2 -translate-y-1/2 md:block">
-          <MenuButton open={open} onClick={toggle} className="h-[64px] w-[420px]" />
+          <MenuButton open={open} onClick={toggle} scrolled={scrolled} className="h-[64px] w-[420px]" />
         </div>
 
         <div className="ml-auto flex items-center gap-4">
           <div className="hidden md:block">
             <BookNow />
           </div>
-          <MenuButton open={open} onClick={toggle} className="h-[64px] w-[92px] md:hidden" />
+          <MenuButton open={open} onClick={toggle} scrolled={scrolled} className="h-[64px] w-[92px] md:hidden" />
         </div>
       </div>
 
