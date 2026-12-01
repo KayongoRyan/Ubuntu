@@ -1,7 +1,6 @@
 import { useRef, useState } from "react";
 import {
   ArrowRight,
-  ArrowUpRight,
   BedDouble,
   Flame,
   Pause,
@@ -72,13 +71,6 @@ const collageImages = [
     className:
       "aspect-[4/5] sm:col-span-2 sm:aspect-[16/10] lg:absolute lg:left-[46%] lg:top-[46%] lg:h-[30%] lg:w-[23%]",
   },
-];
-
-const storyBullets = [
-  "Quiet mornings.",
-  "Honest warmth.",
-  "Still moments.",
-  "Volcano views.",
 ];
 
 const amenities = [
@@ -346,23 +338,6 @@ export default function Home() {
               >
                 See the Stories
               </Link>
-
-              <div className="mt-10 lg:mt-12 lg:max-w-[240px]">
-                <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-pine/45">
-                  Moments
-                </p>
-                <ul className="mt-5 flex flex-col gap-4">
-                  {storyBullets.map((item) => (
-                    <li
-                      key={item}
-                      className="flex items-center gap-3 text-[15px] font-medium text-pine"
-                    >
-                      <ArrowUpRight size={16} strokeWidth={1.5} className="shrink-0 text-pine" />
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
             </Reveal>
 
             <div className="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:absolute lg:inset-0 lg:z-0 lg:mt-0 lg:block">
