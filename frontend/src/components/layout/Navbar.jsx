@@ -117,40 +117,48 @@ export default function Navbar() {
   const toggle = () => setOpen((current) => !current);
 
   return (
-    <header className="sticky top-0 z-40 w-full bg-transparent text-[#252320]">
-      <div className="relative flex h-[104px] w-full items-center justify-between px-6">
-        <BrandLogo />
-
-        <div className="absolute left-1/2 top-1/2 hidden -translate-x-1/2 -translate-y-1/2 md:block">
-          <MenuButton open={open} onClick={toggle} scrolled={scrolled} className="h-[64px] w-[420px]" />
+    <>
+      <div className="pointer-events-none absolute inset-x-0 top-0 z-50 flex h-[104px] items-center justify-between px-6">
+        <div className="pointer-events-auto">
+          <BrandLogo />
         </div>
+        <div className="pointer-events-auto hidden md:block">
+          <BookNow />
+        </div>
+      </div>
 
-        <div className="ml-auto flex items-center gap-4">
-          <div className="hidden md:block">
-            <BookNow />
+      <header className="fixed inset-x-0 top-0 z-40 w-full bg-transparent text-[#252320]">
+        <div className="relative flex h-[104px] w-full items-center justify-center px-6">
+          <div className="absolute left-1/2 top-1/2 hidden -translate-x-1/2 -translate-y-1/2 md:block">
+            <MenuButton open={open} onClick={toggle} scrolled={scrolled} className="h-[64px] w-[420px]" />
           </div>
-          <MenuButton open={open} onClick={toggle} scrolled={scrolled} className="h-[64px] w-[92px] md:hidden" />
-        </div>
-      </div>
 
-      <div
-        id="site-menu"
-        aria-label="Site menu"
-        aria-hidden={!open}
-        className={`absolute right-6 top-[104px] z-[60] w-[calc(100vw-48px)] max-w-[420px] bg-[#f6f6f6] text-[#252320] shadow-[0_18px_40px_rgba(0,0,0,0.22)] transition-[opacity,transform] duration-300 ease-out md:left-1/2 md:right-auto md:-translate-x-1/2 ${
-          open ? "pointer-events-auto translate-y-0 opacity-100" : "pointer-events-none -translate-y-2 opacity-0"
-        }`}
-      >
-        <nav aria-label="Menu navigation" className="px-6 pb-6 pt-2">
-          <ul className="flex flex-col">
-            <NavItems links={links} location={location} onNavigate={() => setOpen(false)} />
-          </ul>
-        </nav>
-
-        <div className="px-6 pb-8">
-          <BookNow className="!px-8 !py-2.5 !text-[14px]" />
+          <div className="ml-auto md:hidden">
+            <MenuButton open={open} onClick={toggle} scrolled={scrolled} className="h-[64px] w-[92px]" />
+          </div>
         </div>
-      </div>
-    </header>
+
+        <div
+          id="site-menu"
+          aria-label="Site menu"
+          aria-hidden={!open}
+          className={`absolute right-6 top-[104px] z-[60] w-[calc(100vw-48px)] max-w-[420px] bg-[#f6f6f6] text-[#252320] shadow-[0_18px_40px_rgba(0,0,0,0.22)] transition-[opacity,transform] duration-300 ease-out md:left-1/2 md:right-auto md:-translate-x-1/2 ${
+            open ? "pointer-events-auto translate-y-0 opacity-100" : "pointer-events-none -translate-y-2 opacity-0"
+          }`}
+        >
+          <nav aria-label="Menu navigation" className="px-6 pb-6 pt-2">
+            <ul className="flex flex-col">
+              <NavItems links={links} location={location} onNavigate={() => setOpen(false)} />
+            </ul>
+          </nav>
+
+          <div className="px-6 pb-8">
+            <BookNow className="!px-8 !py-2.5 !text-[14px]" />
+          </div>
+        </div>
+      </header>
+
+      <div className="h-[104px]" aria-hidden="true" />
+    </>
   );
 }
