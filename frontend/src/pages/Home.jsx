@@ -1,6 +1,7 @@
 import { useRef, useState } from "react";
 import {
   ArrowRight,
+  ArrowUpRight,
   BedDouble,
   Flame,
   Pause,
@@ -46,7 +47,69 @@ const natureImages = [
   },
 ];
 
-const stayCardOffsets = ["lg:mt-[39px]", "lg:mt-0", "lg:mt-[39px]"];
+const collageImages = [
+  {
+    src: "https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=900&q=80",
+    alt: "Lodge veranda framed by trees",
+    className:
+      "col-span-2 aspect-[4/3] sm:col-span-1 sm:aspect-square lg:absolute lg:left-0 lg:top-[54%] lg:h-[32%] lg:w-[14.5%]",
+  },
+  {
+    src: "https://images.unsplash.com/photo-1505691938895-1758d7feb511?auto=format&fit=crop&w=800&q=80",
+    alt: "Quiet bedroom with soft natural light",
+    className:
+      "aspect-[4/5] lg:absolute lg:left-[16.5%] lg:top-[68%] lg:h-[24%] lg:w-[13.5%]",
+  },
+  {
+    src: "https://images.unsplash.com/photo-1547471080-7cc2caa01a7e?auto=format&fit=crop&w=900&q=80",
+    alt: "Wildlife in the landscape near Musanze",
+    className:
+      "aspect-square lg:absolute lg:left-[16%] lg:top-[34%] lg:h-[28%] lg:w-[14.5%]",
+  },
+  {
+    src: "https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=900&q=80",
+    alt: "Open living space with considered details",
+    className:
+      "col-span-2 aspect-[16/10] sm:col-span-1 sm:aspect-[4/5] lg:absolute lg:left-[47%] lg:top-[23%] lg:h-[36%] lg:w-[14.5%]",
+  },
+  {
+    src: "https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?auto=format&fit=crop&w=900&q=80",
+    alt: "Private pool reflecting the sky",
+    className:
+      "aspect-[4/5] lg:absolute lg:left-[31.5%] lg:top-[62%] lg:h-[33%] lg:w-[13.5%]",
+  },
+  {
+    src: "https://images.unsplash.com/photo-1533105079780-92b9be482077?auto=format&fit=crop&w=900&q=80",
+    alt: "Guests relaxing after a day outdoors",
+    className:
+      "aspect-[4/5] sm:aspect-[3/4] lg:absolute lg:left-[64%] lg:top-[40%] lg:h-[45%] lg:w-[14.5%]",
+  },
+  {
+    src: "https://images.unsplash.com/photo-1516426122078-c23e76319801?auto=format&fit=crop&w=900&q=80",
+    alt: "Open landscape at golden hour",
+    className:
+      "aspect-[4/3] lg:absolute lg:left-[84.5%] lg:top-0 lg:h-[30%] lg:w-[15.5%]",
+  },
+  {
+    src: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=900&q=80",
+    alt: "Still water and open sky",
+    className:
+      "aspect-[3/4] lg:absolute lg:left-[84.5%] lg:top-[33%] lg:h-[40%] lg:w-[15.5%]",
+  },
+  {
+    src: "https://images.unsplash.com/photo-1564501049412-61c2a3083791?auto=format&fit=crop&w=900&q=80",
+    alt: "Garden courtyard at the residence",
+    className:
+      "col-span-2 aspect-[16/9] sm:col-span-1 lg:absolute lg:left-[84.5%] lg:top-[76%] lg:h-[19%] lg:w-[15.5%]",
+  },
+];
+
+const storyBullets = [
+  "Quiet mornings.",
+  "Honest warmth.",
+  "Still moments.",
+  "Volcano views.",
+];
 
 const amenities = [
   { icon: Waves, label: "Hot tub" },
@@ -201,7 +264,6 @@ function ReelVideoCard({ reel }) {
 export default function Home() {
   useDocumentTitle("Luxury 4BR Chalet in Musanze | Ubuntu Residence");
 
-  const featured = stays.filter((stay) => stay.featured).slice(0, 3);
   const reelVideos = stays.slice(0, 6).map((stay, index) => ({
     ...reelVideoSources[index],
     name: stay.name,
@@ -292,44 +354,63 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Three stays: title above each image, button below it */}
-      <section id="destinations" className="scroll-mt-[104px] bg-cream py-[52px] lg:py-[39px]">
-        <div className="mx-auto grid w-full max-w-[1324px] grid-cols-1 gap-[46px] pl-[23px] pr-[24px] sm:grid-cols-2 lg:grid-cols-3 lg:gap-[11px] lg:px-0">
-          {featured.map((stay, index) => {
-            const shortName = stay.name.split(" ")[0];
-            return (
-              <Reveal key={stay.id} delay={index * 80} className={stayCardOffsets[index]}>
-                <Link
-                  to={`/stays/${stay.slug}`}
-                  className="group flex flex-col items-center text-center"
-                >
-                  <h2
-                    aria-label={stay.name}
-                    className="display-title text-[22px] font-normal leading-[27.104px] text-pine lg:text-[40px] lg:leading-[49.28px]"
+      {/* Editorial collage: bold statement, story notes and a black-and-white image wall */}
+      <section id="destinations" className="scroll-mt-[104px] bg-cream py-20 lg:py-24">
+        <div className="container-page">
+          <div className="relative lg:h-[700px]">
+            <Reveal className="max-w-[560px] lg:absolute lg:left-0 lg:top-0 lg:z-30 lg:w-[40%]">
+              <h2 className="font-sans text-[clamp(2.8rem,5vw,4.5rem)] font-bold leading-[1.02] tracking-[-0.04em] text-pine">
+                Beyond Stays.
+                <br />
+                Pure Ubuntu.
+              </h2>
+              <p className="mt-6 max-w-[320px] text-[15px] leading-[1.65] text-pine/75">
+                Timeless black and white moments from the residence, framed by volcanoes and quiet.
+              </p>
+              <Link
+                to="/#reviews"
+                className="mt-8 inline-flex items-center rounded-full bg-[#1f1f1f] px-6 py-3 text-[13px] font-medium text-cream transition-colors duration-300 hover:bg-clay"
+              >
+                See the Stories
+              </Link>
+            </Reveal>
+
+            <Reveal
+              delay={100}
+              className="mt-10 lg:absolute lg:left-[62%] lg:top-[12%] lg:z-30 lg:mt-0 lg:w-[18%]"
+            >
+              <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-pine/45">
+                Moments
+              </p>
+              <ul className="mt-5 flex flex-col gap-4 lg:gap-5">
+                {storyBullets.map((item) => (
+                  <li
+                    key={item}
+                    className="flex items-center gap-3 text-[15px] font-medium text-pine"
                   >
-                    {shortName}
-                  </h2>
+                    <ArrowUpRight size={16} strokeWidth={1.5} className="shrink-0 text-pine" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </Reveal>
 
-                  <div className="relative mt-[8px] aspect-[343/374] w-full overflow-hidden rounded-[10px] lg:sticky lg:top-[238px] lg:z-10 lg:mt-[14px] lg:aspect-[434/423]">
-                    <img
-                      src={stay.image}
-                      alt={stay.location}
-                      loading="lazy"
-                      className="h-full w-full object-cover transition duration-700 group-hover:scale-105"
-                    />
-                    <span
-                      aria-hidden="true"
-                      className="pointer-events-none absolute inset-0 bg-[rgba(45,45,45,0.18)]"
-                    />
-                  </div>
-
-                  <span className="relative z-20 mt-[24px] flex h-[59px] w-[166px] items-center justify-center rounded-[10px] border border-forest bg-cream text-center text-[17px] font-medium leading-normal tracking-[0.02em] text-forest transition group-hover:bg-forest group-hover:text-cream lg:mt-[28px] lg:h-[68px] lg:w-[212px] lg:text-[18.7px]">
-                    VIEW MORE
-                  </span>
-                </Link>
-              </Reveal>
-            );
-          })}
+            <div className="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:absolute lg:inset-0 lg:z-0 lg:mt-0 lg:block">
+              {collageImages.map((image) => (
+                <div
+                  key={image.src}
+                  className={`overflow-hidden rounded-[8px] bg-forest/10 ${image.className}`}
+                >
+                  <img
+                    src={image.src}
+                    alt={image.alt}
+                    loading="lazy"
+                    className="h-full w-full object-cover grayscale transition duration-700 hover:scale-[1.03]"
+                  />
+                </div>
+              ))}
+            </div>
+          </div>
         </div>
       </section>
 
