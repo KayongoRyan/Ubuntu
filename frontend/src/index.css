@@ -198,6 +198,21 @@
   animation: hero-zoom 1.8s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
+@keyframes quote-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.quote-swap {
+  animation: quote-in 450ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
 @keyframes marquee {
   from {
     transform: translateX(0);
@@ -233,6 +248,7 @@
   }
 
   .hero-image,
+  .quote-swap,
   .marquee-track {
     animation: none;
   }
