@@ -551,36 +551,50 @@ export default function Gallery() {
             </p>
           </Reveal>
 
-          <div className="sticky top-[104px] z-30 -mx-5 mt-6 border-b border-[#2f2f24]/10 bg-[#f9f5f3]/92 px-5 py-3 backdrop-blur-md sm:-mx-8 sm:px-8 lg:mx-0 lg:px-0">
-            <div className="no-scrollbar flex items-center gap-2 overflow-x-auto">
-              {categories.map((category) => {
-                const active = activeCategory === category;
-                return (
-                  <button
-                    key={category}
-                    type="button"
-                    onClick={() => chooseCategory(category)}
-                    aria-pressed={active}
-                    className={`shrink-0 rounded-full border px-4 py-2 text-[10px] font-semibold uppercase tracking-[0.14em] transition ${
-                      active
-                        ? "border-[#2f2f24] bg-[#2f2f24] text-[#f9f5f3]"
-                        : "border-[#2f2f24]/15 text-[#2f2f24]/60 hover:border-[#2f2f24]/35 hover:text-[#2f2f24]"
-                    }`}
-                  >
-                    {category}
-                    <span
-                      className={`ml-2 text-[9px] tabular-nums ${
-                        active ? "text-[#f9f5f3]/50" : "text-[#2f2f24]/30"
+          <div
+            role="region"
+            aria-label="Gallery collection menu"
+            className="sticky top-[104px] z-30 -mx-5 mt-6 border-y border-[#2f2f24]/10 bg-[#f9f5f3]/95 px-5 py-3 shadow-[0_18px_30px_-30px_rgba(47,47,36,0.65)] backdrop-blur-md sm:-mx-8 sm:px-8 lg:mx-0 lg:px-0"
+          >
+            <div className="flex items-center gap-4">
+              <p className="hidden shrink-0 font-display text-[17px] italic leading-none text-[#87826e] md:block">
+                A house told in fragments.
+              </p>
+              <span
+                className="hidden h-6 w-px shrink-0 bg-[#2f2f24]/12 md:block"
+                aria-hidden="true"
+              />
+
+              <div className="no-scrollbar flex min-w-0 flex-1 items-center gap-2 overflow-x-auto">
+                {categories.map((category) => {
+                  const active = activeCategory === category;
+                  return (
+                    <button
+                      key={category}
+                      type="button"
+                      onClick={() => chooseCategory(category)}
+                      aria-pressed={active}
+                      className={`shrink-0 rounded-full border px-4 py-2 font-sans text-[10px] font-semibold uppercase tracking-[0.14em] transition ${
+                        active
+                          ? "border-[#2f2f24] bg-[#2f2f24] text-[#f9f5f3]"
+                          : "border-[#2f2f24]/15 text-[#2f2f24]/60 hover:border-[#2f2f24]/35 hover:text-[#2f2f24]"
                       }`}
                     >
-                      {String(counts[category]).padStart(2, "0")}
-                    </span>
-                  </button>
-                );
-              })}
-              <p className="ml-auto hidden shrink-0 pl-4 text-[10px] uppercase tracking-[0.14em] text-[#2f2f24]/40 sm:block">
-                Showing {String(filteredPhotos.length).padStart(2, "0")} frames
-              </p>
+                      {category}
+                      <span
+                        className={`ml-2 text-[9px] tabular-nums ${
+                          active ? "text-[#f9f5f3]/50" : "text-[#2f2f24]/30"
+                        }`}
+                      >
+                        {String(counts[category]).padStart(2, "0")}
+                      </span>
+                    </button>
+                  );
+                })}
+                <p className="ml-auto hidden shrink-0 pl-4 font-sans text-[10px] uppercase tracking-[0.14em] text-[#2f2f24]/40 lg:block">
+                  Showing {String(filteredPhotos.length).padStart(2, "0")} frames
+                </p>
+              </div>
             </div>
           </div>
 
