@@ -6,7 +6,7 @@ import Logo from "./Logo.jsx";
 const explore = [
   { label: "Availability", to: "/stays" },
   { label: "Overview", to: "/about" },
-  { label: "Gallery", to: "/stays" },
+  { label: "Gallery", to: "/gallery" },
   { label: "Contact", to: "/contact" },
 ];
 
