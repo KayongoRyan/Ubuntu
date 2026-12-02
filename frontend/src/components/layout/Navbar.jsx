@@ -4,7 +4,7 @@ import { Link, useLocation } from "react-router-dom";
 const links = [
   { label: "Home", to: "/", end: true },
   { label: "The Residence", to: "/about" },
-  { label: "Gallery", to: "/#destinations", hash: "#destinations" },
+  { label: "Gallery", to: "/gallery" },
   { label: "Experience", to: "/experience" },
   { label: "Location", to: "/#map", hash: "#map" },
 ];
