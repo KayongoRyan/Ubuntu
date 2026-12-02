@@ -87,7 +87,7 @@
   }
 
   .field {
-    @apply w-full bg-transparent text-sm font-medium text-pine placeholder:text-pine/35 focus:outline-none;
+    @apply min-h-[44px] w-full bg-transparent text-sm font-medium text-pine placeholder:text-pine/35 focus:outline-none sm:min-h-0;
   }
 
   .reference-nav-link {
@@ -131,7 +131,8 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    padding: 8px 20px;
+    min-height: 44px;
+    padding: 10px 20px;
     border-radius: 999px;
     background-color: #b75e45;
     color: #ffffff;

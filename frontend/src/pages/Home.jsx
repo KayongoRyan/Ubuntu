@@ -451,7 +451,7 @@ export default function Home() {
                       onClick={() => setTestimonialIndex(index)}
                       aria-label={`Show testimonial ${index + 1}`}
                       aria-current={index === testimonialIndex ? "true" : undefined}
-                      className="absolute inset-y-0 after:absolute after:-inset-y-2 after:left-0 after:right-0 after:content-['']"
+                      className="absolute inset-y-0 after:absolute after:-inset-y-5 after:left-0 after:right-0 after:content-['']"
                       style={{
                         left: `${(index / testimonials.length) * 100}%`,
                         width: `${100 / testimonials.length}%`,

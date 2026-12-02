@@ -57,11 +57,11 @@ export default function Footer() {
                   value={email}
                   onChange={(event) => setEmail(event.target.value)}
                   placeholder="Email"
-                  className="min-w-0 flex-1 border-b border-cream/35 bg-transparent pb-3 text-[12px] text-cream placeholder:text-cream/35 focus:border-cream focus:outline-none"
+                  className="min-w-0 flex-1 border-b border-cream/35 bg-transparent py-3 text-[12px] text-cream placeholder:text-cream/35 focus:border-cream focus:outline-none"
                 />
                 <button
                   type="submit"
-                  className="border-b border-cream/70 pb-3 text-[11px] font-medium uppercase tracking-[0.16em] text-cream transition hover:border-cream"
+                  className="border-b border-cream/70 py-3 text-[11px] font-medium uppercase tracking-[0.16em] text-cream transition hover:border-cream"
                 >
                   Send
                 </button>
@@ -78,7 +78,7 @@ export default function Footer() {
                 <li key={link.label}>
                   <Link
                     to={link.to}
-                    className="text-[12px] uppercase tracking-[0.06em] text-cream/70 transition hover:text-cream"
+                    className="inline-block py-1.5 text-[12px] uppercase tracking-[0.06em] text-cream/70 transition hover:text-cream"
                   >
                     {link.label}
                   </Link>
@@ -96,7 +96,7 @@ export default function Footer() {
                 <li key={link.label}>
                   <Link
                     to={link.to}
-                    className="text-[12px] uppercase tracking-[0.06em] text-cream/70 transition hover:text-cream"
+                    className="inline-block py-1.5 text-[12px] uppercase tracking-[0.06em] text-cream/70 transition hover:text-cream"
                   >
                     {link.label}
                   </Link>
@@ -113,7 +113,7 @@ export default function Footer() {
                   href={href}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-1 text-[10px] font-medium uppercase tracking-[0.14em] text-cream/50 transition hover:text-cream"
+                  className="inline-flex items-center gap-1 py-2 text-[10px] font-medium uppercase tracking-[0.14em] text-cream/50 transition hover:text-cream"
                 >
                   {label} <ArrowUpRight size={11} />
                 </a>
@@ -126,7 +126,7 @@ export default function Footer() {
           <p>© 2026 Ubuntu Residence Rwanda All rights reserved - Powered by Lodgify</p>
           <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
             <p>Musanze, Rwanda. Email: ubunturesidenceltd@gmail.com</p>
-            <Link to="/admin/login" className="transition hover:text-cream/70">
+            <Link to="/admin/login" className="inline-block py-2 transition hover:text-cream/70">
               Staff login
             </Link>
           </div>
