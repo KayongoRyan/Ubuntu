@@ -656,7 +656,7 @@ export default function Gallery() {
                       type="button"
                       onClick={() => chooseCategory(category)}
                       aria-pressed={active}
-                      className={`shrink-0 rounded-full border px-4 py-2 font-sans text-[10px] font-semibold uppercase tracking-[0.14em] transition ${
+                      className={`shrink-0 rounded-full border px-4 py-2.5 font-sans text-[10px] font-semibold uppercase tracking-[0.14em] transition sm:py-2 ${
                         active
                           ? "border-[#2f2f24] bg-[#2f2f24] text-[#f9f5f3]"
                           : "border-[#2f2f24]/15 text-[#2f2f24]/60 hover:border-[#2f2f24]/35 hover:text-[#2f2f24]"

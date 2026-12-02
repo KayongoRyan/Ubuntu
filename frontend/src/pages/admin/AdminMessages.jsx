@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "react-router-dom";
-import { MailOpen, Search, Send, MessageSquare } from "lucide-react";
+import { ArrowLeft, MailOpen, MessageSquare, Search, Send } from "lucide-react";
 import {
   Avatar,
   Card,
@@ -28,6 +28,7 @@ export default function AdminMessages() {
   const [searchParams, setSearchParams] = useSearchParams();
   const [query, setQuery] = useState("");
   const [reply, setReply] = useState("");
+  const [mobileShowThread, setMobileShowThread] = useState(false);
 
   const guestById = useMemo(
     () => Object.fromEntries(guests.map((guest) => [guest.id, guest])),
@@ -94,7 +95,7 @@ export default function AdminMessages() {
 
       <Card className="overflow-hidden">
         <div className="grid min-h-[620px] lg:grid-cols-[340px_minmax(0,1fr)]">
-          <div className="border-b border-[#eee9df] lg:border-b-0 lg:border-r">
+          <div className={`border-b border-[#eee9df] lg:border-b-0 lg:border-r ${mobileShowThread ? "hidden lg:block" : "block"}`}>
             <div className="border-b border-[#eee9df] p-4">
               <label className="relative block">
                 <Search size={15} className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-[#918b7b]" />
@@ -118,7 +119,10 @@ export default function AdminMessages() {
                     <button
                       key={message.id}
                       type="button"
-                      onClick={() => setSearchParams({ thread: message.id })}
+                      onClick={() => {
+                        setSearchParams({ thread: message.id });
+                        setMobileShowThread(true);
+                      }}
                       className={`flex w-full gap-3 border-b border-[#f0ebe1] px-4 py-4 text-left transition ${
                         active ? "bg-[#f4f1ea]" : "hover:bg-[#fbf9f5]"
                       }`}
@@ -140,13 +144,21 @@ export default function AdminMessages() {
             </div>
           </div>
 
-          <div className="flex min-h-[420px] flex-col">
+          <div className={`min-h-[420px] flex-col ${mobileShowThread ? "flex" : "hidden lg:flex"}`}>
             {!selected ? (
               <EmptyState icon={MessageSquare} title="No message selected" description="Choose a conversation to read and reply." />
             ) : (
               <>
                 <div className="border-b border-[#eee9df] px-5 py-4 sm:px-6">
                   <div className="flex items-center gap-3">
+                    <button
+                      type="button"
+                      onClick={() => setMobileShowThread(false)}
+                      className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#ddd7ca] text-[#5f5b4d] hover:bg-[#f4f1ea] lg:hidden"
+                      aria-label="Back to messages"
+                    >
+                      <ArrowLeft size={16} />
+                    </button>
                     <Avatar name={guestById[selected.guestId]?.name} />
                     <div className="min-w-0">
                       <p className="truncate text-[14px] font-medium text-[#22231b]">{guestById[selected.guestId]?.name}</p>
