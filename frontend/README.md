@@ -1,14 +1,14 @@
-# Ubuntu Stays — Frontend
+# Ubuntu Residence — Frontend
 
-The React + Tailwind CSS app for Ubuntu Stays, a hotel and accommodation platform for handpicked stays across Africa.
+The React app for the Ubuntu Residence guest website and frontend-only admin portal.
 
 ## Stack
 
 - **React 19** with Vite
-- **Tailwind CSS v4** (via `@tailwindcss/vite`)
+- **Tailwind CSS v4** via `@tailwindcss/vite`
 - **React Router** for page routing
 - **Lucide React** for icons
-- Local storage for the wishlist
+- Browser local storage for wishlist, admin demo session, and admin demo data
 
 ## Getting started
 
@@ -17,7 +17,7 @@ npm install
 npm run dev
 ```
 
-The app runs at `http://localhost:5173`.
+Vite prints the development URL (normally `http://localhost:5173`).
 
 ```bash
 npm run build     # production build into dist/
@@ -26,9 +26,10 @@ npm run preview   # preview the production build
 
 ## Structure
 
-```
+```text
 src/
 ├── components/
+│   ├── admin/         # Admin layout, shared UI, and route protection
 │   ├── layout/        # Navbar, Footer, Layout, Logo
 │   ├── BookingCard.jsx
 │   ├── PageHeader.jsx
@@ -36,36 +37,48 @@ src/
 │   ├── SearchBar.jsx
 │   ├── SectionHeading.jsx
 │   └── StayCard.jsx
-├── context/           # Wishlist state (localStorage)
-├── data/              # Stays and destinations (temporary mock data)
+├── context/           # Wishlist and admin state
+├── data/              # Stay, guest, booking, and other demo data
 ├── lib/               # Formatting and amenity icon helpers
-├── pages/             # Home, Stays, StayDetail, Wishlist, About, Contact, NotFound
+├── pages/             # Guest and admin pages
 ├── App.jsx
 ├── index.css          # Tailwind theme and base styles
 └── main.jsx
 ```
 
-## Pages
+## Routes
 
 | Route | Description |
 | --- | --- |
-| `/` | Editorial hero, photo collage, featured stays, amenities, marquee, guest stories, image reel, hosts and destinations |
-| `/stays` | Collection with destination, type, price and sort filters |
-| `/stays/:slug` | Gallery, amenities, map, booking panel and related stays |
+| `/` | Landing page with the residence, guest stories, amenities, and destinations |
+| `/stays` | Browse and filter available stays |
+| `/stays/:slug` | Stay details, gallery, amenities, map, and booking panel |
+| `/experience` | Explore the guest experience |
+| `/gallery` | Photo gallery with category filters and a full-screen viewer |
 | `/wishlist` | Saved stays, persisted in `localStorage` |
-| `/about` | Brand story, values and stats |
-| `/contact` | Contact form, contact details and FAQs |
+| `/about` | Brand story and values |
+| `/contact` | Contact form, contact details, and FAQs |
+| `/admin/login` | Demo staff sign-in |
+| `/admin` | Admin overview |
+| `/admin/bookings` | Manage demo bookings |
+| `/admin/stays` | Manage demo stay listings |
+| `/admin/guests` | Browse guest records |
+| `/admin/messages` | Review and reply to demo messages |
+| `/admin/settings` | Update demo profile and preferences |
 
 ## Design system
 
-- **Font:** Poppins for headings and body copy
-- **Palette:** cream `#f9f5f3`, forest `#22231b`, pine `#2f2f24`, clay `#724d31` and sage `#87826e`
-- **Layout language:** full-bleed sections, collage grids, uppercase editorial headings and staggered cards
-- Tokens live in `src/index.css` under `@theme`
-- The landing page follows the section rhythm and grid ideas from Hidden Pines, rebuilt around Ubuntu Stays content.
+- **Body:** Open Sans
+- **Headings:** Merriweather
+- **Buttons:** Nunito
+- **Supporting type:** Ubuntu and Roboto
+- **Palette:** white `#ffffff`, charcoal `#1a1a1a`, body gray `#333333`, terracotta `#b75e45`, and muted gold `#c5a059`, with light gray surfaces and borders
+- Design tokens live in `src/index.css` under `@theme`; both the public site and admin portal use the shared fonts and palette.
+- Public page layouts are responsive across mobile, tablet, and desktop breakpoints.
 
 ## Notes
 
-- Stay data in `src/data/stays.js` is mock data and will be replaced by the backend API.
-- Booking and contact forms are frontend-only for now; no payments or emails are sent.
-- Imagery is loaded from Unsplash for the prototype.
+- Stay and admin records are demo data in `src/data/`; no backend API is connected.
+- Admin sign-in and admin data are client-side demos persisted in `localStorage`. Replace them with server-side authentication and storage before production use.
+- Contact and booking forms are frontend-only; they do not send emails or create real reservations.
+- Images are loaded from Unsplash and the map uses OpenStreetMap.
