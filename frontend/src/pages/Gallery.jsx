@@ -342,7 +342,13 @@ export default function Gallery() {
 
   const [activeCategory, setActiveCategory] = useState("All");
   const [lightboxIndex, setLightboxIndex] = useState(null);
+  const [menuPinned, setMenuPinned] = useState(false);
+  const [menuHeight, setMenuHeight] = useState(0);
+  const [menuTop, setMenuTop] = useState(0);
   const closeButtonRef = useRef(null);
+  const collectionRef = useRef(null);
+  const menuSlotRef = useRef(null);
+  const menuRef = useRef(null);
 
   const filteredPhotos = useMemo(
     () =>
@@ -363,6 +369,64 @@ export default function Gallery() {
       }, {}),
     [],
   );
+
+  useEffect(() => {
+    const collection = collectionRef.current;
+    const slot = menuSlotRef.current;
+    const menu = menuRef.current;
+    if (!collection || !slot || !menu) return undefined;
+
+    const NAV_OFFSET = 104;
+    let frame = 0;
+    let cancelled = false;
+
+    const apply = () => {
+      frame = 0;
+      if (cancelled) return;
+
+      const height = menu.offsetHeight;
+      if (height > 0) {
+        setMenuHeight((current) => (current === height ? current : height));
+      }
+
+      const shouldPin = slot.getBoundingClientRect().top <= NAV_OFFSET;
+      const clampedTop = Math.round(
+        Math.min(
+          NAV_OFFSET,
+          collection.getBoundingClientRect().bottom - height,
+        ),
+      );
+
+      setMenuPinned((current) => (current === shouldPin ? current : shouldPin));
+      setMenuTop((current) => (current === clampedTop ? current : clampedTop));
+    };
+
+    const schedule = () => {
+      if (frame || cancelled) return;
+      frame = window.requestAnimationFrame(apply);
+    };
+
+    apply();
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
+
+    const observer =
+      typeof ResizeObserver !== "undefined"
+        ? new ResizeObserver(schedule)
+        : null;
+    observer?.observe(menu);
+    observer?.observe(collection);
+
+    document.fonts?.ready.then(schedule).catch(() => {});
+
+    return () => {
+      cancelled = true;
+      if (frame) window.cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+      observer?.disconnect();
+    };
+  }, []);
 
   useEffect(() => {
     if (lightboxIndex === null) return undefined;
@@ -532,6 +596,7 @@ export default function Gallery() {
       {/* Filterable photo wall */}
       <section
         id="collection"
+        ref={collectionRef}
         className="scroll-mt-[104px] pb-20 pt-14 sm:pt-16 lg:pb-28 lg:pt-20"
       >
         <div className="container-page">
@@ -550,13 +615,23 @@ export default function Gallery() {
               can be opened for a closer look.
             </p>
           </Reveal>
+        </div>
 
+        <div
+          ref={menuSlotRef}
+          style={menuPinned ? { height: `${menuHeight}px` } : undefined}
+          className="mt-6"
+        >
           <div
+            ref={menuRef}
             role="region"
             aria-label="Gallery collection menu"
-            className="sticky top-[104px] z-30 -mx-5 mt-6 border-y border-[#2f2f24]/10 bg-[#f9f5f3]/95 px-5 py-3 shadow-[0_18px_30px_-30px_rgba(47,47,36,0.65)] backdrop-blur-md sm:-mx-8 sm:px-8 lg:mx-0 lg:px-0"
+            style={menuPinned ? { top: `${menuTop}px` } : undefined}
+            className={`z-30 border-y border-[#2f2f24]/10 bg-[#f9f5f3]/95 py-3 shadow-[0_18px_30px_-30px_rgba(47,47,36,0.65)] backdrop-blur-md ${
+              menuPinned ? "fixed inset-x-0" : "relative"
+            }`}
           >
-            <div className="flex items-center gap-4">
+            <div className="mx-auto flex w-full max-w-[1400px] items-center gap-4 px-5 sm:px-8 lg:px-[58px]">
               <p className="hidden shrink-0 font-display text-[17px] italic leading-none text-[#87826e] md:block">
                 A house told in fragments.
               </p>
@@ -597,7 +672,9 @@ export default function Gallery() {
               </div>
             </div>
           </div>
+        </div>
 
+        <div className="container-page">
           <div className="mt-7 columns-2 gap-3 sm:gap-5 lg:columns-3 lg:gap-6">
             {filteredPhotos.map((photo, index) => (
               <Reveal
