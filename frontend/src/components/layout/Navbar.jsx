@@ -5,7 +5,7 @@ const links = [
   { label: "Home", to: "/", end: true },
   { label: "The Residence", to: "/about" },
   { label: "Gallery", to: "/#destinations", hash: "#destinations" },
-  { label: "Experience", to: "/stays" },
+  { label: "Experience", to: "/experience" },
   { label: "Location", to: "/#map", hash: "#map" },
 ];
 
