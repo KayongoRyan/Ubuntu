@@ -377,6 +377,7 @@ export default function Gallery() {
     if (!collection || !slot || !menu) return undefined;
 
     const NAV_OFFSET = 104;
+    const footer = document.querySelector("footer");
     let frame = 0;
     let cancelled = false;
 
@@ -390,11 +391,11 @@ export default function Gallery() {
       }
 
       const shouldPin = slot.getBoundingClientRect().top <= NAV_OFFSET;
+      const boundary = footer
+        ? footer.getBoundingClientRect().top
+        : Number.POSITIVE_INFINITY;
       const clampedTop = Math.round(
-        Math.min(
-          NAV_OFFSET,
-          collection.getBoundingClientRect().bottom - height,
-        ),
+        Math.min(NAV_OFFSET, boundary - height),
       );
 
       setMenuPinned((current) => (current === shouldPin ? current : shouldPin));
@@ -408,6 +409,10 @@ export default function Gallery() {
 
     apply();
     window.addEventListener("scroll", schedule, { passive: true });
+    document.addEventListener("scroll", schedule, {
+      passive: true,
+      capture: true,
+    });
     window.addEventListener("resize", schedule);
 
     const observer =
@@ -416,6 +421,7 @@ export default function Gallery() {
         : null;
     observer?.observe(menu);
     observer?.observe(collection);
+    if (footer) observer?.observe(footer);
 
     document.fonts?.ready.then(schedule).catch(() => {});
 
@@ -423,6 +429,7 @@ export default function Gallery() {
       cancelled = true;
       if (frame) window.cancelAnimationFrame(frame);
       window.removeEventListener("scroll", schedule);
+      document.removeEventListener("scroll", schedule, { capture: true });
       window.removeEventListener("resize", schedule);
       observer?.disconnect();
     };
@@ -628,7 +635,7 @@ export default function Gallery() {
             aria-label="Gallery collection menu"
             style={menuPinned ? { top: `${menuTop}px` } : undefined}
             className={`z-30 border-y border-[#2f2f24]/10 bg-[#f9f5f3]/95 py-3 shadow-[0_18px_30px_-30px_rgba(47,47,36,0.65)] backdrop-blur-md ${
-              menuPinned ? "fixed inset-x-0" : "relative"
+              menuPinned ? "fixed inset-x-0 top-[104px]" : "relative"
             }`}
           >
             <div className="mx-auto flex w-full max-w-[1400px] items-center gap-4 px-5 sm:px-8 lg:px-[58px]">
