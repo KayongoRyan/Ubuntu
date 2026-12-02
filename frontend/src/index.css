@@ -12,7 +12,6 @@
   --color-sand-deep: #e0e0e0;
   --color-forest: #2d2d2d;
   --color-pine: #2d2d2d;
-  --color-moss: #52898a;
   --color-clay: #8b4513;
   --color-clay-dark: #924b37;
   --color-clay-soft: #e2bfb5;
@@ -51,7 +50,7 @@
   }
 
   .eyebrow {
-    @apply font-subtitle text-[11px] font-bold uppercase tracking-[0.24em] text-moss;
+    @apply font-subtitle text-[11px] font-bold uppercase tracking-[0.24em] text-pine/60;
   }
 
   .display-title {

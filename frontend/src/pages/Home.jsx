@@ -279,7 +279,7 @@ export default function Home() {
               </h2>
             </div>
 
-            <div className="hidden text-moss lg:absolute lg:left-[67%] lg:top-[4.6%] lg:z-10 lg:block lg:h-[13.4%] lg:w-[4.3%]">
+            <div className="hidden text-cream lg:absolute lg:left-[67%] lg:top-[4.6%] lg:z-10 lg:block lg:h-[13.4%] lg:w-[4.3%]">
               <svg viewBox="0 0 60 85" className="h-full w-full" aria-hidden="true">
                 <path
                   d="M30 84V34M30 34 8 60M30 34l22 26M30 34 14 20M30 34 46 20M30 34V8"
@@ -375,7 +375,7 @@ export default function Home() {
         </div>
         <div className="flex flex-col justify-center px-6 py-16 sm:px-12 lg:px-16">
           <Reveal>
-            <p className="font-subtitle text-[clamp(1rem,1.7vw,1.5rem)] font-bold uppercase tracking-[0.04em] text-moss">
+            <p className="font-subtitle text-[clamp(1rem,1.7vw,1.5rem)] font-bold uppercase tracking-[0.04em] text-cream">
               Highlights
             </p>
             <h2 className="display-title mt-4 max-w-[560px] text-[clamp(2rem,3vw,2.5rem)]">
@@ -512,10 +512,10 @@ export default function Home() {
       {/* Tall social-style reel: a horizontally scrolling filmstrip */}
       <section className="bg-forest py-16 text-cream lg:py-20">
         <div className="text-center">
-          <h2 className="display-title text-[clamp(1.7rem,2.8vw,2.5rem)] text-moss">
+          <h2 className="display-title text-[clamp(1.7rem,2.8vw,2.5rem)] text-cream">
             Follow Our Story
           </h2>
-          <p className="mt-2 text-[11px] font-bold uppercase tracking-[0.2em] text-moss/70">
+          <p className="mt-2 text-[11px] font-bold uppercase tracking-[0.2em] text-cream/70">
             @ubunturesidencerwanda
           </p>
         </div>
