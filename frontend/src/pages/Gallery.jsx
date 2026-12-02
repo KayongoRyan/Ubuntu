@@ -412,7 +412,7 @@ export default function Gallery() {
   }
 
   return (
-    <div style={{ backgroundColor: CREAM }}>
+    <div className="gallery-page" style={{ backgroundColor: CREAM }}>
       {/* Light editorial cover */}
       <section className="relative isolate overflow-hidden">
         <div

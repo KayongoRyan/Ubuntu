@@ -3,6 +3,7 @@
 @theme {
   --font-sans: "Open Sans", ui-sans-serif, system-ui, sans-serif;
   --font-display: "Merriweather", Georgia, serif;
+  --font-gallery: "Poppins", ui-sans-serif, system-ui, sans-serif;
   --font-subtitle: "Ubuntu", ui-sans-serif, system-ui, sans-serif;
   --font-title: "Roboto", ui-sans-serif, system-ui, sans-serif;
   --font-button: "Nunito", ui-sans-serif, system-ui, sans-serif;
@@ -233,6 +234,30 @@
 
 .no-scrollbar::-webkit-scrollbar {
   display: none;
+}
+
+.gallery-page {
+  font-family: var(--font-gallery);
+}
+
+.gallery-page
+  :where(
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6,
+    p,
+    a,
+    button,
+    span,
+    dt,
+    dd,
+    blockquote,
+    text
+  ) {
+  font-family: inherit;
 }
 
 @media (prefers-reduced-motion: reduce) {
