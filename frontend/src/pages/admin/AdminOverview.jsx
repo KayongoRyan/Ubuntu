@@ -114,14 +114,14 @@ export default function AdminOverview() {
         <Card className="p-5 sm:p-6">
           <div className="mb-5 flex items-start justify-between gap-4">
             <div>
-              <h2 className="font-display text-[17px] font-bold text-[2d2d2d]">
+              <h2 className="font-display text-[17px] font-bold text-[#1a1a1a]">
                 Revenue
               </h2>
-              <p className="mt-1 text-[11.5px] text-[rgb(45 45 45 / 0.55)]">
+              <p className="mt-1 text-[11.5px] text-[rgb(51 51 51 / 0.55)]">
                 Booking income across the portfolio
               </p>
             </div>
-            <div className="rounded-full bg-[f1ede6] px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-[rgb(45 45 45 / 0.6)]">
+            <div className="rounded-full bg-[#f5f5f5] px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-[rgb(51 51 51 / 0.6)]">
               {properties.length} stays
             </div>
           </div>
@@ -133,19 +133,19 @@ export default function AdminOverview() {
             title="Recent activity"
             description="Latest updates from the workspace"
           />
-          <ul className="divide-y divide-[e7e1d5]">
+          <ul className="divide-y divide-[#e0e0e0]">
             {activity.slice(0, 6).map((item) => (
               <li key={item.id} className="flex gap-3 px-5 py-4 sm:px-6">
-                <span className="mt-1 h-2 w-2 shrink-0 rounded-full bg-[8b4513]" />
+                <span className="mt-1 h-2 w-2 shrink-0 rounded-full bg-brand" />
                 <div className="min-w-0 flex-1">
                   <p className="text-[13px] font-medium text-forest">
                     {item.title}
                   </p>
-                  <p className="mt-0.5 truncate text-[12px] text-[rgb(45 45 45 / 0.55)]">
+                  <p className="mt-0.5 truncate text-[12px] text-[rgb(51 51 51 / 0.55)]">
                     {item.description}
                   </p>
                 </div>
-                <span className="shrink-0 text-[11px] text-[rgb(45 45 45 / 0.4)]">
+                <span className="shrink-0 text-[11px] text-[rgb(51 51 51 / 0.4)]">
                   {relativeTime(item.at)}
                 </span>
               </li>
@@ -162,7 +162,7 @@ export default function AdminOverview() {
             action={
               <Link
                 to="/admin/bookings"
-                className="inline-flex items-center gap-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-[8b4513] hover:text-[#6f3610]"
+                className="inline-flex items-center gap-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-brand hover:text-[#6f3610]"
               >
                 View all <ArrowRight size={13} />
               </Link>
@@ -171,7 +171,7 @@ export default function AdminOverview() {
           <div className="overflow-x-auto">
             <table className="min-w-full text-left">
               <thead>
-                <tr className="border-b border-[e7e1d5] text-[10px] font-semibold uppercase tracking-[0.14em] text-[rgb(45 45 45 / 0.45)]">
+                <tr className="border-b border-[#e0e0e0] text-[10px] font-semibold uppercase tracking-[0.14em] text-[rgb(51 51 51 / 0.45)]">
                   <th className="px-5 py-3 sm:px-6">Guest</th>
                   <th className="px-4 py-3">Stay</th>
                   <th className="px-4 py-3">Dates</th>
@@ -179,7 +179,7 @@ export default function AdminOverview() {
                   <th className="px-5 py-3 sm:px-6">Status</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[e7e1d5]">
+              <tbody className="divide-y divide-[#e0e0e0]">
                 {recentBookings.map((booking) => {
                   const guest = guestById[booking.guestId];
                   const property = propertyById[booking.stayId];
@@ -192,16 +192,16 @@ export default function AdminOverview() {
                             <p className="truncate font-medium text-forest">
                               {guest?.name ?? "Guest"}
                             </p>
-                            <p className="text-[11px] text-[rgb(45 45 45 / 0.4)]">{booking.id}</p>
+                            <p className="text-[11px] text-[rgb(51 51 51 / 0.4)]">{booking.id}</p>
                           </div>
                         </div>
                       </td>
-                      <td className="px-4 py-3.5 text-[rgb(45 45 45 / 0.7)]">
+                      <td className="px-4 py-3.5 text-[rgb(51 51 51 / 0.7)]">
                         <span className="block max-w-[180px] truncate">
                           {property?.name ?? "Stay"}
                         </span>
                       </td>
-                      <td className="px-4 py-3.5 whitespace-nowrap text-[rgb(45 45 45 / 0.7)]">
+                      <td className="px-4 py-3.5 whitespace-nowrap text-[rgb(51 51 51 / 0.7)]">
                         {formatDate(booking.checkIn)} – {formatDate(booking.checkOut)}
                       </td>
                       <td className="px-4 py-3.5 font-medium text-forest">
@@ -225,13 +225,13 @@ export default function AdminOverview() {
             action={
               <Link
                 to="/admin/messages"
-                className="inline-flex items-center gap-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-[8b4513] hover:text-[#6f3610]"
+                className="inline-flex items-center gap-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-brand hover:text-[#6f3610]"
               >
                 Open <ArrowRight size={13} />
               </Link>
             }
           />
-          <ul className="divide-y divide-[e7e1d5]">
+          <ul className="divide-y divide-[#e0e0e0]">
             {recentMessages.map((message) => {
               const guest = guestById[message.guestId];
               const last = message.thread.at(-1);
@@ -239,7 +239,7 @@ export default function AdminOverview() {
                 <li key={message.id}>
                   <Link
                     to={`/admin/messages?thread=${message.id}`}
-                    className="flex gap-3 px-5 py-4 transition hover:bg-[f9f7f2] sm:px-6"
+                    className="flex gap-3 px-5 py-4 transition hover:bg-[#ffffff] sm:px-6"
                   >
                     <Avatar name={guest?.name} size="sm" />
                     <div className="min-w-0 flex-1">
@@ -248,13 +248,13 @@ export default function AdminOverview() {
                           {guest?.name}
                         </p>
                         {!message.read ? (
-                          <span className="h-1.5 w-1.5 rounded-full bg-[8b4513]" />
+                          <span className="h-1.5 w-1.5 rounded-full bg-brand" />
                         ) : null}
                       </div>
-                      <p className="truncate text-[12px] text-[rgb(45 45 45 / 0.7)]">
+                      <p className="truncate text-[12px] text-[rgb(51 51 51 / 0.7)]">
                         {message.subject}
                       </p>
-                      <p className="mt-0.5 truncate text-[11px] text-[rgb(45 45 45 / 0.4)]">
+                      <p className="mt-0.5 truncate text-[11px] text-[rgb(51 51 51 / 0.4)]">
                         {last?.body}
                       </p>
                     </div>
@@ -263,7 +263,7 @@ export default function AdminOverview() {
               );
             })}
           </ul>
-          <div className="border-t border-[e7e1d5] px-5 py-4 text-[11px] text-[rgb(45 45 45 / 0.55)] sm:px-6">
+          <div className="border-t border-[#e0e0e0] px-5 py-4 text-[11px] text-[rgb(51 51 51 / 0.55)] sm:px-6">
             <div className="flex items-center gap-4">
               <span className="inline-flex items-center gap-1.5"><Users size={13} /> {guests.length} guests</span>
               <span className="inline-flex items-center gap-1.5"><Home size={13} /> {properties.length} stays</span>

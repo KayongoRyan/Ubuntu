@@ -3,19 +3,20 @@
 @theme {
   --font-sans: "Open Sans", ui-sans-serif, system-ui, sans-serif;
   --font-display: "Merriweather", Georgia, serif;
-  --font-gallery: "Poppins", ui-sans-serif, system-ui, sans-serif;
+  --font-gallery: "Open Sans", ui-sans-serif, system-ui, sans-serif;
   --font-subtitle: "Ubuntu", ui-sans-serif, system-ui, sans-serif;
   --font-title: "Roboto", ui-sans-serif, system-ui, sans-serif;
   --font-button: "Nunito", ui-sans-serif, system-ui, sans-serif;
 
-  --color-cream: #f9f7f2;
-  --color-sand: #f1ede6;
+  --color-cream: #ffffff;
+  --color-sand: #f6f6f6;
   --color-sand-deep: #e0e0e0;
-  --color-forest: #2d2d2d;
-  --color-pine: #2d2d2d;
-  --color-clay: #8b4513;
+  --color-forest: #1a1a1a;
+  --color-pine: #333333;
+  --color-clay: #b75e45;
   --color-clay-dark: #924b37;
-  --color-clay-soft: #e2bfb5;
+  --color-clay-soft: #f0dfd8;
+  --color-brand: #b75e45;
   --color-gold: #c5a059;
   --color-line: #e0e0e0;
 }
@@ -34,6 +35,10 @@
   h3,
   h4 {
     @apply font-display font-normal;
+  }
+
+  button {
+    font-family: var(--font-button);
   }
 
   ::selection {
@@ -67,7 +72,7 @@
   }
 
   .btn-primary {
-    @apply bg-forest text-cream hover:bg-pine;
+    @apply bg-brand text-white hover:bg-clay-dark;
   }
 
   .btn-clay {
@@ -238,27 +243,7 @@
 }
 
 .gallery-page {
-  font-family: var(--font-gallery);
-}
-
-.gallery-page
-  :where(
-    h1,
-    h2,
-    h3,
-    h4,
-    h5,
-    h6,
-    p,
-    a,
-    button,
-    span,
-    dt,
-    dd,
-    blockquote,
-    text
-  ) {
-  font-family: inherit;
+  font-family: var(--font-sans);
 }
 
 @media (prefers-reduced-motion: reduce) {

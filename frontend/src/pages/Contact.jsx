@@ -61,8 +61,8 @@ export default function Contact() {
       />
 
       <section className="py-16 sm:py-20">
-        <div className="container-page grid gap-10 lg:grid-cols-[1.4fr_1fr] lg:gap-16">
-          <div className="rounded-[1.6rem] border border-line bg-white p-6 sm:p-9">
+        <div className="container-page grid grid-cols-1 gap-10 lg:grid-cols-[1.4fr_1fr] lg:gap-16">
+          <div className="min-w-0 rounded-[1.6rem] border border-line bg-white p-6 sm:p-9">
             {status === "sent" ? (
               <div className="flex min-h-[26rem] flex-col items-start justify-center">
                 <span className="grid h-14 w-14 place-items-center rounded-full bg-pine/10 text-pine">
@@ -186,7 +186,7 @@ export default function Contact() {
                   </div>
 
                   <div className="flex flex-wrap items-center justify-between gap-4">
-                    <p className="text-xs text-forest/40">
+                    <p className="break-words text-xs text-forest/40">
                       Email: ubunturesidenceltd@gmail.com
                     </p>
                     <button type="submit" className="btn btn-primary">
@@ -199,7 +199,7 @@ export default function Contact() {
             )}
           </div>
 
-          <div className="space-y-4">
+          <div className="min-w-0 space-y-4">
             {[
               {
                 icon: Mail,
@@ -227,12 +227,12 @@ export default function Contact() {
             ].map(({ icon: Icon, title, lines, href }) => (
               <div
                 key={title}
-                className="flex gap-4 rounded-[1.3rem] border border-line bg-white px-5 py-5"
+                className="flex min-w-0 gap-4 rounded-[1.3rem] border border-line bg-white px-5 py-5"
               >
                 <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-sand text-clay">
                   <Icon size={17} />
                 </span>
-                <div>
+                <div className="min-w-0">
                   <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-forest/40">
                     {title}
                   </p>
@@ -241,7 +241,7 @@ export default function Contact() {
                       <a
                         key={line}
                         href={href}
-                        className="mt-1 block text-sm font-medium text-forest transition hover:text-clay"
+                        className="mt-1 block break-words text-sm font-medium text-forest transition hover:text-clay"
                       >
                         {line}
                       </a>
