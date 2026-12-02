@@ -125,14 +125,14 @@ export default function AdminBookings() {
             <button
               type="button"
               onClick={exportCsv}
-              className="inline-flex items-center gap-2 rounded-[10px] border border-[#d8d1c4] bg-white px-4 py-2.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#4e4b40] transition hover:border-[#c7beae] hover:bg-[#faf8f4]"
+              className="inline-flex items-center gap-2 rounded-[10px] border border-[#d8d1c4] bg-white px-4 py-2.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-[rgb(45 45 45 / 0.8)] transition hover:border-[#c7beae] hover:bg-[f9f7f2]"
             >
               <Download size={14} /> Export CSV
             </button>
             <button
               type="button"
               onClick={() => setCreateOpen(true)}
-              className="inline-flex items-center gap-2 rounded-[10px] bg-[#22231b] px-4 py-2.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#f9f7f2] transition hover:bg-[#35362c]"
+              className="inline-flex items-center gap-2 rounded-[10px] bg-[2d2d2d] px-4 py-2.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-[f9f7f2] transition hover:bg-pine"
             >
               <CalendarPlus size={14} /> Add booking
             </button>
@@ -141,11 +141,11 @@ export default function AdminBookings() {
       />
 
       <Card className="overflow-hidden">
-        <div className="grid gap-3 border-b border-[#eee9df] p-4 sm:grid-cols-2 xl:grid-cols-[minmax(0,1.4fr)_repeat(3,minmax(0,1fr))] sm:p-5">
+        <div className="grid gap-3 border-b border-[e7e1d5] p-4 sm:grid-cols-2 xl:grid-cols-[minmax(0,1.4fr)_repeat(3,minmax(0,1fr))] sm:p-5">
           <label className="relative block">
             <Search
               size={15}
-              className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-[#918b7b]"
+              className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-[rgb(45 45 45 / 0.4)]"
             />
             <input
               value={query}
@@ -179,7 +179,7 @@ export default function AdminBookings() {
               </option>
             ))}
           </select>
-          <div className="flex items-center rounded-[10px] border border-[#e4dfd4] bg-[#faf8f4] px-3.5 py-2.5 text-[12px] text-[#6b6757]">
+          <div className="flex items-center rounded-[10px] border border-[e0e0e0] bg-[f9f7f2] px-3.5 py-2.5 text-[12px] text-[rgb(45 45 45 / 0.6)]">
             {filtered.length} booking{filtered.length === 1 ? "" : "s"}
           </div>
         </div>
@@ -193,7 +193,7 @@ export default function AdminBookings() {
               <button
                 type="button"
                 onClick={() => setCreateOpen(true)}
-                className="rounded-[10px] bg-[#22231b] px-4 py-2.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#f9f7f2]"
+                className="rounded-[10px] bg-[2d2d2d] px-4 py-2.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-[f9f7f2]"
               >
                 Add booking
               </button>
@@ -203,7 +203,7 @@ export default function AdminBookings() {
           <div className="overflow-x-auto">
             <table className="min-w-full text-left">
               <thead>
-                <tr className="border-b border-[#eee9df] text-[10px] font-semibold uppercase tracking-[0.14em] text-[#8a8575]">
+                <tr className="border-b border-[e7e1d5] text-[10px] font-semibold uppercase tracking-[0.14em] text-[rgb(45 45 45 / 0.45)]">
                   <th className="px-5 py-3 sm:px-6">Booking</th>
                   <th className="px-4 py-3">Guest</th>
                   <th className="px-4 py-3">Stay</th>
@@ -213,40 +213,40 @@ export default function AdminBookings() {
                   <th className="relative px-5 py-3 sm:px-6"><span className="sr-only">Actions</span></th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#efeae0]">
+              <tbody className="divide-y divide-[e7e1d5]">
                 {filtered.map((booking) => {
                   const guest = guestById[booking.guestId];
                   const property = propertyById[booking.stayId];
                   return (
-                    <tr key={booking.id} className="text-[13px] hover:bg-[#fcfbf8]">
+                    <tr key={booking.id} className="text-[13px] hover:bg-[f9f7f2]">
                       <td className="px-5 py-3.5 sm:px-6">
-                        <p className="font-medium text-[#2f2f24]">{booking.id}</p>
-                        <p className="text-[11px] text-[#918b7b]">{booking.channel}</p>
+                        <p className="font-medium text-forest">{booking.id}</p>
+                        <p className="text-[11px] text-[rgb(45 45 45 / 0.4)]">{booking.channel}</p>
                       </td>
                       <td className="px-4 py-3.5">
                         <div className="flex items-center gap-3">
                           <Avatar name={guest?.name} size="sm" />
                           <div className="min-w-0">
-                            <p className="truncate font-medium text-[#2f2f24]">{guest?.name}</p>
-                            <p className="truncate text-[11px] text-[#918b7b]">{guest?.email}</p>
+                            <p className="truncate font-medium text-forest">{guest?.name}</p>
+                            <p className="truncate text-[11px] text-[rgb(45 45 45 / 0.4)]">{guest?.email}</p>
                           </div>
                         </div>
                       </td>
-                      <td className="px-4 py-3.5 text-[#5f5b4d]">
+                      <td className="px-4 py-3.5 text-[rgb(45 45 45 / 0.7)]">
                         <span className="block max-w-[180px] truncate">{property?.name}</span>
                       </td>
-                      <td className="px-4 py-3.5 whitespace-nowrap text-[#5f5b4d]">
+                      <td className="px-4 py-3.5 whitespace-nowrap text-[rgb(45 45 45 / 0.7)]">
                         <div>{formatDate(booking.checkIn)} – {formatDate(booking.checkOut)}</div>
-                        <div className="text-[11px] text-[#918b7b]">{booking.nights} nights · {booking.guests} guests</div>
+                        <div className="text-[11px] text-[rgb(45 45 45 / 0.4)]">{booking.nights} nights · {booking.guests} guests</div>
                       </td>
-                      <td className="px-4 py-3.5 font-medium text-[#2f2f24]">{formatPrice(booking.total)}</td>
+                      <td className="px-4 py-3.5 font-medium text-forest">{formatPrice(booking.total)}</td>
                       <td className="px-4 py-3.5"><StatusBadge status={booking.status} /></td>
                       <td className="px-5 py-3.5 sm:px-6">
                         <div className="relative flex justify-end">
                           <button
                             type="button"
                             onClick={() => setMenuId((current) => (current === booking.id ? null : booking.id))}
-                            className="inline-flex h-8 w-8 items-center justify-center rounded-md text-[#7a7565] hover:bg-[#efeae0] hover:text-[#22231b]"
+                            className="inline-flex h-8 w-8 items-center justify-center rounded-md text-[rgb(45 45 45 / 0.55)] hover:bg-[e7e1d5] hover:text-[2d2d2d]"
                             aria-label={`Actions for ${booking.id}`}
                           >
                             <MoreHorizontal size={16} />
@@ -254,8 +254,8 @@ export default function AdminBookings() {
                           {menuId === booking.id ? (
                             <>
                               <div className="fixed inset-0 z-10" onClick={() => setMenuId(null)} />
-                              <div className="absolute right-0 top-full z-20 mt-1 w-44 rounded-[10px] border border-[#e4dfd4] bg-white p-1.5 shadow-lg">
-                                <button type="button" onClick={() => { setDetailId(booking.id); setMenuId(null); }} className="flex w-full items-center gap-2 rounded-md px-3 py-2 text-[12px] text-[#3f3d34] hover:bg-[#f4f1ea]">
+                              <div className="absolute right-0 top-full z-20 mt-1 w-44 rounded-[10px] border border-[e0e0e0] bg-white p-1.5 shadow-lg">
+                                <button type="button" onClick={() => { setDetailId(booking.id); setMenuId(null); }} className="flex w-full items-center gap-2 rounded-md px-3 py-2 text-[12px] text-[rgb(45 45 45 / 0.9)] hover:bg-[f1ede6]">
                                   <Eye size={14} /> View details
                                 </button>
                                 {["Confirmed", "Completed", "Cancelled"].map((nextStatus) => (
@@ -263,7 +263,7 @@ export default function AdminBookings() {
                                     key={nextStatus}
                                     type="button"
                                     onClick={() => { setBookingStatus(booking.id, nextStatus); setMenuId(null); }}
-                                    className="flex w-full items-center rounded-md px-3 py-2 text-[12px] text-[#3f3d34] hover:bg-[#f4f1ea]"
+                                    className="flex w-full items-center rounded-md px-3 py-2 text-[12px] text-[rgb(45 45 45 / 0.9)] hover:bg-[f1ede6]"
                                   >
                                     Mark {nextStatus.toLowerCase()}
                                   </button>
@@ -290,8 +290,8 @@ export default function AdminBookings() {
         size="lg"
         footer={
           <>
-            <button type="button" onClick={() => setCreateOpen(false)} className="rounded-[10px] px-4 py-2.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#6b6757] hover:bg-[#efeae0]">Cancel</button>
-            <button type="submit" form="create-booking-form" className="rounded-[10px] bg-[#22231b] px-5 py-2.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#f9f7f2] hover:bg-[#35362c]">Create booking</button>
+            <button type="button" onClick={() => setCreateOpen(false)} className="rounded-[10px] px-4 py-2.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-[rgb(45 45 45 / 0.6)] hover:bg-[e7e1d5]">Cancel</button>
+            <button type="submit" form="create-booking-form" className="rounded-[10px] bg-[2d2d2d] px-5 py-2.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-[f9f7f2] hover:bg-pine">Create booking</button>
           </>
         }
       >
@@ -345,9 +345,9 @@ export default function AdminBookings() {
                 <button type="button" onClick={() => { setBookingStatus(detail.id, "Cancelled"); setDetailId(null); }} className="rounded-[10px] px-4 py-2.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-rose-700 hover:bg-rose-50">Cancel booking</button>
               ) : null}
               {detail.status === "Pending" ? (
-                <button type="button" onClick={() => { setBookingStatus(detail.id, "Confirmed"); setDetailId(null); }} className="rounded-[10px] bg-[#22231b] px-5 py-2.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#f9f7f2] hover:bg-[#35362c]">Confirm booking</button>
+                <button type="button" onClick={() => { setBookingStatus(detail.id, "Confirmed"); setDetailId(null); }} className="rounded-[10px] bg-[2d2d2d] px-5 py-2.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-[f9f7f2] hover:bg-pine">Confirm booking</button>
               ) : (
-                <button type="button" onClick={() => setDetailId(null)} className="rounded-[10px] bg-[#22231b] px-5 py-2.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#f9f7f2] hover:bg-[#35362c]">Close</button>
+                <button type="button" onClick={() => setDetailId(null)} className="rounded-[10px] bg-[2d2d2d] px-5 py-2.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-[f9f7f2] hover:bg-pine">Close</button>
               )}
             </>
           ) : null
@@ -357,20 +357,20 @@ export default function AdminBookings() {
           <div className="space-y-5">
             <div className="flex flex-wrap items-center gap-3">
               <StatusBadge status={detail.status} />
-              <span className="text-[12px] text-[#7a7565]">Created {formatDate(detail.createdAt, { month: "short", day: "numeric", year: "numeric" })}</span>
+              <span className="text-[12px] text-[rgb(45 45 45 / 0.55)]">Created {formatDate(detail.createdAt, { month: "short", day: "numeric", year: "numeric" })}</span>
             </div>
             <div className="grid gap-4 sm:grid-cols-2">
-              <div className="rounded-[12px] border border-[#e7e1d5] bg-white p-4">
+              <div className="rounded-[12px] border border-[e7e1d5] bg-white p-4">
                 <p className={labelClass}>Guest</p>
-                <p className="text-[14px] font-medium text-[#22231b]">{detailGuest?.name}</p>
-                <p className="mt-1 text-[12px] text-[#7a7565]">{detailGuest?.email}</p>
-                <p className="text-[12px] text-[#7a7565]">{detailGuest?.phone}</p>
+                <p className="text-[14px] font-medium text-[2d2d2d]">{detailGuest?.name}</p>
+                <p className="mt-1 text-[12px] text-[rgb(45 45 45 / 0.55)]">{detailGuest?.email}</p>
+                <p className="text-[12px] text-[rgb(45 45 45 / 0.55)]">{detailGuest?.phone}</p>
               </div>
-              <div className="rounded-[12px] border border-[#e7e1d5] bg-white p-4">
+              <div className="rounded-[12px] border border-[e7e1d5] bg-white p-4">
                 <p className={labelClass}>Stay</p>
-                <p className="text-[14px] font-medium text-[#22231b]">{detailProperty?.name}</p>
-                <p className="mt-1 text-[12px] text-[#7a7565]">{detailProperty?.location}</p>
-                <p className="text-[12px] text-[#7a7565]">{detail.channel}</p>
+                <p className="text-[14px] font-medium text-[2d2d2d]">{detailProperty?.name}</p>
+                <p className="mt-1 text-[12px] text-[rgb(45 45 45 / 0.55)]">{detailProperty?.location}</p>
+                <p className="text-[12px] text-[rgb(45 45 45 / 0.55)]">{detail.channel}</p>
               </div>
             </div>
             <div className="grid gap-4 sm:grid-cols-4">
@@ -380,15 +380,15 @@ export default function AdminBookings() {
                 ["Guests", `${detail.guests} guests · ${detail.nights} nights`],
                 ["Total", formatPrice(detail.total)],
               ].map(([label, value]) => (
-                <div key={label} className="rounded-[12px] bg-[#f4f1ea] px-4 py-3">
-                  <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#7a7565]">{label}</p>
-                  <p className="mt-1.5 text-[13px] font-medium text-[#22231b]">{value}</p>
+                <div key={label} className="rounded-[12px] bg-[f1ede6] px-4 py-3">
+                  <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[rgb(45 45 45 / 0.55)]">{label}</p>
+                  <p className="mt-1.5 text-[13px] font-medium text-[2d2d2d]">{value}</p>
                 </div>
               ))}
             </div>
             <div>
               <p className={labelClass}>Guest request</p>
-              <p className="rounded-[12px] border border-[#e7e1d5] bg-white px-4 py-3 text-[13px] leading-6 text-[#5f5b4d]">
+              <p className="rounded-[12px] border border-[e7e1d5] bg-white px-4 py-3 text-[13px] leading-6 text-[rgb(45 45 45 / 0.7)]">
                 {detail.request || "No special request for this booking."}
               </p>
             </div>

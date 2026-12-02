@@ -25,12 +25,12 @@ export default function RevenueChart({ data }) {
 
   return (
     <div>
-      <div className="mb-4 flex flex-wrap items-center gap-4 text-[11px] text-[#7a7565]">
+      <div className="mb-4 flex flex-wrap items-center gap-4 text-[11px] text-[rgb(45 45 45 / 0.55)]">
         <span className="inline-flex items-center gap-2">
-          <span className="h-2 w-2 rounded-full bg-[#8b4513]" />
+          <span className="h-2 w-2 rounded-full bg-[8b4513]" />
           Revenue
         </span>
-        <span className="text-[#a09888]">Last 12 months</span>
+        <span className="text-[rgb(45 45 45 / 0.35)]">Last 12 months</span>
       </div>
       <div className="w-full">
         <svg
@@ -41,8 +41,8 @@ export default function RevenueChart({ data }) {
         >
           <defs>
             <linearGradient id="admin-revenue-fill" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="#8b4513" stopOpacity="0.18" />
-              <stop offset="100%" stopColor="#8b4513" stopOpacity="0" />
+              <stop offset="0%" stopColor="8b4513" stopOpacity="0.18" />
+              <stop offset="100%" stopColor="8b4513" stopOpacity="0" />
             </linearGradient>
           </defs>
 
@@ -56,7 +56,7 @@ export default function RevenueChart({ data }) {
                   y1={y}
                   x2={width - pad.right}
                   y2={y}
-                  stroke="#ebe5da"
+                  stroke="#e0e0e0"
                   strokeDasharray={tick === 0 ? "0" : "4 6"}
                 />
                 <text
@@ -64,7 +64,7 @@ export default function RevenueChart({ data }) {
                   y={y + 4}
                   textAnchor="end"
                   fontSize="10"
-                  fill="#918b7b"
+                  fill="rgb(45 45 45 / 0.4)"
                 >
                   {value >= 1000 ? `$${Math.round(value / 1000)}k` : `$${value}`}
                 </text>
@@ -76,7 +76,7 @@ export default function RevenueChart({ data }) {
           <path
             d={line}
             fill="none"
-            stroke="#8b4513"
+            stroke="8b4513"
             strokeWidth="2.5"
             strokeLinecap="round"
             strokeLinejoin="round"
@@ -90,8 +90,8 @@ export default function RevenueChart({ data }) {
                   cx={point.x}
                   cy={point.y}
                   r="3.5"
-                  fill="#f9f7f2"
-                  stroke="#8b4513"
+                  fill="f9f7f2"
+                  stroke="8b4513"
                   strokeWidth="2"
                 >
                   <title>{`${point.label}: ${formatPrice(point.revenue)}`}</title>
@@ -102,7 +102,7 @@ export default function RevenueChart({ data }) {
                     y={height - 12}
                     textAnchor="middle"
                     fontSize="10"
-                    fill="#918b7b"
+                    fill="rgb(45 45 45 / 0.4)"
                   >
                     {point.label}
                   </text>
