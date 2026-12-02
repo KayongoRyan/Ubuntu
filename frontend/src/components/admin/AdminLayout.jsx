@@ -42,7 +42,7 @@ function NavLinks({ onNavigate, collapsed }) {
           className={({ isActive }) =>
             `group flex items-center gap-3 rounded-[10px] px-3 py-2.5 text-[13px] font-medium transition ${
               isActive
-                ? "bg-white/[0.09] text-cream"
+                ? "bg-brand/15 text-cream ring-1 ring-inset ring-brand/35"
                 : "text-cream/62 hover:bg-white/[0.05] hover:text-cream"
             } ${collapsed ? "lg:justify-center lg:px-0" : ""}`
           }
@@ -159,7 +159,7 @@ export default function AdminLayout() {
   }, [mobileOpen]);
 
   return (
-    <div className="min-h-screen bg-sand text-forest">
+    <div className="admin-theme min-h-screen bg-sand font-sans text-pine">
       <a
         href="#admin-main"
         className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[80] focus:rounded-md focus:bg-forest focus:px-4 focus:py-2 focus:text-sm focus:text-cream"
@@ -181,7 +181,7 @@ export default function AdminLayout() {
       {mobileOpen ? (
         <div className="fixed inset-0 z-50 lg:hidden">
           <div
-            className="absolute inset-0 bg-[2d2d2d]/45"
+            className="absolute inset-0 bg-forest/45"
             onClick={() => setMobileOpen(false)}
             aria-hidden="true"
           />
@@ -215,11 +215,11 @@ export default function AdminLayout() {
             </button>
 
             <div className="min-w-0 flex-1">
-              <p className="truncate text-[11px] font-semibold uppercase tracking-[0.18em] text-clay">
-                Ubuntu Stays
+              <p className="truncate font-display text-[15px] font-bold leading-tight tracking-[0.01em] text-forest">
+                Ubuntu Residence
               </p>
-              <p className="truncate text-[13px] text-pine/60">
-                Operations workspace
+              <p className="mt-0.5 truncate text-[11px] uppercase tracking-[0.15em] text-pine/55">
+                Admin workspace
               </p>
             </div>
 

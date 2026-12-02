@@ -95,7 +95,7 @@ export default function AdminStays() {
           <button
             type="button"
             onClick={openCreate}
-            className="inline-flex items-center gap-2 rounded-[10px] bg-[2d2d2d] px-4 py-2.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-[f9f7f2] transition hover:bg-pine"
+            className="inline-flex items-center gap-2 rounded-[10px] bg-brand px-4 py-2.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#ffffff] transition hover:bg-clay-dark"
           >
             <Plus size={14} /> Add stay
           </button>
@@ -105,7 +105,7 @@ export default function AdminStays() {
       <Card className="mb-6 p-4 sm:p-5">
         <div className="grid gap-3 sm:grid-cols-[minmax(0,1fr)_220px]">
           <label className="relative block">
-            <Search size={15} className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-[rgb(45 45 45 / 0.4)]" />
+            <Search size={15} className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-[rgb(51 51 51 / 0.4)]" />
             <input
               value={query}
               onChange={(event) => setQuery(event.target.value)}
@@ -127,14 +127,14 @@ export default function AdminStays() {
             icon={HomeIcon}
             title="No stays found"
             description="Try a different filter or add a new property to the collection."
-            action={<button type="button" onClick={openCreate} className="rounded-[10px] bg-[2d2d2d] px-4 py-2.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-[f9f7f2]">Add stay</button>}
+            action={<button type="button" onClick={openCreate} className="rounded-[10px] bg-brand px-4 py-2.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#ffffff]">Add stay</button>}
           />
         </Card>
       ) : (
         <div className="grid gap-5 md:grid-cols-2 2xl:grid-cols-3">
           {filtered.map((property) => (
             <Card key={property.id} className="overflow-hidden">
-              <div className="relative aspect-[16/10] bg-[e7e1d5]">
+              <div className="relative aspect-[16/10] bg-[#e0e0e0]">
                 <img src={property.image} alt={property.name} className="h-full w-full object-cover" loading="lazy" />
                 <div className="absolute left-3 top-3">
                   <StatusBadge status={property.status} />
@@ -143,30 +143,30 @@ export default function AdminStays() {
               <div className="p-5">
                 <div className="flex items-start justify-between gap-3">
                   <div>
-                    <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[8b4513]">{property.type}</p>
-                    <h3 className="mt-1 font-display text-[18px] font-bold tracking-[-0.02em] text-[2d2d2d]">{property.name}</h3>
-                    <p className="mt-1 flex items-center gap-1.5 text-[12px] text-[rgb(45 45 45 / 0.55)]"><MapPin size={13} /> {property.location}</p>
+                    <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-brand">{property.type}</p>
+                    <h3 className="mt-1 font-display text-[18px] font-bold tracking-[-0.02em] text-[#1a1a1a]">{property.name}</h3>
+                    <p className="mt-1 flex items-center gap-1.5 text-[12px] text-[rgb(51 51 51 / 0.55)]"><MapPin size={13} /> {property.location}</p>
                   </div>
                   <p className="shrink-0 text-right">
-                    <span className="block font-display text-[20px] font-bold text-[2d2d2d]">{formatPrice(property.price)}</span>
-                    <span className="text-[10px] uppercase tracking-[0.12em] text-[rgb(45 45 45 / 0.4)]">/ night</span>
+                    <span className="block font-display text-[20px] font-bold text-[#1a1a1a]">{formatPrice(property.price)}</span>
+                    <span className="text-[10px] uppercase tracking-[0.12em] text-[rgb(51 51 51 / 0.4)]">/ night</span>
                   </p>
                 </div>
 
-                <div className="mt-4 flex flex-wrap gap-x-4 gap-y-2 text-[11px] text-[rgb(45 45 45 / 0.6)]">
+                <div className="mt-4 flex flex-wrap gap-x-4 gap-y-2 text-[11px] text-[rgb(51 51 51 / 0.6)]">
                   <span className="inline-flex items-center gap-1.5"><BedDouble size={13} /> {property.bedrooms} bed · {property.baths} bath</span>
                   <span>{property.guests} guests</span>
                   <span>{property.occupancy}% occupancy</span>
                 </div>
 
-                <div className="mt-5 flex items-center justify-between border-t border-[e7e1d5] pt-4">
-                  <div className="text-[11px] text-[rgb(45 45 45 / 0.4)]">
+                <div className="mt-5 flex items-center justify-between border-t border-[#e0e0e0] pt-4">
+                  <div className="text-[11px] text-[rgb(51 51 51 / 0.4)]">
                     {property.bookings} bookings · {formatPrice(property.revenue)}
                   </div>
                   <button
                     type="button"
                     onClick={() => openEdit(property)}
-                    className="inline-flex items-center gap-2 rounded-[8px] border border-[e0e0e0] px-3 py-2 text-[11px] font-semibold uppercase tracking-[0.12em] text-[rgb(45 45 45 / 0.8)] transition hover:bg-[f1ede6]"
+                    className="inline-flex items-center gap-2 rounded-[8px] border border-[#e0e0e0] px-3 py-2 text-[11px] font-semibold uppercase tracking-[0.12em] text-[rgb(51 51 51 / 0.8)] transition hover:bg-[#f5f5f5]"
                   >
                     <Edit3 size={13} /> Edit
                   </button>
@@ -185,8 +185,8 @@ export default function AdminStays() {
         size="lg"
         footer={
           <>
-            <button type="button" onClick={() => setModalOpen(false)} className="rounded-[10px] px-4 py-2.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-[rgb(45 45 45 / 0.6)] hover:bg-[e7e1d5]">Cancel</button>
-            <button type="submit" form="stay-form" className="rounded-[10px] bg-[2d2d2d] px-5 py-2.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-[f9f7f2] hover:bg-pine">{editingId ? "Save changes" : "Create stay"}</button>
+            <button type="button" onClick={() => setModalOpen(false)} className="rounded-[10px] px-4 py-2.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-[rgb(51 51 51 / 0.6)] hover:bg-[#e0e0e0]">Cancel</button>
+            <button type="submit" form="stay-form" className="rounded-[10px] bg-brand px-5 py-2.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#ffffff] hover:bg-clay-dark">{editingId ? "Save changes" : "Create stay"}</button>
           </>
         }
       >

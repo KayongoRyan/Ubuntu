@@ -67,9 +67,9 @@ export default function AdminGuests() {
       />
 
       <Card className="overflow-hidden">
-        <div className="border-b border-[e7e1d5] p-4 sm:p-5">
+        <div className="border-b border-[#e0e0e0] p-4 sm:p-5">
           <label className="relative block max-w-md">
-            <Search size={15} className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-[rgb(45 45 45 / 0.4)]" />
+            <Search size={15} className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-[rgb(51 51 51 / 0.4)]" />
             <input
               value={query}
               onChange={(event) => setQuery(event.target.value)}
@@ -85,7 +85,7 @@ export default function AdminGuests() {
           <div className="overflow-x-auto">
             <table className="min-w-full text-left">
               <thead>
-                <tr className="border-b border-[e7e1d5] text-[10px] font-semibold uppercase tracking-[0.14em] text-[rgb(45 45 45 / 0.45)]">
+                <tr className="border-b border-[#e0e0e0] text-[10px] font-semibold uppercase tracking-[0.14em] text-[rgb(51 51 51 / 0.45)]">
                   <th className="px-5 py-3 sm:px-6">Guest</th>
                   <th className="px-4 py-3">Location</th>
                   <th className="px-4 py-3">Bookings</th>
@@ -94,11 +94,11 @@ export default function AdminGuests() {
                   <th className="px-5 py-3 sm:px-6">Joined</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[e7e1d5]">
+              <tbody className="divide-y divide-[#e0e0e0]">
                 {rows.map((row) => (
                   <tr
                     key={row.guest.id}
-                    className="cursor-pointer text-[13px] hover:bg-[f9f7f2]"
+                    className="cursor-pointer text-[13px] hover:bg-[#ffffff]"
                     onClick={() => openGuest(row)}
                   >
                     <td className="px-5 py-3.5 sm:px-6">
@@ -106,15 +106,15 @@ export default function AdminGuests() {
                         <Avatar name={row.guest.name} size="sm" />
                         <div className="min-w-0">
                           <p className="truncate font-medium text-forest">{row.guest.name}</p>
-                          <p className="truncate text-[11px] text-[rgb(45 45 45 / 0.4)]">{row.guest.email}</p>
+                          <p className="truncate text-[11px] text-[rgb(51 51 51 / 0.4)]">{row.guest.email}</p>
                         </div>
                       </div>
                     </td>
-                    <td className="px-4 py-3.5 text-[rgb(45 45 45 / 0.7)]">{row.guest.country}</td>
-                    <td className="px-4 py-3.5 text-[rgb(45 45 45 / 0.7)]">{row.guestBookings.length}</td>
+                    <td className="px-4 py-3.5 text-[rgb(51 51 51 / 0.7)]">{row.guest.country}</td>
+                    <td className="px-4 py-3.5 text-[rgb(51 51 51 / 0.7)]">{row.guestBookings.length}</td>
                     <td className="px-4 py-3.5 font-medium text-forest">{formatPrice(row.spent)}</td>
-                    <td className="px-4 py-3.5 text-[rgb(45 45 45 / 0.7)]">{row.lastBooking ? formatDate(row.lastBooking.checkIn) : "—"}</td>
-                    <td className="px-5 py-3.5 text-[rgb(45 45 45 / 0.7)] sm:px-6">{formatDate(row.guest.joined)}</td>
+                    <td className="px-4 py-3.5 text-[rgb(51 51 51 / 0.7)]">{row.lastBooking ? formatDate(row.lastBooking.checkIn) : "—"}</td>
+                    <td className="px-5 py-3.5 text-[rgb(51 51 51 / 0.7)] sm:px-6">{formatDate(row.guest.joined)}</td>
                   </tr>
                 ))}
               </tbody>
@@ -132,8 +132,8 @@ export default function AdminGuests() {
         footer={
           selected ? (
             <>
-              <button type="button" onClick={() => setSelectedId(null)} className="rounded-[10px] px-4 py-2.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-[rgb(45 45 45 / 0.6)] hover:bg-[e7e1d5]">Close</button>
-              <button type="button" onClick={saveNotes} className="rounded-[10px] bg-[2d2d2d] px-5 py-2.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-[f9f7f2] hover:bg-pine">Save notes</button>
+              <button type="button" onClick={() => setSelectedId(null)} className="rounded-[10px] px-4 py-2.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-[rgb(51 51 51 / 0.6)] hover:bg-[#e0e0e0]">Close</button>
+              <button type="button" onClick={saveNotes} className="rounded-[10px] bg-brand px-5 py-2.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#ffffff] hover:bg-clay-dark">Save notes</button>
             </>
           ) : null
         }
@@ -142,9 +142,9 @@ export default function AdminGuests() {
           <div className="space-y-5">
             <div className="flex flex-col gap-4 sm:flex-row sm:items-start">
               <Avatar name={selected.guest.name} size="lg" />
-              <div className="grid flex-1 gap-3 text-[13px] text-[rgb(45 45 45 / 0.7)] sm:grid-cols-2">
-                <p className="inline-flex items-center gap-2"><Mail size={14} className="text-[rgb(45 45 45 / 0.4)]" /> {selected.guest.email}</p>
-                <p className="inline-flex items-center gap-2"><MapPin size={14} className="text-[rgb(45 45 45 / 0.4)]" /> {selected.guest.country}</p>
+              <div className="grid flex-1 gap-3 text-[13px] text-[rgb(51 51 51 / 0.7)] sm:grid-cols-2">
+                <p className="inline-flex items-center gap-2"><Mail size={14} className="text-[rgb(51 51 51 / 0.4)]" /> {selected.guest.email}</p>
+                <p className="inline-flex items-center gap-2"><MapPin size={14} className="text-[rgb(51 51 51 / 0.4)]" /> {selected.guest.country}</p>
                 <p>{selected.guest.phone}</p>
                 <p>{selected.guestBookings.length} bookings · {formatPrice(selected.spent)}</p>
               </div>
@@ -164,19 +164,19 @@ export default function AdminGuests() {
               <p className={labelClass}>Booking history</p>
               <div className="space-y-2">
                 {selected.guestBookings.length === 0 ? (
-                  <p className="rounded-[12px] border border-[e7e1d5] bg-white px-4 py-3 text-[13px] text-[rgb(45 45 45 / 0.55)]">No bookings yet.</p>
+                  <p className="rounded-[12px] border border-[#e0e0e0] bg-white px-4 py-3 text-[13px] text-[rgb(51 51 51 / 0.55)]">No bookings yet.</p>
                 ) : (
                   [...selected.guestBookings]
                     .sort((a, b) => new Date(b.checkIn) - new Date(a.checkIn))
                     .map((booking) => (
-                      <div key={booking.id} className="flex items-center justify-between gap-4 rounded-[12px] border border-[e7e1d5] bg-white px-4 py-3">
+                      <div key={booking.id} className="flex items-center justify-between gap-4 rounded-[12px] border border-[#e0e0e0] bg-white px-4 py-3">
                         <div className="min-w-0">
-                          <p className="truncate text-[13px] font-medium text-[2d2d2d]">{propertyById[booking.stayId]?.name ?? "Stay"}</p>
-                          <p className="text-[11px] text-[rgb(45 45 45 / 0.4)]">{booking.id} · {formatDate(booking.checkIn)} – {formatDate(booking.checkOut)}</p>
+                          <p className="truncate text-[13px] font-medium text-[#1a1a1a]">{propertyById[booking.stayId]?.name ?? "Stay"}</p>
+                          <p className="text-[11px] text-[rgb(51 51 51 / 0.4)]">{booking.id} · {formatDate(booking.checkIn)} – {formatDate(booking.checkOut)}</p>
                         </div>
                         <div className="text-right">
-                          <p className="text-[13px] font-medium text-[2d2d2d]">{formatPrice(booking.total)}</p>
-                          <p className="text-[11px] text-[rgb(45 45 45 / 0.4)]">{booking.status}</p>
+                          <p className="text-[13px] font-medium text-[#1a1a1a]">{formatPrice(booking.total)}</p>
+                          <p className="text-[11px] text-[rgb(51 51 51 / 0.4)]">{booking.status}</p>
                         </div>
                       </div>
                     ))

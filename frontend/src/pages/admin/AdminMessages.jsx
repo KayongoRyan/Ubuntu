@@ -86,7 +86,7 @@ export default function AdminMessages() {
           <button
             type="button"
             onClick={markAllMessagesRead}
-            className="inline-flex items-center gap-2 rounded-[10px] border border-[#d8d1c4] bg-white px-4 py-2.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-[rgb(45 45 45 / 0.8)] transition hover:bg-[f9f7f2]"
+            className="inline-flex items-center gap-2 rounded-[10px] border border-[#e0e0e0] bg-white px-4 py-2.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-[rgb(51 51 51 / 0.8)] transition hover:bg-[#ffffff]"
           >
             <MailOpen size={14} /> Mark all read
           </button>
@@ -95,10 +95,10 @@ export default function AdminMessages() {
 
       <Card className="overflow-hidden">
         <div className="grid min-h-[620px] lg:grid-cols-[340px_minmax(0,1fr)]">
-          <div className={`border-b border-[e7e1d5] lg:border-b-0 lg:border-r ${mobileShowThread ? "hidden lg:block" : "block"}`}>
-            <div className="border-b border-[e7e1d5] p-4">
+          <div className={`border-b border-[#e0e0e0] lg:border-b-0 lg:border-r ${mobileShowThread ? "hidden lg:block" : "block"}`}>
+            <div className="border-b border-[#e0e0e0] p-4">
               <label className="relative block">
-                <Search size={15} className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-[rgb(45 45 45 / 0.4)]" />
+                <Search size={15} className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-[rgb(51 51 51 / 0.4)]" />
                 <input
                   value={query}
                   onChange={(event) => setQuery(event.target.value)}
@@ -109,7 +109,7 @@ export default function AdminMessages() {
             </div>
             <div className="max-h-[560px] overflow-y-auto">
               {filtered.length === 0 ? (
-                <div className="p-6 text-[13px] text-[rgb(45 45 45 / 0.55)]">No conversations found.</div>
+                <div className="p-6 text-[13px] text-[rgb(51 51 51 / 0.55)]">No conversations found.</div>
               ) : (
                 filtered.map((message) => {
                   const guest = guestById[message.guestId];
@@ -124,18 +124,18 @@ export default function AdminMessages() {
                         setMobileShowThread(true);
                       }}
                       className={`flex w-full gap-3 border-b border-[#f0ebe1] px-4 py-4 text-left transition ${
-                        active ? "bg-[f1ede6]" : "hover:bg-[f9f7f2]"
+                        active ? "bg-[#f5f5f5]" : "hover:bg-[#ffffff]"
                       }`}
                     >
                       <Avatar name={guest?.name} size="sm" />
                       <div className="min-w-0 flex-1">
                         <div className="flex items-center gap-2">
-                          <p className="truncate text-[13px] font-medium text-[2d2d2d]">{guest?.name}</p>
-                          {!message.read ? <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[8b4513]" /> : null}
-                          <span className="ml-auto shrink-0 text-[10px] text-[rgb(45 45 45 / 0.4)]">{formatStamp(last?.at)}</span>
+                          <p className="truncate text-[13px] font-medium text-[#1a1a1a]">{guest?.name}</p>
+                          {!message.read ? <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-brand" /> : null}
+                          <span className="ml-auto shrink-0 text-[10px] text-[rgb(51 51 51 / 0.4)]">{formatStamp(last?.at)}</span>
                         </div>
-                        <p className="truncate text-[12px] text-[rgb(45 45 45 / 0.8)]">{message.subject}</p>
-                        <p className="mt-0.5 truncate text-[11px] text-[rgb(45 45 45 / 0.4)]">{last?.body}</p>
+                        <p className="truncate text-[12px] text-[rgb(51 51 51 / 0.8)]">{message.subject}</p>
+                        <p className="mt-0.5 truncate text-[11px] text-[rgb(51 51 51 / 0.4)]">{last?.body}</p>
                       </div>
                     </button>
                   );
@@ -149,36 +149,36 @@ export default function AdminMessages() {
               <EmptyState icon={MessageSquare} title="No message selected" description="Choose a conversation to read and reply." />
             ) : (
               <>
-                <div className="border-b border-[e7e1d5] px-5 py-4 sm:px-6">
+                <div className="border-b border-[#e0e0e0] px-5 py-4 sm:px-6">
                   <div className="flex items-center gap-3">
                     <button
                       type="button"
                       onClick={() => setMobileShowThread(false)}
-                      className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[e0e0e0] text-[rgb(45 45 45 / 0.7)] hover:bg-[f1ede6] lg:hidden"
+                      className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#e0e0e0] text-[rgb(51 51 51 / 0.7)] hover:bg-[#f5f5f5] lg:hidden"
                       aria-label="Back to messages"
                     >
                       <ArrowLeft size={16} />
                     </button>
                     <Avatar name={guestById[selected.guestId]?.name} />
                     <div className="min-w-0">
-                      <p className="truncate text-[14px] font-medium text-[2d2d2d]">{guestById[selected.guestId]?.name}</p>
-                      <p className="truncate text-[12px] text-[rgb(45 45 45 / 0.55)]">{selected.subject} · {selected.channel}</p>
+                      <p className="truncate text-[14px] font-medium text-[#1a1a1a]">{guestById[selected.guestId]?.name}</p>
+                      <p className="truncate text-[12px] text-[rgb(51 51 51 / 0.55)]">{selected.subject} · {selected.channel}</p>
                     </div>
                   </div>
                 </div>
 
-                <div className="flex-1 space-y-4 overflow-y-auto bg-[f9f7f2] px-5 py-5 sm:px-6">
+                <div className="flex-1 space-y-4 overflow-y-auto bg-[#ffffff] px-5 py-5 sm:px-6">
                   {selected.thread.map((entry) => {
                     const fromAdmin = entry.from === "admin";
                     return (
                       <div key={entry.id} className={`flex ${fromAdmin ? "justify-end" : "justify-start"}`}>
                         <div className={`max-w-[85%] rounded-[14px] px-4 py-3 text-[13px] leading-6 shadow-sm ${
                           fromAdmin
-                            ? "bg-[2d2d2d] text-[f9f7f2]"
-                            : "border border-[e7e1d5] bg-white text-[rgb(45 45 45 / 0.9)]"
+                            ? "bg-brand text-[#ffffff]"
+                            : "border border-[#e0e0e0] bg-white text-[rgb(51 51 51 / 0.9)]"
                         }`}>
                           <p>{entry.body}</p>
-                          <p className={`mt-2 text-[10px] uppercase tracking-[0.1em] ${fromAdmin ? "text-[f9f7f2]/55" : "text-[rgb(45 45 45 / 0.4)]"}`}>
+                          <p className={`mt-2 text-[10px] uppercase tracking-[0.1em] ${fromAdmin ? "text-[#ffffff]/55" : "text-[rgb(51 51 51 / 0.4)]"}`}>
                             {fromAdmin ? "You" : guestById[selected.guestId]?.name?.split(" ")[0] || "Guest"} · {formatStamp(entry.at)}
                           </p>
                         </div>
@@ -187,7 +187,7 @@ export default function AdminMessages() {
                   })}
                 </div>
 
-                <form onSubmit={sendReply} className="border-t border-[e7e1d5] bg-white p-4 sm:p-5">
+                <form onSubmit={sendReply} className="border-t border-[#e0e0e0] bg-white p-4 sm:p-5">
                   <label className="relative block">
                     <span className="sr-only">Reply</span>
                     <textarea
@@ -201,7 +201,7 @@ export default function AdminMessages() {
                     <button
                       type="submit"
                       disabled={!reply.trim()}
-                      className="inline-flex items-center gap-2 rounded-[10px] bg-[2d2d2d] px-4 py-2.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-[f9f7f2] transition hover:bg-pine disabled:cursor-not-allowed disabled:opacity-45"
+                      className="inline-flex items-center gap-2 rounded-[10px] bg-brand px-4 py-2.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#ffffff] transition hover:bg-clay-dark disabled:cursor-not-allowed disabled:opacity-45"
                     >
                       <Send size={14} /> Send reply
                     </button>
