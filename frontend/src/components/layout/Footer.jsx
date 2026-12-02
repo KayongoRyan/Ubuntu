@@ -124,7 +124,12 @@ export default function Footer() {
 
         <div className="mt-14 flex flex-col gap-4 border-t border-cream/10 pt-6 text-[10px] font-medium uppercase tracking-[0.14em] text-cream/40 sm:flex-row sm:items-center sm:justify-between">
           <p>© 2026 Ubuntu Residence Rwanda All rights reserved - Powered by Lodgify</p>
-          <p>Musanze, Rwanda. Email: ubunturesidenceltd@gmail.com</p>
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+            <p>Musanze, Rwanda. Email: ubunturesidenceltd@gmail.com</p>
+            <Link to="/admin/login" className="transition hover:text-cream/70">
+              Staff login
+            </Link>
+          </div>
         </div>
       </div>
     </footer>
