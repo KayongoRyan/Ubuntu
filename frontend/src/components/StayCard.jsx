@@ -45,7 +45,7 @@ export default function StayCard({ stay }) {
 
       <div className="mt-4 flex items-start justify-between gap-4">
         <div className="min-w-0">
-          <p className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.16em] text-moss">
+          <p className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.16em] text-pine/60">
             <MapPin size={12} className="shrink-0" />
             <span className="truncate">{stay.location}</span>
           </p>

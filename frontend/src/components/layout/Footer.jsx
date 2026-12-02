@@ -70,7 +70,7 @@ export default function Footer() {
           </div>
 
           <div>
-            <h3 className="text-[11px] font-medium uppercase tracking-[0.2em] text-moss">
+            <h3 className="text-[11px] font-medium uppercase tracking-[0.2em] text-cream">
               Home
             </h3>
             <ul className="mt-6 space-y-3">
@@ -88,7 +88,7 @@ export default function Footer() {
           </div>
 
           <div>
-            <h3 className="text-[11px] font-medium uppercase tracking-[0.2em] text-moss">
+            <h3 className="text-[11px] font-medium uppercase tracking-[0.2em] text-cream">
               Map
             </h3>
             <ul className="mt-6 space-y-3">
