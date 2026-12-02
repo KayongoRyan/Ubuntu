@@ -112,7 +112,7 @@ export default function AdminSettings() {
 
           <Card>
             <CardHeader title="Notifications" description="Choose what the workspace alerts you about." />
-            <div className="divide-y divide-[#efeae0] px-5 sm:px-6">
+            <div className="divide-y divide-[e7e1d5] px-5 sm:px-6">
               <Toggle label="Email notifications" description="Receive important updates by email." checked={prefsDraft.emailNotifications} onChange={(value) => setPrefsDraft({ ...prefsDraft, emailNotifications: value })} />
               <Toggle label="New booking alerts" description="Get notified when a reservation is created." checked={prefsDraft.bookingAlerts} onChange={(value) => setPrefsDraft({ ...prefsDraft, bookingAlerts: value })} />
               <Toggle label="Weekly digest" description="A Monday summary of performance and occupancy." checked={prefsDraft.weeklyDigest} onChange={(value) => setPrefsDraft({ ...prefsDraft, weeklyDigest: value })} />
@@ -125,7 +125,7 @@ export default function AdminSettings() {
         <Card className="border-rose-200/70">
           <CardHeader title="Demo data" description="Reset local admin data to the original demo state." />
           <div className="flex flex-col gap-4 p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
-            <p className="max-w-xl text-[13px] leading-6 text-[#6b6757]">
+            <p className="max-w-xl text-[13px] leading-6 text-[rgb(45 45 45 / 0.6)]">
               This clears bookings, properties, guests, messages, and settings stored in this browser and restores the original demo dataset.
             </p>
             <button
@@ -141,7 +141,7 @@ export default function AdminSettings() {
         <div className="flex justify-end">
           <button
             type="submit"
-            className="inline-flex items-center gap-2 rounded-[10px] bg-[#22231b] px-5 py-3 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#f9f7f2] transition hover:bg-[#35362c]"
+            className="inline-flex items-center gap-2 rounded-[10px] bg-[2d2d2d] px-5 py-3 text-[11px] font-semibold uppercase tracking-[0.14em] text-[f9f7f2] transition hover:bg-pine"
           >
             <Save size={14} /> Save settings
           </button>
