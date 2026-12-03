@@ -199,7 +199,7 @@ export function Toggle({ checked, onChange, label, description }) {
           onChange={(event) => onChange(event.target.checked)}
           className="peer sr-only"
         />
-        <span className="relative h-6 w-10 rounded-full bg-[#e0e0e0] transition peer-checked:bg-forest peer-focus-visible:ring-2 peer-focus-visible:ring-[#c5a059] peer-focus-visible:ring-offset-2 peer-focus-visible:ring-offset-white" />
+        <span className="relative h-6 w-10 rounded-full bg-[#e0e0e0] transition peer-checked:bg-forest peer-focus-visible:ring-2 peer-focus-visible:ring-[#52898a] peer-focus-visible:ring-offset-2 peer-focus-visible:ring-offset-white" />
         <span className="pointer-events-none absolute left-0.5 top-0.5 h-5 w-5 rounded-full bg-white shadow-sm transition-transform peer-checked:translate-x-4" />
       </span>
     </label>

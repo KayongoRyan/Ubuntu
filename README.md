@@ -28,7 +28,7 @@ Vite prints the local URL when the development server starts (normally `http://l
 
 The app uses React 19, Vite, Tailwind CSS v4, React Router, and Lucide icons.
 
-Guest-facing routes include the landing page, stays, stay details, experience, gallery, wishlist, about, and contact pages. The admin portal provides an overview, booking, stay, guest, message, and settings screens under `/admin`.
+Guest-facing routes include the landing page, location, stays, stay details, experience, gallery, wishlist, about, and contact pages. The admin portal provides an overview, booking, stay, guest, message, and settings screens under `/admin`.
 
 The admin portal is a frontend demo: authentication and data are stored in the browser, and are not suitable for production use. Guest and admin data are currently local/mock data rather than a backend API.
 

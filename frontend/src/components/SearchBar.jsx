@@ -1,13 +1,11 @@
 import { useState } from "react";
-import { ArrowRight, CalendarDays, MapPin, Users } from "lucide-react";
+import { ArrowRight, CalendarDays, Users } from "lucide-react";
 import { useNavigate } from "react-router-dom";
-import { stayDestinations } from "../data/stays.js";
 import { todayISO } from "../lib/format.js";
 
 export default function SearchBar() {
   const navigate = useNavigate();
   const today = todayISO();
-  const [destination, setDestination] = useState("");
   const [checkIn, setCheckIn] = useState("");
   const [checkOut, setCheckOut] = useState("");
   const [guests, setGuests] = useState("2");
@@ -28,7 +26,6 @@ export default function SearchBar() {
 
     setError("");
     const params = new URLSearchParams();
-    if (destination) params.set("destination", destination);
     if (checkIn) params.set("checkIn", checkIn);
     if (checkOut) params.set("checkOut", checkOut);
     if (guests) params.set("guests", guests);
@@ -42,32 +39,10 @@ export default function SearchBar() {
       <form
         onSubmit={handleSubmit}
         noValidate
-        className="rounded-[1.6rem] border border-white/40 bg-white/95 p-2 shadow-[0_35px_80px_-30px_rgba(0,0,0,0.6)] backdrop-blur"
+        className="border border-line bg-white p-2 shadow-[0_24px_70px_-35px_rgba(0,0,0,0.45)]"
       >
-        <div className="grid grid-cols-2 gap-1 sm:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1fr_0.85fr_auto]">
-          <div className="col-span-2 flex items-center gap-3 rounded-xl px-4 py-3 transition hover:bg-sand/40 sm:col-span-1">
-            <MapPin size={17} className="shrink-0 text-clay" />
-            <div className="min-w-0 flex-1">
-              <label htmlFor="search-destination" className="field-label block">
-                Where
-              </label>
-              <select
-                id="search-destination"
-                value={destination}
-                onChange={(event) => setDestination(event.target.value)}
-                className="field mt-0.5 w-full cursor-pointer"
-              >
-                <option value="">Anywhere in Africa</option>
-                {stayDestinations.map((place) => (
-                  <option key={place} value={place}>
-                    {place}
-                  </option>
-                ))}
-              </select>
-            </div>
-          </div>
-
-          <div className="flex items-center gap-3 rounded-xl px-4 py-3 transition hover:bg-sand/40">
+        <div className="grid grid-cols-2 gap-1 sm:grid-cols-2 lg:grid-cols-[1fr_1fr_0.9fr_auto]">
+          <div className="flex items-center gap-3 px-3 py-3 sm:px-4">
             <CalendarDays size={17} className="shrink-0 text-clay" />
             <div className="min-w-0 flex-1">
               <label htmlFor="search-checkin" className="field-label block">
@@ -84,7 +59,7 @@ export default function SearchBar() {
             </div>
           </div>
 
-          <div className="flex items-center gap-3 rounded-xl px-4 py-3 transition hover:bg-sand/40">
+          <div className="flex items-center gap-3 px-3 py-3 sm:px-4">
             <CalendarDays size={17} className="shrink-0 text-clay" />
             <div className="min-w-0 flex-1">
               <label htmlFor="search-checkout" className="field-label block">
@@ -101,7 +76,7 @@ export default function SearchBar() {
             </div>
           </div>
 
-          <div className="col-span-2 flex items-center gap-3 rounded-xl px-4 py-3 transition hover:bg-sand/40 sm:col-span-1">
+          <div className="col-span-2 flex items-center gap-3 px-3 py-3 sm:col-span-1 sm:px-4">
             <Users size={17} className="shrink-0 text-clay" />
             <div className="min-w-0 flex-1">
               <label htmlFor="search-guests" className="field-label block">
@@ -113,7 +88,7 @@ export default function SearchBar() {
                 onChange={(event) => setGuests(event.target.value)}
                 className="field mt-0.5 w-full cursor-pointer"
               >
-                {[1, 2, 3, 4, 5, 6].map((count) => (
+                {[1, 2, 3, 4, 5, 6, 7, 8].map((count) => (
                   <option key={count} value={count}>
                     {count} {count === 1 ? "guest" : "guests"}
                   </option>
@@ -124,7 +99,7 @@ export default function SearchBar() {
 
           <button
             type="submit"
-            className="btn btn-clay min-h-[56px] rounded-xl px-7 sm:col-span-2 lg:col-span-1"
+            className="btn btn-clay min-h-[56px] px-7 sm:col-span-2 lg:col-span-1"
           >
             Search
             <ArrowRight size={16} />

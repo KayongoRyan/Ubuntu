@@ -230,7 +230,7 @@ export function AdminDataProvider({ children }) {
         baths: Number(payload.baths) || 1,
         image:
           payload.image ||
-          "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80",
+          "/images/ubuntu-residence/photo-01.jpg",
         tagline: payload.tagline || "",
         status: payload.status || "Draft",
         occupancy: 0,

@@ -65,7 +65,11 @@ export default function StayCard({ stay }) {
           <p className="flex items-center justify-end gap-1 text-sm font-semibold">
             <Star size={13} className="fill-gold text-gold" />
             {stay.rating.toFixed(1)}
-            <span className="font-normal text-forest/40">({stay.reviews})</span>
+            {stay.reviews > 0 && (
+              <span className="font-normal text-forest/40">
+                ({stay.reviews})
+              </span>
+            )}
           </p>
           <p className="mt-2 whitespace-nowrap text-[13px] text-forest/50">
             <span className="font-semibold text-forest">

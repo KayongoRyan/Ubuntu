@@ -13,133 +13,22 @@ import { Link } from "react-router-dom";
 import Reveal from "../components/Reveal.jsx";
 import { useDocumentTitle } from "../lib/useDocumentTitle.js";
 
-const image = (id, width = 1400) =>
-  `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${width}&q=80`;
+const photo = (index) =>
+  `/images/ubuntu-residence/photo-${String(index).padStart(2, "0")}.jpg`;
 
-const categories = ["All", "Interiors", "Outdoors", "Details", "Musanze"];
+const categories = ["All", "Residence"];
 
-const photos = [
-  {
-    number: "01",
-    src: image("1590490360182-c33d57733427", 1500),
-    alt: "Sunlit living room with soft neutral seating",
-    title: "The long room",
-    note: "Where the day slows down",
-    category: "Interiors",
-  },
-  {
-    number: "02",
-    src: image("1505691938895-1758d7feb511", 1200),
-    alt: "A calm bedroom in warm, natural light",
-    title: "A bed for slow mornings",
-    note: "Linen, light and no alarm",
-    category: "Interiors",
-  },
-  {
-    number: "03",
-    src: image("1584132967334-10e028bd69f7", 1200),
-    alt: "A quiet garden pool surrounded by greenery",
-    title: "The pool at rest",
-    note: "Before the first swim of the day",
-    category: "Outdoors",
-  },
-  {
-    number: "04",
-    src: image("1600566753086-00f18fb6b3ea", 1200),
-    alt: "A considered seating corner inside the residence",
-    title: "A corner to settle into",
-    note: "A book, a chair, a little silence",
-    category: "Interiors",
-  },
-  {
-    number: "05",
-    src: image("1618773928121-c32242e63f39", 1200),
-    alt: "A guest room with warm evening light",
-    title: "Room to breathe",
-    note: "The quietest room in the house",
-    category: "Interiors",
-  },
-  {
-    number: "06",
-    src: image("1578683010236-d716f9a3f461", 1200),
-    alt: "Garden greenery and soft outdoor shadows",
-    title: "Garden shadows",
-    note: "The shapes the afternoon makes",
-    category: "Outdoors",
-  },
-  {
-    number: "07",
-    src: image("1551882547-ff40c63fe5fa", 1200),
-    alt: "Close detail of soft linen and bedroom textures",
-    title: "Small comforts",
-    note: "Details you feel before you notice",
-    category: "Details",
-  },
-  {
-    number: "08",
-    src: image("1600210492486-724fe5c67fb0", 1200),
-    alt: "Warm interior textures and natural materials",
-    title: "Stone and timber",
-    note: "The house in its natural colours",
-    category: "Details",
-  },
-  {
-    number: "09",
-    src: image("1596394516093-501ba68a0ba6", 1200),
-    alt: "A quiet interior vignette with thoughtful objects",
-    title: "A place for everything",
-    note: "Nothing extra, nothing missing",
-    category: "Details",
-  },
-  {
-    number: "10",
-    src: image("1600607687920-4e2a09cf159d", 1200),
-    alt: "Sunlight falling across a calm interior",
-    title: "Sun across the floor",
-    note: "The house at its warmest hour",
-    category: "Interiors",
-  },
-  {
-    number: "11",
-    src: image("1611892440504-42a792e24d32", 1200),
-    alt: "Open outdoor space framed by trees",
-    title: "The view beyond",
-    note: "Open sky, green hills, deep air",
-    category: "Outdoors",
-  },
-  {
-    number: "12",
-    src: image("1516426122078-c23e76319801", 1200),
-    alt: "A wide African landscape at golden hour",
-    title: "Hills at golden hour",
-    note: "Musanze, turning violet",
-    category: "Musanze",
-  },
-  {
-    number: "13",
-    src: image("1507525428034-b723cf961d3e", 1200),
-    alt: "Still water catching the last of the light",
-    title: "Still water",
-    note: "The lakes beyond the town",
-    category: "Musanze",
-  },
-  {
-    number: "14",
-    src: image("1547471080-7cc2caa01a7e", 1200),
-    alt: "Wildlife in the green landscape around Musanze",
-    title: "Wild company",
-    note: "A reminder of where you are",
-    category: "Musanze",
-  },
-  {
-    number: "15",
-    src: image("1582719508461-905c673771fd", 1200),
-    alt: "An outdoor lounge made for long evenings",
-    title: "After the sun goes",
-    note: "Firelight and unhurried conversation",
-    category: "Outdoors",
-  },
-];
+const photos = Array.from({ length: 15 }, (_, index) => ({
+  number: String(index + 1).padStart(2, "0"),
+  src: photo(index + 1),
+  alt:
+    index === 0
+      ? "Living room at Ubuntu Residence"
+      : "Ubuntu Residence in Musanze, Rwanda",
+  title: index === 0 ? "Living room" : index === 1 ? "Cellar" : "Ubuntu Residence",
+  note: "Musanze, Rwanda",
+  category: "Residence",
+}));
 
 const gridLayouts = [
   "lg:col-span-7 lg:row-span-6",
@@ -336,41 +225,39 @@ export default function Gallery() {
           <div className="mb-9 flex items-center justify-between border-b border-forest/15 pb-4">
             <p className="flex items-center gap-3 text-[9px] font-semibold uppercase tracking-[0.22em] text-forest/55 sm:text-[10px]">
               <span className="h-px w-8 bg-brand" aria-hidden="true" />
-              The Ubuntu visual journal
+              Ubuntu Residence · Pictures
             </p>
             <p className="hidden items-center gap-2 text-[9px] uppercase tracking-[0.16em] text-forest/45 sm:flex">
               <MapPin size={12} className="text-brand" />
-              Musanze, Rwanda · 01°29′S
+              Musanze, Rwanda
             </p>
           </div>
 
           <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-8">
             <Reveal className="relative z-10 lg:col-span-5">
               <p className="text-[10px] font-semibold uppercase tracking-[0.24em] text-brand">
-                A home among the hills
+                Musanze, Rwanda
               </p>
               <h1 className="mt-5 max-w-[650px] font-display text-[clamp(3.6rem,8vw,7.8rem)] leading-[0.91] tracking-[-0.06em] text-forest">
-                Stay
-                <br />
-                <span className="pl-[0.24em] italic text-brand">awhile.</span>
+                Pictures
               </h1>
               <p className="mt-7 max-w-[390px] text-[14px] leading-7 text-forest/65 sm:text-[15px]">
-                A glimpse into life at Ubuntu Residence — slow mornings, open
-                doors, warm light and the little moments in between.
+                Explore pictures of Ubuntu Residence, the four-bedroom chalet
+                in Musanze, Rwanda.
               </p>
               <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-4">
                 <a
                   href="#collection"
                   className="group inline-flex items-center gap-3 border-b border-forest/35 pb-2 text-[10px] font-semibold uppercase tracking-[0.17em] transition hover:border-brand hover:text-brand"
                 >
-                  Step inside
+                  Explore pictures
                   <ArrowDown
                     size={14}
                     className="transition-transform group-hover:translate-y-1"
                   />
                 </a>
                 <span className="text-[10px] uppercase tracking-[0.14em] text-forest/45">
-                  {photos.length} moments, one home
+                  {photos.length} pictures of the residence
                 </span>
               </div>
               <div className="mt-10 flex items-center gap-4 border-t border-forest/15 pt-5">
@@ -390,22 +277,22 @@ export default function Gallery() {
                 <div className="absolute -bottom-5 -left-5 h-[78%] w-[86%] bg-sand sm:-bottom-7 sm:-left-7" />
                 <div className="relative overflow-hidden bg-sand">
                   <img
-                    src={image("1566073771259-6a8506099945", 1800)}
-                    alt="Ubuntu Residence framed by palms in the late afternoon"
+                    src={photo(1)}
+                    alt="Ubuntu Residence, Musanze, Rwanda"
                     fetchPriority="high"
                     className="hero-image aspect-[4/4.5] w-full object-cover sm:aspect-[5/4]"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-forest/45 via-transparent to-transparent" />
                   <p className="absolute bottom-5 left-5 text-[9px] font-semibold uppercase tracking-[0.2em] text-cream sm:bottom-7 sm:left-7">
-                    A place to find your own pace
+                    Our home is your home
                   </p>
                 </div>
               </div>
 
               <div className="absolute -bottom-7 left-0 w-[42%] border-[7px] border-cream bg-cream shadow-xl sm:-bottom-9 sm:left-2 sm:w-[36%] sm:border-[9px]">
                 <img
-                  src={image("1520250497591-112f2f40a3f4", 800)}
-                  alt="A quiet pool framed by green garden foliage"
+                  src={photo(2)}
+                  alt="Ubuntu Residence property photograph"
                   className="aspect-[1/1] w-full object-cover"
                 />
               </div>
@@ -417,7 +304,7 @@ export default function Gallery() {
                 </span>
               </div>
               <span className="absolute -right-2 -top-7 font-display text-[10px] italic text-brand sm:-right-4 sm:-top-9 sm:text-xs">
-                Vol. 01 — slow living
+                Ubuntu Residence
               </span>
             </Reveal>
           </div>
@@ -426,11 +313,11 @@ export default function Gallery() {
         <div className="overflow-hidden border-t border-forest/10 py-3">
           <div className="marquee-track whitespace-nowrap text-[9px] font-semibold uppercase tracking-[0.2em] text-forest/45 sm:text-[10px]">
             <span>
-              Make room to breathe · Find a softer rhythm · Stay awhile ·
+              Our home is your home · Feel free · Feel at peace · Feel at home ·
               &nbsp;
             </span>
             <span aria-hidden="true">
-              Make room to breathe · Find a softer rhythm · Stay awhile ·
+              Our home is your home · Feel free · Feel at peace · Feel at home ·
               &nbsp;
             </span>
           </div>
@@ -442,16 +329,16 @@ export default function Gallery() {
           <Reveal className="grid gap-6 border-b border-forest/15 pb-8 md:grid-cols-2 md:items-end">
             <div>
               <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-brand">
-                The photo journal · 01—15
+                Ubuntu Residence · 01—15
               </p>
               <h2 className="mt-3 max-w-[600px] font-display text-[clamp(2.2rem,4.5vw,4rem)] leading-[1.03] tracking-[-0.04em]">
-                Little things, <span className="italic text-brand">beautifully</span>
-                <br className="hidden sm:block" /> lived.
+                A look inside{" "}
+                <span className="italic text-brand">Ubuntu Residence.</span>
               </h2>
             </div>
             <p className="max-w-[390px] text-[12px] leading-6 text-forest/60 md:justify-self-end md:text-[13px]">
-              Wander from the quiet corners of the house to the wild places
-              just beyond. Open any photograph to take a closer look.
+              Explore pictures of the residence and its amenities. Open a
+              photograph to take a closer look.
             </p>
           </Reveal>
         </div>
@@ -549,17 +436,26 @@ export default function Gallery() {
           <Reveal className="grid gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:items-center lg:gap-16">
             <div>
               <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-gold">
-                A day at Ubuntu
+                Ubuntu Residence
               </p>
               <h2 className="mt-3 max-w-[430px] font-display text-[clamp(2.1rem,4.2vw,3.8rem)] leading-[1.02] tracking-[-0.04em]">
-                Nothing on the <span className="italic text-gold">agenda.</span>
+                Feel at <span className="italic text-gold">home.</span>
               </h2>
             </div>
             <div className="grid gap-5 border-t border-cream/20 pt-6 sm:grid-cols-3 lg:border-t-0 lg:border-l lg:pl-10 lg:pt-0">
               {[
-                ["Morning", "Coffee while the hills are still wrapped in mist."],
-                ["Afternoon", "A long lunch, a cool swim, one more chapter."],
-                ["Evening", "The fire catches. Nobody checks the time."],
+                [
+                  "Exclusivity",
+                  "Ubuntu Residence values serenity, spaciousness, and holistic living.",
+                ],
+                [
+                  "Wellness",
+                  "Unwind in our private outdoor jacuzzi or cozy up by the fire after your gorilla trekking adventure.",
+                ],
+                [
+                  "Hospitality",
+                  "Dedicated local staff at your service to ensure every meal and moment feels like home.",
+                ],
               ].map(([time, moment], index) => (
                 <div key={time} className="border-b border-cream/15 pb-4 sm:border-b-0 sm:pb-0">
                   <p className="font-display text-xl italic text-gold">
@@ -584,7 +480,7 @@ export default function Gallery() {
             <Reveal className="relative mx-auto w-full max-w-[480px]">
               <div className="absolute -bottom-4 -right-4 h-full w-full border border-brand/35 sm:-bottom-6 sm:-right-6" />
               <img
-                src={image("1566073771259-6a8506099945", 1100)}
+                src={photo(3)}
                 alt="The residence waiting in the late afternoon light"
                 loading="lazy"
                 className="relative aspect-[4/3] w-full object-cover"
@@ -596,21 +492,21 @@ export default function Gallery() {
             </Reveal>
             <Reveal delay={100}>
               <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-brand">
-                This could be your view
+                Musanze, Rwanda
               </p>
               <h2 className="mt-4 max-w-[560px] font-display text-[clamp(2.5rem,5vw,4.8rem)] leading-[0.98] tracking-[-0.05em]">
-                The best moments happen <span className="italic text-brand">in person.</span>
+                Ikaze - <span className="italic text-brand">Welcome.</span>
               </h2>
               <p className="mt-6 max-w-[430px] text-[13px] leading-7 text-forest/65">
-                Come find your own quiet corner, gather the people you love and
-                make a little room for what matters.
+                Experience the majesty of Musanze with an exclusive stay at
+                Ubuntu Residence. Our home is your home.
               </p>
               <div className="mt-8 flex flex-wrap gap-3">
                 <Link
                   to="/stays"
-                  className="group inline-flex min-h-12 items-center justify-center gap-3 bg-brand px-6 text-[10px] font-semibold uppercase tracking-[0.15em] text-white transition hover:bg-clay-dark"
+                  className="group inline-flex min-h-12 items-center justify-center gap-3 bg-brand px-6 text-[10px] font-semibold uppercase tracking-[0.15em] text-forest transition hover:bg-brand/90"
                 >
-                  Find your stay
+                  Book your stay
                   <ArrowRight size={14} className="transition-transform group-hover:translate-x-1" />
                 </Link>
                 <Link

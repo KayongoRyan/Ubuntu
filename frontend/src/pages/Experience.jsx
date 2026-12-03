@@ -4,121 +4,79 @@ import ExperienceMap from "../components/ExperienceMap.jsx";
 import MusanzeMap from "../components/MusanzeMap.jsx";
 import Reveal from "../components/Reveal.jsx";
 import { useDocumentTitle } from "../lib/useDocumentTitle.js";
+import { driveTimes, nearby } from "../data/location.js";
 
-const image = (id, width = 1200) =>
-  `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${width}&q=80`;
+const photo = (index) =>
+  `/images/ubuntu-residence/photo-${String(index).padStart(2, "0")}.jpg`;
 
-const CREAM = "#f9f5f3";
-const OLIVE = "#22231b";
-const LOCATION = "#2f2f24";
-const MUTED = "#87826e";
-
-const nearby = [
-  {
-    name: "Volcanoes National Park",
-    detail: "Mountain gorillas, 20 minutes away",
-  },
-  {
-    name: "Twin Lakes Burera & Ruhondo",
-    detail: "Quiet water below the volcanoes, 25 minutes away",
-  },
-  {
-    name: "Lake Kivu",
-    detail: "Golden-hour shoreline, 1 hour 20 minutes away",
-  },
-  {
-    name: "Musanze town",
-    detail: "Markets, cafés and everyday life, 10 minutes away",
-  },
-  {
-    name: "Iby’Iwacu Cultural Village",
-    detail: "Music, craft and local stories, 20 minutes away",
-  },
-];
+const CREAM = "#ffffff";
+const OLIVE = "#1a1a1a";
+const LOCATION = "#333333";
+const MUTED = "#52898a";
 
 const moments = [
   {
-    src: image("1547471080-7cc2caa01a7e", 1000),
-    alt: "Wildlife in the African bush",
-    title: "Safari days",
-    text: "Set out early, return with stories worth retelling over dinner.",
+    src: photo(1),
+    alt: "Ubuntu Residence in Musanze, Rwanda",
+    title: "Exclusivity",
+    text: "Enjoy the entire house to yourself, with total privacy and uninterrupted views of the volcanoes.",
     className:
       "col-span-1 lg:col-span-4 lg:col-start-1 lg:row-start-1 lg:row-span-3",
   },
   {
-    src: image("1516426122078-c23e76319801", 1000),
-    alt: "African landscape at golden hour",
-    title: "Volcanic trails",
-    text: "A landscape of forested slopes, crater lakes and open sky.",
+    src: photo(2),
+    alt: "Ubuntu Residence in Musanze, Rwanda",
+    title: "Wellness",
+    text: "Unwind in the private outdoor jacuzzi or cozy up by the fireplace.",
     className:
       "col-span-1 lg:col-span-4 lg:col-start-9 lg:row-start-1 lg:row-span-3 lg:translate-y-8",
   },
   {
-    src: image("1505691938895-1758d7feb511", 900),
-    alt: "A calm, considered bedroom",
-    title: "Slow mornings",
-    text: "Unhurried time at the residence, with coffee and mountain air.",
+    src: photo(3),
+    alt: "Ubuntu Residence in Musanze, Rwanda",
+    title: "Hospitality",
+    text: "Dedicated local staff are here to make every meal and moment feel like home.",
     className:
       "col-span-1 lg:col-span-4 lg:col-start-1 lg:row-start-4 lg:row-span-3 lg:-translate-y-6",
   },
   {
-    src: image("1590490360182-c33d57733427", 1000),
-    alt: "Sunlit modern interior",
-    title: "Evenings in",
-    text: "A warm, quiet place to gather after a day out in Musanze.",
+    src: photo(4),
+    alt: "Ubuntu Residence in Musanze, Rwanda",
+    title: "Safe & Secure",
+    text: "Rest easy with professional round-the-clock security and gated parking.",
     className:
       "col-span-1 lg:col-span-4 lg:col-start-9 lg:row-start-4 lg:row-span-3 lg:translate-y-2",
   },
 ];
 
-const foodScenes = [
+const residenceFeatures = [
   {
-    src: image("1505691938895-1758d7feb511", 800),
-    alt: "Warm morning light inside the residence",
-    eyebrow: "Morning",
-    title: "Musanze Market",
-    text: "A kaleidoscope of produce, baskets and the day’s first cup of coffee.",
-    subheading: "Market notes",
-    items: [
-      "Pyrethrum fields and terraced hills",
-      "Fresh banana, avocado and papaya",
-      "Local honey and mountain coffee",
-    ],
+    src: photo(5),
+    alt: "Ubuntu Residence in Musanze, Rwanda",
+    eyebrow: "Space",
+    title: "Four bedrooms",
+    text: "A spacious 4BR sanctuary for leisure, work, or long-term guests.",
+    subheading: "At a glance",
+    items: ["4 King-size beds", "8 guests", "7 bathrooms"],
   },
   {
-    src: image("1520250497591-112f2f40a3f4", 800),
-    alt: "Still water at a quiet retreat",
-    eyebrow: "Afternoon",
-    title: "Twin Lakes",
-    text: "A quiet shoreline between Burera and Ruhondo, with the volcanoes as a backdrop.",
-    subheading: "Lakeside notes",
-    items: [
-      "Boat rides on still water",
-      "Village walks and birdwatching",
-      "Golden hour over the ridges",
-    ],
+    src: photo(6),
+    alt: "Ubuntu Residence in Musanze, Rwanda",
+    eyebrow: "Wellness",
+    title: "Hot tub & fireplace",
+    text: "Unwind in the private outdoor jacuzzi or cozy up by the fire after your gorilla trekking adventure.",
+    subheading: "Find your comfort",
+    items: ["Outdoor hot tub", "Fireplace", "Two sunlit courtyards"],
   },
   {
-    src: image("1516426122078-c23e76319801", 800),
-    alt: "Landscape lit by late afternoon sun",
-    eyebrow: "Evening",
-    title: "Iby’Iwacu",
-    text: "Stories, song and craft shared by the community beside the park boundary.",
-    subheading: "Cultural notes",
-    items: [
-      "Traditional dance and drumming",
-      "Local guides and family stories",
-      "Handmade baskets and beadwork",
-    ],
+    src: photo(7),
+    alt: "Ubuntu Residence in Musanze, Rwanda",
+    eyebrow: "Hospitality",
+    title: "Dedicated local staff",
+    text: "A chef, cleaning, and dedicated local staff help make every meal and moment feel like home.",
+    subheading: "At your service",
+    items: ["Chef", "Cleaning", "24/7 staff"],
   },
-];
-
-const driveTimes = [
-  ["Volcanoes National Park", "20 min"],
-  ["Musanze town", "10 min"],
-  ["Twin Lakes Burera & Ruhondo", "25 min"],
-  ["Lake Kivu", "1 hr 20 min"],
-  ["Kigali International Airport", "2 hr 15 min"],
 ];
 
 function Label({ children, className = "", style }) {
@@ -221,7 +179,7 @@ export default function Experience() {
 
         <div className="container-page pb-16 lg:pb-24">
           <Reveal delay={180}>
-            <div className="mx-auto max-w-[760px] border border-cream/15 bg-[#2a2b21] p-3 sm:p-5">
+            <div className="mx-auto max-w-[760px] border border-cream/15 bg-forest p-3 sm:p-5">
               <ExperienceMap className="w-full" />
             </div>
             <p className="mt-4 text-center text-[10px] uppercase tracking-[0.2em] text-cream/50">
@@ -268,14 +226,14 @@ export default function Experience() {
                 delay={index * 80}
                 className={moment.className}
               >
-                <div className="group relative h-full w-full min-h-[210px] overflow-hidden bg-[#5b5a49] lg:min-h-0">
+                <div className="group relative h-full w-full min-h-[210px] overflow-hidden bg-sand lg:min-h-0">
                   <img
                     src={moment.src}
                     alt={moment.alt}
                     loading="lazy"
                     className="h-full w-full object-cover transition duration-700 group-hover:scale-[1.03]"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#22231b]/80 via-[#22231b]/10 to-transparent" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#1a1a1a]/80 via-[#1a1a1a]/10 to-transparent" />
                   <div className="absolute bottom-0 left-0 right-0 p-4 text-cream sm:p-5">
                     <p className="font-display text-[20px] uppercase leading-none sm:text-[24px]">
                       {moment.title}
@@ -315,28 +273,28 @@ export default function Experience() {
         </div>
       </section>
 
-      {/* Three-column food / scene guide */}
+      {/* Three-column residence feature guide */}
       <section style={{ backgroundColor: CREAM }} className="pb-20 lg:pb-28">
         <div className="container-page">
-          <Reveal className="mb-12 flex flex-col gap-5 border-t border-[#2f2f24]/15 pt-10 sm:flex-row sm:items-end sm:justify-between">
+          <Reveal className="mb-12 flex flex-col gap-5 border-t border-[#333333]/15 pt-10 sm:flex-row sm:items-end sm:justify-between">
             <h2
               className="font-display text-[36px] leading-[1.05] uppercase sm:text-[44px]"
               style={{ color: LOCATION }}
             >
-              A taste of
+              Feel at home
               <br />
-              Northern Rwanda
+              in Musanze
             </h2>
             <p className="max-w-[330px] text-[13px] leading-[1.8] text-pine/65">
-              Three simple scenes to make room for when you stay with us — from
-              market morning to a cultural evening.
+              Enjoy privacy, wellness, and thoughtful hospitality at Ubuntu
+              Residence.
             </p>
           </Reveal>
 
           <div className="grid gap-10 md:grid-cols-3 md:gap-8">
-            {foodScenes.map((scene, index) => (
+            {residenceFeatures.map((scene, index) => (
               <Reveal key={scene.title} delay={index * 90}>
-                <div className="aspect-[4/3] overflow-hidden bg-[#5b5a49]">
+                <div className="aspect-[4/3] overflow-hidden bg-sand">
                   <img
                     src={scene.src}
                     alt={scene.alt}

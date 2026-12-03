@@ -17,8 +17,7 @@ export default function BookingCard({ stay }) {
 
   const nights = getNights(checkIn, checkOut);
   const subtotal = nights * stay.price;
-  const serviceFee = nights ? Math.round(subtotal * 0.08) : 0;
-  const total = subtotal + serviceFee;
+  const total = subtotal;
 
   function handleCheckIn(value) {
     setCheckIn(value);
@@ -49,8 +48,8 @@ export default function BookingCard({ stay }) {
         </div>
         <h3 className="mt-5 font-display text-2xl">Request received</h3>
         <p className="mt-2 text-sm leading-relaxed text-forest/60">
-          We've held {stay.name} for 24 hours. This is a frontend demo, so no
-          payment has been taken.
+          Your request for {stay.name} is ready. This is a frontend demo, so no
+          booking has been submitted and no payment has been taken.
         </p>
         <dl className="mt-6 space-y-3 border-t border-line pt-5 text-sm">
           <div className="flex items-center justify-between gap-4">
@@ -108,7 +107,11 @@ export default function BookingCard({ stay }) {
         <p className="flex items-center gap-1 text-sm font-medium">
           <Star size={14} className="fill-gold text-gold" />
           {stay.rating.toFixed(1)}
-          <span className="font-normal text-forest/40">({stay.reviews})</span>
+          {stay.reviews > 0 && (
+            <span className="font-normal text-forest/40">
+              ({stay.reviews})
+            </span>
+          )}
         </p>
       </div>
 
@@ -178,10 +181,6 @@ export default function BookingCard({ stay }) {
               </dt>
               <dd>{formatPrice(subtotal)}</dd>
             </div>
-            <div className="flex justify-between gap-4 text-forest/60">
-              <dt>Service fee</dt>
-              <dd>{formatPrice(serviceFee)}</dd>
-            </div>
             <div className="flex justify-between gap-4 border-t border-line pt-2.5 text-base font-semibold">
               <dt>Total</dt>
               <dd>{formatPrice(total)}</dd>
@@ -200,7 +199,7 @@ export default function BookingCard({ stay }) {
 
       <div className="mt-5 flex items-center gap-2.5 rounded-xl bg-sand/60 px-4 py-3 text-xs leading-relaxed text-forest/60">
         <ShieldCheck size={16} className="shrink-0 text-pine" />
-        Free cancellation up to 48 hours before check-in
+        All paid prepayments are non-refundable.
       </div>
     </div>
   );

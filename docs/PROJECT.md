@@ -33,6 +33,7 @@ The name comes from the Nguni phrase _umuntu ngumuntu ngabantu_ — a person is 
 | Route | Purpose |
 | --- | --- |
 | `/` | Editorial landing page and collection entry point |
+| `/location` | Explore Musanze, nearby destinations, and arrival information |
 | `/stays` | Browse and filter the collection |
 | `/stays/:slug` | Stay details and booking request |
 | `/wishlist` | Saved stays |
@@ -41,7 +42,7 @@ The name comes from the Nguni phrase _umuntu ngumuntu ngabantu_ — a person is 
 
 ## Design language
 
-- **Typography:** Poppins throughout, with lightweight uppercase editorial headings and small tracked micro-labels.
+- **Typography:** Inter for interface text, with Playfair Display for editorial headings and italic accents.
 - **Palette**
   - Cream `#f9f5f3`
   - Sand `#efe9e2`
@@ -49,10 +50,11 @@ The name comes from the Nguni phrase _umuntu ngumuntu ngabantu_ — a person is 
   - Pine `#2f2f24`
   - Clay `#724d31`
   - Sage `#87826e`
-- **Layout:** full-bleed sections, two-column collages, three-column stay cards, staggered testimonial cards and tall image reels.
-- **Motifs:** uppercase editorial copy, thin rules, outlined buttons, circular map framing and warm dark/light alternation.
-- **Interaction:** soft scroll reveals, image zoom on hover, a scrolling marquee, sticky booking panel on desktop and immediate booking panel on mobile.
-- The landing page composition is inspired by Hidden Pines, adapted with Ubuntu Stays copy, colours and imagery.
+  - Gold `#c5a059`
+- **Layout:** an atmospheric full-bleed hero with an overlapping booking search, destination and stay cards, experience features, booking benefits, guest stories and editorial links.
+- **Motifs:** mixed sans/serif headlines, thin grid rules, rounded clay booking actions and generous white space.
+- **Interaction:** responsive navigation, date and guest search, soft scroll reveals, image zoom on hover and the existing wishlist and booking flows.
+- The landing page visual direction is inspired by the Luvora hotel booking concept on Behance, adapted with Ubuntu Residence branding, copy, routes and photography.
 
 ## Prototype notes
 
