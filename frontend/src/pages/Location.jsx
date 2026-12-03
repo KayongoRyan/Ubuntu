@@ -23,7 +23,7 @@ export default function Location() {
           className="pointer-events-none absolute -right-16 -top-36 h-[460px] w-[460px] rounded-full border border-cream/10"
         />
 
-        <div className="container-page grid min-h-[680px] items-center gap-12 py-20 lg:grid-cols-[0.88fr_1.12fr] lg:gap-16 lg:py-24">
+        <div className="container-page grid min-h-[calc(100dvh-76px)] items-center gap-12 py-20 lg:grid-cols-[0.88fr_1.12fr] lg:gap-16 lg:py-24">
           <Reveal className="relative z-10">
             <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-sage">
               Northern Province · Rwanda
