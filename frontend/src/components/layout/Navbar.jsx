@@ -13,8 +13,16 @@ const links = [
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const location = useLocation();
   const isHome = location.pathname === "/";
+
+  useEffect(() => {
+    const updateScrolled = () => setScrolled(window.scrollY > 24);
+    updateScrolled();
+    window.addEventListener("scroll", updateScrolled, { passive: true });
+    return () => window.removeEventListener("scroll", updateScrolled);
+  }, []);
 
   useEffect(() => {
     setOpen(false);
@@ -29,17 +37,20 @@ export default function Navbar() {
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [open]);
 
-  const navTone = isHome ? "text-white" : "text-forest";
+  const transparentHome = isHome && !scrolled;
+  const navTone = transparentHome ? "text-white" : "text-forest";
 
   return (
     <header
-      className={`relative z-50 h-[76px] ${
-        isHome ? "-mb-[76px] bg-transparent" : "bg-cream"
+      className={`sticky top-0 z-50 h-[76px] transition-colors duration-300 ${
+        isHome ? "-mb-[76px]" : ""
+      } ${
+        transparentHome ? "bg-transparent" : "bg-cream shadow-sm"
       } ${navTone}`}
     >
       <div className="container-page flex h-full items-center justify-between border-b border-current/20">
         <Logo
-          tone={isHome ? "light" : "dark"}
+          tone={transparentHome ? "light" : "dark"}
           className="h-14 w-14"
         />
 
