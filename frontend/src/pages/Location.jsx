@@ -1,7 +1,7 @@
 import { ArrowRight, ArrowUpRight, Clock, MapPin } from "lucide-react";
 import { Link } from "react-router-dom";
-import ExperienceMap from "../components/ExperienceMap.jsx";
 import MusanzeMap from "../components/MusanzeMap.jsx";
+import MusanzeRegionalMap from "../components/MusanzeRegionalMap.jsx";
 import Reveal from "../components/Reveal.jsx";
 import { driveTimes, nearby } from "../data/location.js";
 import { useDocumentTitle } from "../lib/useDocumentTitle.js";
@@ -55,7 +55,7 @@ export default function Location() {
 
           <Reveal delay={130} className="relative">
             <div className="relative mx-auto max-w-[600px] rotate-[1deg] border border-cream/20 bg-cream p-2 shadow-[0_35px_80px_-40px_rgba(0,0,0,0.7)] sm:p-4">
-              <ExperienceMap className="w-full" />
+              <MusanzeRegionalMap className="w-full" />
               <div className="absolute -bottom-5 left-5 flex items-center gap-3 bg-cream px-4 py-3 text-forest shadow-lg sm:bottom-5 sm:left-5">
                 <span className="grid h-9 w-9 place-items-center rounded-full bg-sand text-clay">
                   <MapPin size={17} />
