@@ -42,8 +42,8 @@ export default function AdminLogin() {
     <div className="admin-theme min-h-screen bg-forest font-sans text-cream lg:grid lg:grid-cols-[1.05fr_0.95fr]">
       <div className="relative hidden overflow-hidden lg:block">
         <img
-          src="https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=1600&q=80"
-          alt="Warmly lit lodge interior overlooking nature"
+          src="/images/ubuntu-residence/home-hero.jpg"
+          alt="Ubuntu Residence in Musanze, Rwanda"
           className="absolute inset-0 h-full w-full object-cover"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-forest/88 via-forest/35 to-forest/20" />
@@ -54,11 +54,11 @@ export default function AdminLogin() {
               Staff workspace
             </p>
             <h1 className="mt-4 font-display text-[clamp(2.2rem,4.4vw,3.6rem)] font-bold leading-[1.08] tracking-[-0.03em] text-[#ffffff]">
-              Run the residence with the same care guests feel on arrival.
+              Run Ubuntu Residence with the same care guests feel on arrival.
             </h1>
             <p className="mt-5 max-w-md text-[14px] leading-7 text-[#ffffff]/72">
-              Manage bookings, stays, guest relationships and messages in one
-              calm workspace built for the Ubuntu Stays team.
+              Manage bookings, guests, and messages in one calm workspace built
+              for the Ubuntu Residence team.
             </p>
           </div>
           <p className="text-[11px] uppercase tracking-[0.18em] text-[#ffffff]/45">
@@ -81,7 +81,7 @@ export default function AdminLogin() {
               Welcome back
             </h2>
             <p className="mt-2 text-[13px] leading-6 text-[rgb(51 51 51 / 0.6)]">
-              Use your staff credentials to access the Ubuntu Stays dashboard.
+              Use your staff credentials to access the Ubuntu Residence dashboard.
             </p>
 
             <form onSubmit={handleSubmit} className="mt-7 space-y-4">
@@ -101,7 +101,7 @@ export default function AdminLogin() {
                     autoComplete="username"
                     required
                     className="w-full rounded-[10px] border border-line bg-white py-3 pl-10 pr-4 text-[13px] text-forest placeholder:text-pine/40 focus:border-brand/50 focus:outline-none focus:ring-2 focus:ring-gold/25"
-                    placeholder="admin@ubuntustays.com"
+                    placeholder="Staff email address"
                   />
                 </span>
               </label>

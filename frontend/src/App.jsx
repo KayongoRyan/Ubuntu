@@ -8,6 +8,7 @@ import Contact from "./pages/Contact.jsx";
 import Experience from "./pages/Experience.jsx";
 import Gallery from "./pages/Gallery.jsx";
 import Home from "./pages/Home.jsx";
+import Location from "./pages/Location.jsx";
 import NotFound from "./pages/NotFound.jsx";
 import StayDetail from "./pages/StayDetail.jsx";
 import Stays from "./pages/Stays.jsx";
@@ -25,6 +26,7 @@ export default function App() {
     <Routes>
       <Route element={<Layout />}>
         <Route index element={<Home />} />
+        <Route path="location" element={<Location />} />
         <Route path="stays" element={<Stays />} />
         <Route path="experience" element={<Experience />} />
         <Route path="gallery" element={<Gallery />} />

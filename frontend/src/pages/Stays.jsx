@@ -8,7 +8,7 @@ import { stayDestinations, stayTypes, stays } from "../data/stays.js";
 import { formatDate } from "../lib/format.js";
 import { useDocumentTitle } from "../lib/useDocumentTitle.js";
 
-const DEFAULT_MAX_PRICE = 450;
+const DEFAULT_MAX_PRICE = 500;
 
 export default function Stays() {
   useDocumentTitle("Availability");
@@ -80,7 +80,7 @@ export default function Stays() {
       <PageHeader
         eyebrow="Availability"
         title="Ubuntu Residence"
-        description="Perfect for families, friends & professionals seeking serenity, modern comfort, & cultural warmth near Volcanoes."
+        description="Experience the majesty of Musanze with an exclusive stay at Ubuntu Residence."
       >
         <div className="mt-10 grid gap-4 rounded-[1.5rem] border border-line bg-cream p-5 shadow-lg shadow-forest/5 sm:grid-cols-2 lg:grid-cols-[1.1fr_1fr_1.2fr_0.9fr_auto] lg:items-stretch">
           <div className="rounded-xl border border-line bg-white px-4 py-3">
@@ -185,8 +185,7 @@ export default function Stays() {
               </h2>
             </div>
             <p className="text-xs text-forest/40">
-              {dateLabel ? `${dateLabel} · ` : ""}Availability confirmed at
-              booking
+              {dateLabel ? `${dateLabel} · ` : ""}Exclusive stay in Musanze
             </p>
           </div>
 
@@ -205,8 +204,8 @@ export default function Stays() {
                 No stays match those filters
               </h3>
               <p className="mx-auto mt-2 max-w-sm text-sm leading-relaxed text-forest/55">
-                Try widening the price range or choosing another destination.
-                We add new places every month.
+                  Adjust your guest or price filters, or contact us about your
+                  stay in Musanze.
               </p>
               <button
                 type="button"
@@ -220,18 +219,16 @@ export default function Stays() {
 
           <div className="mt-16 flex flex-col items-center justify-between gap-5 rounded-[1.5rem] bg-forest px-7 py-8 text-center sm:flex-row sm:text-left">
             <div>
-              <p className="font-display text-2xl text-cream">
-                Not sure which one is right?
-              </p>
+              <p className="font-display text-2xl text-cream">Our home is your home.</p>
               <p className="mt-1 text-sm text-cream/55">
-                Tell us how you travel and we'll narrow it down.
+                Feel free, feel at peace, and truly feel at home.
               </p>
             </div>
             <Link
               to="/contact"
               className="btn bg-cream text-forest hover:bg-sand"
             >
-              Talk to a human
+              Contact Ubuntu Residence
             </Link>
           </div>
         </div>

@@ -1,383 +1,317 @@
-import { useEffect, useRef } from "react";
-import {
-  ArrowLeft,
-  ArrowRight,
-  ArrowUpRight,
-  BedDouble,
-  Flame,
-  ShieldCheck,
-  Wifi,
-} from "lucide-react";
+import { ArrowRight, BedDouble, MapPin, ShieldCheck, Wifi } from "lucide-react";
 import { Link } from "react-router-dom";
 import Reveal from "../components/Reveal.jsx";
-import { stays } from "../data/stays.js";
 import { useDocumentTitle } from "../lib/useDocumentTitle.js";
 
-const image = (id, width = 1600) =>
-  `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${width}&q=80`;
+const photos = Array.from(
+  { length: 6 },
+  (_, index) =>
+    `/images/ubuntu-residence/photo-${String(index + 1).padStart(2, "0")}.jpg`,
+);
 
-const CREAM = "#f9f5f3";
-const DARK = "#2f2f24";
-const OLIVE = "#87826e";
-
-const heroImage = image("1566073771259-6a8506099945", 2400);
-
-const stripImages = [
+const amenityGroups = [
+  { title: "Pool & spa facilities", items: ["Outdoor hot tub"] },
   {
-    src: image("1584132967334-10e028bd69f7", 1400),
-    alt: "The garden pool at Ubuntu Residence",
-    width: "w-[300px] sm:w-[400px] lg:w-[520px]",
+    title: "Parking & facilities",
+    items: [
+      "Gated community",
+      "Parking",
+      "Parking option included",
+      "Private garden",
+      "Private porch",
+      "Shared garden",
+    ],
   },
   {
-    src: image("1505691938895-1758d7feb511", 1200),
-    alt: "A calm, considered bedroom",
-    width: "w-[250px] sm:w-[340px] lg:w-[460px]",
+    title: "Services",
+    items: ["Breakfast included", "Housekeeper included", "Laundry service included"],
   },
   {
-    src: image("1566073771259-6a8506099945", 1800),
-    alt: "The residence framed by palms",
-    width: "w-[420px] sm:w-[620px] lg:w-[900px]",
+    title: "Policies",
+    items: [
+      "Accessible 24/7",
+      "Children welcome",
+      "Low allergen environment",
+      "Suitable for events",
+      "Pets allowed only after arrangement",
+      "Smoking not allowed",
+      "Suitable for seniors or individuals with limited mobility",
+      "Wheelchair accessible",
+    ],
   },
   {
-    src: image("1590490360182-c33d57733427", 1400),
-    alt: "A sunlit living space",
-    width: "w-[360px] sm:w-[520px] lg:w-[720px]",
+    title: "Location features",
+    items: ["Mountain", "River", "Rural", "Village"],
   },
   {
-    src: image("1520250497591-112f2f40a3f4", 1200),
-    alt: "A private pool and terrace",
-    width: "w-[320px] sm:w-[460px] lg:w-[620px]",
+    title: "Bathroom & laundry",
+    items: [
+      "Bathroom and laundry room",
+      "Bed linen",
+      "Blow dryer",
+      "Clothes dryer",
+      "Essentials",
+      "Iron and board",
+      "Shower",
+      "Towel set",
+      "Washing machine",
+    ],
+  },
+  { title: "Heating & cooling", items: ["Fireplace"] },
+  { title: "Entertainment", items: ["Stereo system", "TV satellite"] },
+  { title: "Internet & office", items: ["Wireless Broadband Internet"] },
+  {
+    title: "Kitchen & dining",
+    items: [
+      "Blender",
+      "Coffee machine",
+      "Cooking utensils",
+      "Grill",
+      "Kitchen stove",
+      "Oven",
+      "Refrigerator",
+      "Spices",
+      "Water cooler",
+      "Water purifier",
+    ],
   },
   {
-    src: image("1578683010236-d716f9a3f461", 1200),
-    alt: "Quiet interiors opening to the garden",
-    width: "w-[300px] sm:w-[430px] lg:w-[580px]",
-  },
-  {
-    src: image("1618773928121-c32242e63f39", 1000),
-    alt: "A guest room with warm light",
-    width: "w-[260px] sm:w-[380px] lg:w-[500px]",
+    title: "Home Safety",
+    items: [
+      "Buzzer",
+      "Doorman",
+      "Fire extinguisher",
+      "First aid kit",
+      "Security system",
+      "Smoke detector",
+    ],
   },
 ];
 
-const gridImages = [
-  { src: image("1590490360182-c33d57733427", 900), alt: "Sunlit living room" },
-  { src: image("1520250497591-112f2f40a3f4", 900), alt: "Pool and terrace" },
-  { src: image("1505691938895-1758d7feb511", 900), alt: "Main bedroom" },
-  { src: image("1551882547-ff40c63fe5fa", 900), alt: "Guest bedroom detail" },
-  { src: image("1618773928121-c32242e63f39", 900), alt: "A quiet guest room" },
-  { src: image("1600607687939-ce8a6c25118c", 900), alt: "Kitchen and dining" },
-  { src: image("1600566753086-00f18fb6b3ea", 900), alt: "Interior seating" },
-  { src: image("1582719508461-905c673771fd", 900), alt: "Outdoor lounge" },
-  { src: image("1578683010236-d716f9a3f461", 900), alt: "Garden view" },
+const houseRules = [
+  "Pets allowed only after arrangement",
+  "Events allowed",
+  "Smoking not allowed",
+  "Children welcome",
+  "Housekeeper included",
+  "Low allergen environment",
+  "Suitable for seniors or individuals with limited mobility",
+  "Wheelchair accessible",
 ];
-
-const features = [
-  {
-    icon: Flame,
-    text: "Relax and reconnect in your own private outdoor retreat, with two sunlit courtyards, a jacuzzi and a fire pit beneath the volcanoes.",
-  },
-  {
-    icon: BedDouble,
-    text: "With four generous bedrooms, high-end linens and considered design, every night at the residence is made for deep, unhurried rest.",
-  },
-  {
-    icon: Wifi,
-    text: "Stay connected with fast Wi-Fi, a smart TV and a fully equipped kitchen, so everyday comforts are never far away.",
-  },
-  {
-    icon: ShieldCheck,
-    text: "Enjoy a quiet, gated home with dedicated local staff, giving families, friends and long-stay guests a truly private base in Musanze.",
-  },
-];
-
-const otherStays = ["mara-river-lodge", "kigali-hillside-suite"]
-  .map((slug) => stays.find((stay) => stay.slug === slug))
-  .filter(Boolean);
-
-function OliveButton({ to, children }) {
-  return (
-    <Link
-      to={to}
-      className="inline-flex h-[58px] items-center justify-center gap-2 bg-[#87826e] px-10 text-[12px] font-medium uppercase tracking-[0.14em] text-cream transition-colors duration-300 hover:bg-[#6f6a5a]"
-    >
-      {children}
-    </Link>
-  );
-}
-
-function GalleryStrip() {
-  const stripRef = useRef(null);
-
-  useEffect(() => {
-    const el = stripRef.current;
-    if (!el) return;
-    const slides = el.querySelectorAll("[data-slide]");
-    const target = slides[2] ?? slides[0];
-    if (target) {
-      el.scrollLeft =
-        target.offsetLeft - (el.clientWidth - target.offsetWidth) / 2;
-    }
-  }, []);
-
-  const scroll = (direction) => {
-    const el = stripRef.current;
-    if (!el) return;
-    el.scrollBy({
-      left: direction * el.clientWidth * 0.62,
-      behavior: "smooth",
-    });
-  };
-
-  return (
-    <div className="relative">
-      <div
-        ref={stripRef}
-        aria-label="Photographs of Ubuntu Residence"
-        className="flex snap-x snap-mandatory overflow-x-auto scroll-smooth [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-      >
-        {stripImages.map((photo) => (
-          <div
-            key={photo.src}
-            data-slide
-            className={`shrink-0 snap-center ${photo.width}`}
-          >
-            <img
-              src={photo.src}
-              alt={photo.alt}
-              loading="lazy"
-              className="h-[400px] w-full object-cover sm:h-[520px] lg:h-[635px]"
-            />
-          </div>
-        ))}
-      </div>
-
-      <div className="absolute bottom-4 right-4 flex gap-2 sm:bottom-5 sm:right-5">
-        <button
-          type="button"
-          aria-label="Previous photographs"
-          onClick={() => scroll(-1)}
-          className="grid h-10 w-10 place-items-center rounded-full border border-pine/20 bg-white/80 text-pine backdrop-blur transition hover:bg-pine hover:text-cream"
-        >
-          <ArrowLeft size={16} />
-        </button>
-        <button
-          type="button"
-          aria-label="Next photographs"
-          onClick={() => scroll(1)}
-          className="grid h-10 w-10 place-items-center rounded-full border border-pine/20 bg-white/80 text-pine backdrop-blur transition hover:bg-pine hover:text-cream"
-        >
-          <ArrowRight size={16} />
-        </button>
-      </div>
-    </div>
-  );
-}
 
 export default function About() {
-  useDocumentTitle("The Residence");
+  useDocumentTitle("Overview | Ubuntu Residence");
 
   return (
-    <div style={{ backgroundColor: CREAM }}>
-      {/* Full-bleed hero with the reference's lower-left editorial stack */}
-      <section className="relative isolate flex min-h-[520px] items-end overflow-hidden bg-[#3a352b] sm:min-h-[600px] lg:min-h-[660px]">
+    <div className="bg-white text-pine">
+      <section className="relative isolate flex min-h-[480px] items-end overflow-hidden bg-forest text-white sm:min-h-[560px]">
         <img
-          src={heroImage}
-          alt="The residence framed by palms at dusk"
+          src={photos[0]}
+          alt="Ubuntu Residence in Musanze, Rwanda"
           fetchPriority="high"
           className="absolute inset-0 h-full w-full object-cover"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-black/20 to-black/10" />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-black/10" />
+        <div className="container-page relative z-10 pb-10 pt-28 sm:pb-14">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-white/80">
+            Chalet · Musanze, Rwanda
+          </p>
+          <h1 className="mt-3 font-display text-[clamp(2.8rem,6vw,5rem)] leading-tight">
+            Ubuntu Residence
+          </h1>
+          <div className="mt-6 flex flex-wrap gap-3">
+            <Link to="/stays" className="btn btn-primary">
+              Check availability <ArrowRight size={15} />
+            </Link>
+            <Link
+              to="/gallery"
+              className="btn border border-white/75 text-white transition hover:bg-white hover:text-forest"
+            >
+              View pictures
+            </Link>
+          </div>
+        </div>
+      </section>
 
-        <div className="container-page relative z-10 pb-12 text-cream sm:pb-16">
+      <section className="container-page py-12 sm:py-16">
+        <div className="grid gap-8 lg:grid-cols-[1.4fr_0.6fr] lg:gap-16">
           <Reveal>
-            <h1 className="font-display text-[38px] leading-none uppercase sm:text-[48px] lg:text-[54px]">
-              The Residence
-            </h1>
-            <div className="mt-7 flex flex-wrap gap-3 sm:gap-4">
-              <Link
-                to="/stays"
-                className="inline-flex h-[56px] items-center justify-center rounded-[10px] border border-white/85 px-7 text-[12px] font-medium uppercase tracking-[0.08em] text-cream transition hover:bg-cream hover:text-[#2f2f24] sm:h-[64px] sm:px-9"
-              >
-                Book direct
-              </Link>
-              <Link
-                to="/experience"
-                className="inline-flex h-[56px] items-center justify-center rounded-[10px] border border-white/85 px-7 text-[12px] font-medium uppercase tracking-[0.08em] text-cream transition hover:bg-cream hover:text-[#2f2f24] sm:h-[64px] sm:px-9"
-              >
-                Explore Musanze
-              </Link>
+            <div className="flex flex-wrap gap-x-7 gap-y-3 border-b border-line pb-6 text-sm text-pine/75">
+              <span>8 Guests</span>
+              <span>4 Bedrooms</span>
+              <span>4 Beds</span>
+              <span>7 Bathrooms</span>
+            </div>
+            <div className="mt-7 max-w-[760px] space-y-4 text-[15px] leading-7 text-pine/80">
+              <p>
+                Nestled in Musanze, Rwanda, Ubuntu Residence is a spacious 4BR
+                sanctuary. Ideal for leisure, work, or long-term guests, it
+                features two sunlit courtyards, a relaxing jacuzzi, cozy
+                fireplace, fully equipped kitchen, and reliable Wi-Fi.
+              </p>
+              <p>
+                Perfect for families, friends &amp; professionals seeking
+                serenity, modern comfort, &amp; cultural warmth near Volcanoes.
+              </p>
+              <p>
+                Experience holistic living, personalized service, and the
+                authentic spirit of “Ubuntu”— a stay where cultural warmth
+                meets contemporary ease.
+              </p>
+            </div>
+          </Reveal>
+
+          <Reveal delay={90}>
+            <div className="border border-line p-6">
+              <p className="text-xs font-bold uppercase tracking-[0.14em] text-brand">
+                Highlights
+              </p>
+              <ul className="mt-5 space-y-4">
+                {[
+                  [MapPin, "Parking"],
+                  [ShieldCheck, "Pets welcome"],
+                  [Wifi, "Wireless Broadband Internet"],
+                ].map(([Icon, label]) => (
+                  <li key={label} className="flex items-center gap-3 text-sm">
+                    <Icon size={17} className="text-brand" />
+                    {label}
+                  </li>
+                ))}
+              </ul>
             </div>
           </Reveal>
         </div>
       </section>
 
-      {/* Filmstrip gallery */}
-      <section className="bg-white py-10 sm:py-12 lg:py-[58px]">
-        <GalleryStrip />
-      </section>
-
-      {/* Dark "The Full Experience" section */}
-      <section style={{ backgroundColor: DARK }} className="text-cream">
-        <div className="container-page py-16 lg:py-24">
-          <div className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_323px] lg:items-start lg:gap-16">
-            <Reveal className="order-2 lg:order-none">
-              <h2
-                className="font-display uppercase leading-[0.95] tracking-[-0.01em]"
-                style={{ color: OLIVE }}
-              >
-                <span className="block text-[46px] sm:text-[62px] lg:text-[77px]">
-                  The full
-                </span>
-                <span className="block text-[34px] sm:text-[46px] lg:text-[58px]">
-                  Experience
-                </span>
-              </h2>
-
-              <div className="mt-12 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:mt-24 lg:gap-y-14">
-                {features.map(({ icon: Icon, text }) => (
-                  <div key={text} className="flex items-start gap-5">
-                    <span className="grid h-[72px] w-[72px] shrink-0 place-items-center text-cream sm:h-[88px] sm:w-[88px] lg:h-[100px] lg:w-[100px]">
-                      <Icon size={46} strokeWidth={0.9} />
-                    </span>
-                    <p className="max-w-[267px] text-[11px] uppercase leading-[1.8] tracking-[0.05em] text-cream/85">
-                      {text}
-                    </p>
-                  </div>
-                ))}
-              </div>
-            </Reveal>
-
-            <Reveal
-              delay={120}
-              className="order-1 mx-auto w-full max-w-[323px] lg:order-none lg:mx-0"
-            >
-              <div className="aspect-[323/574] overflow-hidden bg-[#4a493a]">
-                <img
-                  src={image("1600566753086-00f18fb6b3ea", 900)}
-                  alt="A quiet corner inside the residence"
-                  loading="lazy"
-                  className="h-full w-full object-cover"
-                />
-              </div>
-              <p className="mt-4 text-[10px] uppercase tracking-[0.2em] text-cream/50">
-                Musanze · Rwanda
-              </p>
-            </Reveal>
-          </div>
-        </div>
-      </section>
-
-      {/* Photo grid */}
-      <section
-        id="gallery"
-        className="scroll-mt-[104px] bg-white py-10 sm:py-12 lg:py-[58px]"
-      >
+      <section className="bg-sand py-12 sm:py-16">
         <div className="container-page">
-          <div className="grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-3">
-            {gridImages.map((photo, index) => (
-              <Reveal
-                key={photo.src}
-                delay={(index % 3) * 70}
-                className={index === 8 ? "hidden lg:block" : ""}
+          <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-brand">
+                Ubuntu Residence
+              </p>
+              <h2 className="mt-2 font-display text-3xl text-forest sm:text-4xl">
+                Pictures
+              </h2>
+            </div>
+            <Link
+              to="/gallery"
+              className="inline-flex items-center gap-2 text-sm font-semibold text-brand hover:text-clay-dark"
+            >
+              Explore all pictures <ArrowRight size={15} />
+            </Link>
+          </div>
+          <div className="grid grid-cols-2 gap-3 md:grid-cols-3">
+            {photos.slice(0, 3).map((photo, index) => (
+              <Link
+                key={photo}
+                to="/gallery"
+                className={`group overflow-hidden bg-white ${
+                  index === 0 ? "col-span-2 md:col-span-1" : ""
+                }`}
               >
-                <div className="aspect-[4/3] overflow-hidden bg-[#ece7dd]">
-                  <img
-                    src={photo.src}
-                    alt={photo.alt}
-                    loading="lazy"
-                    className="h-full w-full object-cover transition duration-700 hover:scale-[1.03]"
-                  />
-                </div>
+                <img
+                  src={photo}
+                  alt={
+                    index === 0
+                      ? "Living room at Ubuntu Residence"
+                      : "Ubuntu Residence, Musanze"
+                  }
+                  loading="lazy"
+                  className="aspect-[4/3] w-full object-cover transition duration-500 group-hover:scale-[1.03]"
+                />
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="container-page py-12 sm:py-16">
+        <Reveal className="border-b border-line pb-8">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-brand">
+            Sleeping Arrangements
+          </p>
+          <h2 className="mt-2 font-display text-3xl text-forest">
+            4 King-size beds
+          </h2>
+          <p className="mt-3 flex items-center gap-2 text-sm text-pine/65">
+            <BedDouble size={17} className="text-brand" />
+            Four bedrooms · Four beds
+          </p>
+        </Reveal>
+      </section>
+
+      <section className="bg-sand py-12 sm:py-16">
+        <div className="container-page">
+          <Reveal>
+            <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-brand">
+              The residence
+            </p>
+            <h2 className="mt-2 font-display text-3xl text-forest sm:text-4xl">
+              Amenities
+            </h2>
+          </Reveal>
+          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {amenityGroups.map(({ title, items }, index) => (
+              <Reveal key={title} delay={(index % 3) * 55}>
+                <article className="h-full border border-line bg-white p-5 sm:p-6">
+                  <h3 className="font-display text-lg text-forest">{title}</h3>
+                  <ul className="mt-4 space-y-2 text-sm leading-6 text-pine/70">
+                    {items.map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ul>
+                </article>
               </Reveal>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Staggered "Our Other Stays" section */}
-      <section style={{ backgroundColor: DARK }} className="text-cream">
-        <div className="container-page py-14 lg:py-16">
-          {/* Phone and tablet */}
-          <div className="lg:hidden">
-            <Reveal>
-              <h2 className="font-display uppercase leading-[0.95]">
-                <span className="block text-[34px]">Our other</span>
-                <span className="block text-[64px]">Stays</span>
-              </h2>
-            </Reveal>
-            {otherStays.map((stay, index) => (
-              <Reveal key={stay.slug} delay={index * 90} className="mt-12">
-                <div className="aspect-[601/305] overflow-hidden bg-[#4a493a]">
-                  <img
-                    src={stay.image}
-                    alt={stay.name}
-                    loading="lazy"
-                    className="h-full w-full object-cover"
-                  />
-                </div>
-                <div className="mt-6">
-                  <OliveButton to={`/stays/${stay.slug}`}>{stay.name}</OliveButton>
-                </div>
-                <p className="mt-5 max-w-[601px] text-[11px] uppercase leading-[1.8] tracking-[0.05em] text-cream/80">
-                  {stay.description}
-                </p>
-              </Reveal>
+      <section className="container-page grid gap-10 py-12 sm:py-16 lg:grid-cols-2">
+        <div>
+          <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-brand">
+            House Rules
+          </p>
+          <h2 className="mt-2 font-display text-3xl text-forest">
+            Before you arrive
+          </h2>
+          <ul className="mt-5 divide-y divide-line border-y border-line">
+            {houseRules.map((rule) => (
+              <li key={rule} className="py-3 text-sm text-pine/75">
+                {rule}
+              </li>
             ))}
-          </div>
+          </ul>
+        </div>
 
-          {/* Desktop staggered composition */}
-          <div className="hidden lg:grid lg:grid-cols-2 lg:gap-x-8">
-            <div className="flex flex-col">
-              <p className="max-w-[601px] pt-8 text-[11px] uppercase leading-[1.8] tracking-[0.05em] text-cream/80">
-                {otherStays[0].description}
-              </p>
-              <div className="mt-16 aspect-[601/305] overflow-hidden bg-[#4a493a]">
-                <img
-                  src={otherStays[0].image}
-                  alt={otherStays[0].name}
-                  loading="lazy"
-                  className="h-full w-full object-cover"
-                />
-              </div>
-              <div className="mt-9 flex justify-center">
-                <OliveButton to={`/stays/${otherStays[0].slug}`}>
-                  {otherStays[0].name}
-                </OliveButton>
-              </div>
+        <div>
+          <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-brand">
+            Policy and notes
+          </p>
+          <h2 className="mt-2 font-display text-3xl text-forest">Your stay</h2>
+          <div className="mt-5 space-y-5 border-y border-line py-5 text-sm leading-6 text-pine/75">
+            <div>
+              <h3 className="font-semibold text-forest">Check-in</h3>
+              <p>03:00 PM</p>
             </div>
-
-            <div className="flex flex-col">
-              <h2 className="self-end text-right font-display uppercase leading-[0.9]">
-                <span className="block text-[44px]">Our other</span>
-                <span className="block text-[84px]">Stays</span>
-              </h2>
-              <div className="mt-12 flex justify-center">
-                <OliveButton to={`/stays/${otherStays[1].slug}`}>
-                  {otherStays[1].name}
-                </OliveButton>
-              </div>
-              <div className="mt-8 aspect-[601/305] overflow-hidden bg-[#4a493a]">
-                <img
-                  src={otherStays[1].image}
-                  alt={otherStays[1].name}
-                  loading="lazy"
-                  className="h-full w-full object-cover"
-                />
-              </div>
-              <p className="mt-8 max-w-[601px] text-[11px] uppercase leading-[1.8] tracking-[0.05em] text-cream/80">
-                {otherStays[1].description}
-              </p>
+            <div>
+              <h3 className="font-semibold text-forest">Check-out</h3>
+              <p>11:00 AM</p>
             </div>
-          </div>
-
-          <div className="mt-14 flex justify-center border-t border-cream/15 pt-10">
-            <Link
-              to="/stays"
-              className="inline-flex items-center gap-2 border-b border-cream/40 pb-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-cream transition hover:border-cream"
-            >
-              See all stays <ArrowUpRight size={14} />
-            </Link>
+            <div>
+              <h3 className="font-semibold text-forest">Payment schedule</h3>
+              <p>50% of the total amount is due at time of reservation.</p>
+              <p>The remaining amount is to be paid 1 day(s) before arrival.</p>
+            </div>
+            <div>
+              <h3 className="font-semibold text-forest">Cancellation Policy</h3>
+              <p>All paid prepayments are non-refundable.</p>
+            </div>
+            <div>
+              <h3 className="font-semibold text-forest">Security deposit</h3>
+              <p>No security deposit is due.</p>
+            </div>
           </div>
         </div>
       </section>

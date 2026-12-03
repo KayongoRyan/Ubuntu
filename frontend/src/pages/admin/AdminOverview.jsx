@@ -73,7 +73,7 @@ export default function AdminOverview() {
       <PageHeader
         eyebrow="Overview"
         title="Good morning, Amani"
-        description="Here’s what’s happening across Ubuntu Stays today."
+        description="Here’s what’s happening at Ubuntu Residence today."
       />
 
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">

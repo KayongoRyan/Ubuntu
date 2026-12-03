@@ -3,7 +3,7 @@ const mapSrc =
 
 export default function MusanzeMap({ className = "h-64" }) {
   return (
-    <div className={`relative overflow-hidden bg-[#eee8d9] ${className}`}>
+    <div className={`relative overflow-hidden bg-[#f6f3f1] ${className}`}>
       <iframe
         title="Map showing Musanze, Rwanda"
         src={mapSrc}

@@ -50,13 +50,14 @@ src/
 
 | Route | Description |
 | --- | --- |
-| `/` | Landing page with the residence, guest stories, amenities, and destinations |
-| `/stays` | Browse and filter available stays |
+| `/` | Ubuntu Residence welcome page, features, photos, and booking search |
+| `/location` | Explore Musanze, nearby destinations, and arrival information |
+| `/stays` | Check availability and view the Musanze chalet |
 | `/stays/:slug` | Stay details, gallery, amenities, map, and booking panel |
 | `/experience` | Explore the guest experience |
 | `/gallery` | Photo gallery with category filters and a full-screen viewer |
 | `/wishlist` | Saved stays, persisted in `localStorage` |
-| `/about` | Brand story and values |
+| `/about` | Residence overview, amenities, and house rules |
 | `/contact` | Contact form, contact details, and FAQs |
 | `/admin/login` | Demo staff sign-in |
 | `/admin` | Admin overview |
@@ -71,14 +72,13 @@ src/
 - **Body:** Open Sans
 - **Headings:** Merriweather
 - **Buttons:** Nunito
-- **Supporting type:** Ubuntu and Roboto
-- **Palette:** white `#ffffff`, charcoal `#1a1a1a`, body gray `#333333`, terracotta `#b75e45`, and muted gold `#c5a059`, with light gray surfaces and borders
+- **Palette:** white `#ffffff`, charcoal `#1a1a1a`, body gray `#333333`, terracotta `#b75e45`, and teal `#52898a`, with light gray surfaces and borders
 - Design tokens live in `src/index.css` under `@theme`; both the public site and admin portal use the shared fonts and palette.
 - Public page layouts are responsive across mobile, tablet, and desktop breakpoints.
 
 ## Notes
 
-- Stay and admin records are demo data in `src/data/`; no backend API is connected.
+- The public chalet details and photographs are based on Ubuntu Residence’s official website. Admin records remain demo data in `src/data/`; no backend API is connected.
 - Admin sign-in and admin data are client-side demos persisted in `localStorage`. Replace them with server-side authentication and storage before production use.
 - Contact and booking forms are frontend-only; they do not send emails or create real reservations.
-- Images are loaded from Unsplash and the map uses OpenStreetMap.
+- Official Ubuntu Residence photos and logo are stored in `public/images/ubuntu-residence`; maps use OpenStreetMap.

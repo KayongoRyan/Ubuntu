@@ -4,21 +4,23 @@
   --font-sans: "Open Sans", ui-sans-serif, system-ui, sans-serif;
   --font-display: "Merriweather", Georgia, serif;
   --font-gallery: "Open Sans", ui-sans-serif, system-ui, sans-serif;
-  --font-subtitle: "Ubuntu", ui-sans-serif, system-ui, sans-serif;
-  --font-title: "Roboto", ui-sans-serif, system-ui, sans-serif;
+  --font-subtitle: "Open Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-title: "Merriweather", Georgia, serif;
   --font-button: "Nunito", ui-sans-serif, system-ui, sans-serif;
 
   --color-cream: #ffffff;
-  --color-sand: #f6f6f6;
-  --color-sand-deep: #e0e0e0;
+  --color-sand: #f6f3f1;
+  --color-sand-deep: #e9e3df;
   --color-forest: #1a1a1a;
   --color-pine: #333333;
   --color-clay: #b75e45;
-  --color-clay-dark: #924b37;
-  --color-clay-soft: #f0dfd8;
+  --color-clay-dark: #984b37;
+  --color-clay-soft: #f1dfda;
   --color-brand: #b75e45;
-  --color-gold: #c5a059;
-  --color-line: #e0e0e0;
+  --color-gold: #52898a;
+  --color-sage: #52898a;
+  --color-teal: #52898a;
+  --color-line: #e5e1df;
 }
 
 @layer base {
@@ -72,11 +74,11 @@
   }
 
   .btn-primary {
-    @apply bg-brand text-white hover:bg-clay-dark;
+    @apply bg-brand text-forest hover:bg-brand/90;
   }
 
   .btn-clay {
-    @apply bg-clay text-cream hover:bg-clay-dark;
+    @apply bg-clay text-forest hover:bg-clay/90;
   }
 
   .btn-outline {
@@ -102,7 +104,7 @@
     line-height: 1.15;
     font-weight: 400;
     letter-spacing: 0.04em;
-    color: #ffffff;
+    color: currentColor;
     text-decoration: none;
     white-space: nowrap;
   }
@@ -140,7 +142,7 @@
     padding: 10px 20px;
     border-radius: 999px;
     background-color: #b75e45;
-    color: #ffffff;
+    color: #1a1a1a;
     font-family: "Nunito", ui-sans-serif, system-ui, sans-serif;
     font-size: 12px;
     line-height: 1.15;
@@ -151,7 +153,7 @@
   }
 
   .reference-book-btn:hover {
-    background-color: #924b37;
+    background-color: #c16b53;
   }
 
   .haven-menu-link {
@@ -162,7 +164,7 @@
     font-family: "Open Sans", ui-sans-serif, system-ui, sans-serif;
     font-size: 17px;
     line-height: 1.2;
-    color: #252320;
+    color: #333333;
     text-decoration: none;
     transition: opacity 200ms ease;
   }

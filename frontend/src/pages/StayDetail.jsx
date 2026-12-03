@@ -15,8 +15,6 @@ import { Link, useParams } from "react-router-dom";
 import BookingCard from "../components/BookingCard.jsx";
 import LocationMap from "../components/LocationMap.jsx";
 import Reveal from "../components/Reveal.jsx";
-import SectionHeading from "../components/SectionHeading.jsx";
-import StayCard from "../components/StayCard.jsx";
 import { useWishlist } from "../context/WishlistContext.jsx";
 import { stays } from "../data/stays.js";
 import { getAmenityIcon } from "../lib/amenities.js";
@@ -24,10 +22,10 @@ import { pluralize } from "../lib/format.js";
 import { useDocumentTitle } from "../lib/useDocumentTitle.js";
 
 const houseRules = [
-  { label: "Check-in", value: "From 2:00 PM" },
-  { label: "Check-out", value: "Before 11:00 AM" },
-  { label: "Smoking", value: "Not allowed indoors" },
-  { label: "Pets", value: "On request" },
+  { label: "Check-in", value: "03:00 PM" },
+  { label: "Check-out", value: "11:00 AM" },
+  { label: "Smoking", value: "Not allowed" },
+  { label: "Pets", value: "Allowed only after arrangement" },
 ];
 
 export default function StayDetail() {
@@ -74,33 +72,19 @@ export default function StayDetail() {
       <div className="container-page py-28 text-center sm:py-36">
         <p className="eyebrow">404 · Stay not found</p>
         <h1 className="mx-auto mt-4 max-w-2xl text-balance text-5xl leading-tight">
-          This one seems to have checked out.
+          This residence page could not be found.
         </h1>
         <p className="mx-auto mt-4 max-w-md text-forest/55">
-          The stay you're looking for may have moved, or the link is a little
-          old. There are plenty more doors to try.
+          Return to Ubuntu Residence to explore the chalet and its amenities.
         </p>
         <Link to="/stays" className="btn btn-primary mt-8">
-          Browse all stays
+          View availability
         </Link>
       </div>
     );
   }
 
   const saved = isSaved(stay.id);
-  const relatedStays = stays.filter(
-    (item) =>
-      item.id !== stay.id &&
-      (item.region === stay.region || item.type === stay.type),
-  );
-  const relatedIds = new Set(relatedStays.map((item) => item.id));
-  const suggestions = [
-    ...relatedStays,
-    ...stays.filter(
-      (item) => item.id !== stay.id && !relatedIds.has(item.id),
-    ),
-  ].slice(0, 3);
-
   return (
     <>
       <section className="pb-6 pt-7">
@@ -134,7 +118,9 @@ export default function StayDetail() {
                   <span className="font-semibold text-forest">
                     {stay.rating.toFixed(1)}
                   </span>
-                  <span>· {stay.reviews} reviews</span>
+                  {stay.reviews > 0 && (
+                    <span>· {stay.reviews} reviews</span>
+                  )}
                 </span>
                 <span className="hidden h-3.5 w-px bg-forest/15 sm:block" />
                 <span className="flex items-center gap-1">
@@ -274,7 +260,7 @@ export default function StayDetail() {
               </dl>
               <p className="mt-4 flex items-center gap-2 text-xs text-forest/45">
                 <ShieldCheck size={14} className="text-pine" />
-                Free cancellation up to 48 hours before check-in.
+                All paid prepayments are non-refundable.
               </p>
             </div>
 
@@ -288,7 +274,7 @@ export default function StayDetail() {
                 <LocationMap location={stay.location} />
                 <div className="flex flex-wrap items-center justify-between gap-3 px-5 py-4">
                   <p className="text-xs text-forest/45">
-                    Exact address shared after booking.
+                    Musanze, Rwanda
                   </p>
                   <a
                     href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
@@ -311,38 +297,11 @@ export default function StayDetail() {
             className="order-1 scroll-mt-28 lg:order-2 lg:sticky lg:top-28 lg:self-start"
           >
             <BookingCard stay={stay} />
-            <div className="mt-4 flex items-center gap-2.5 rounded-[1.2rem] bg-sand/50 px-4 py-3 text-xs leading-relaxed text-forest/50">
-              <Clock size={15} className="shrink-0 text-pine" />
-              Most guests book 3–6 weeks ahead for this stay.
+            <div className="mt-4 flex items-center gap-2.5 rounded-[1.2rem] bg-sand/50 px-4 py-3 text-xs leading-relaxed text-forest/65">
+            <Clock size={15} className="shrink-0 text-pine" />
+            The entire house is yours to enjoy.
             </div>
           </aside>
-        </div>
-      </section>
-
-      <section className="border-t border-line bg-sand/40 py-20">
-        <div className="container-page">
-          <Reveal>
-            <SectionHeading
-              eyebrow="Keep looking"
-              title="You might also like"
-              action={
-                <Link
-                  to="/stays"
-                  className="inline-flex items-center gap-2 text-sm font-semibold text-forest"
-                >
-                  All stays
-                  <ArrowUpRight size={15} />
-                </Link>
-              }
-            />
-          </Reveal>
-          <div className="mt-10 grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
-            {suggestions.map((suggestion, index) => (
-              <Reveal key={suggestion.id} delay={index * 80}>
-                <StayCard stay={suggestion} />
-              </Reveal>
-            ))}
-          </div>
         </div>
       </section>
 

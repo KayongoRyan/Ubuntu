@@ -2,34 +2,34 @@ import { MapPin } from "lucide-react";
 
 export default function LocationMap({ location, className = "h-64" }) {
   return (
-    <div className={`relative overflow-hidden bg-[#eee8d9] ${className}`}>
+    <div className={`relative overflow-hidden bg-[#f6f3f1] ${className}`}>
       <svg
         className="absolute inset-0 h-full w-full"
         viewBox="0 0 800 320"
         preserveAspectRatio="xMidYMid slice"
         aria-hidden="true"
       >
-        <rect width="800" height="320" fill="#eee8d9" />
+        <rect width="800" height="320" fill="#f6f3f1" />
         <path
           d="M-20 260 C 90 220 170 268 270 238 S 450 188 560 222 S 720 280 840 226 L840 340 L-20 340 Z"
-          fill="#c9d8cf"
+          fill="#dceae6"
         />
         <path
           d="M-20 292 C 100 262 200 302 320 274 S 520 232 640 266 S 760 302 840 274 L840 340 L-20 340 Z"
-          fill="#adc8c1"
+          fill="#b8d5cf"
           opacity="0.85"
         />
-        <g stroke="#ded3bf" fill="none" strokeWidth="14" opacity="0.8">
+        <g stroke="#e5e1df" fill="none" strokeWidth="14" opacity="0.8">
           <path d="M-30 82 C 130 104 200 54 340 82 S 590 132 830 94" />
           <path d="M120 -20 C 150 80 118 160 176 236 S 238 306 260 350" />
         </g>
-        <g stroke="#f8f3e8" fill="none" strokeWidth="3">
+        <g stroke="#ffffff" fill="none" strokeWidth="3">
           <path d="M-30 82 C 130 104 200 54 340 82 S 590 132 830 94" />
           <path d="M120 -20 C 150 80 118 160 176 236 S 238 306 260 350" />
           <path d="M-20 178 C 120 168 260 200 430 174 S 690 138 830 172" />
           <path d="M550 -20 C 520 70 560 140 520 220 S 470 300 490 350" />
         </g>
-        <g stroke="#d7cbb6" fill="none" strokeWidth="1.4" opacity="0.9">
+        <g stroke="#cbd9d5" fill="none" strokeWidth="1.4" opacity="0.9">
           <ellipse cx="620" cy="60" rx="120" ry="46" />
           <ellipse cx="620" cy="60" rx="88" ry="32" />
           <ellipse cx="620" cy="60" rx="56" ry="19" />
@@ -37,7 +37,7 @@ export default function LocationMap({ location, className = "h-64" }) {
           <ellipse cx="120" cy="250" rx="58" ry="20" />
           <ellipse cx="380" cy="130" rx="74" ry="28" />
         </g>
-        <g fill="#e2d8c5">
+        <g fill="#e9e3df">
           <rect x="300" y="140" width="20" height="14" rx="2" />
           <rect x="330" y="154" width="14" height="12" rx="2" />
           <rect x="390" y="90" width="18" height="12" rx="2" />
