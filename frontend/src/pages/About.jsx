@@ -104,7 +104,7 @@ export default function About() {
 
   return (
     <div className="bg-white text-pine">
-      <section className="relative isolate flex min-h-[480px] items-end overflow-hidden bg-forest text-white sm:min-h-[560px]">
+      <section className="relative isolate flex min-h-[calc(100dvh-76px)] items-end overflow-hidden bg-forest text-white">
         <img
           src={photos[0]}
           alt="Ubuntu Residence in Musanze, Rwanda"
