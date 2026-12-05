@@ -265,8 +265,8 @@ export default function Home() {
         <div className="relative z-10 flex w-full max-w-[1180px] flex-col items-center px-5 pb-24 pt-[124px] text-center sm:px-8 lg:pb-28 lg:pt-[164px]">
           <div className="w-full max-w-[1040px]">
             <h1 className="font-display text-[clamp(3.4rem,15vw,11.25rem)] leading-[0.92] tracking-[-0.045em]">
-              <span className="font-sans font-normal">Your</span>{" "}
-              <span>home,</span>
+              <span>Your</span>{" "}
+              <span className="italic">home,</span>
             </h1>
 
             <div className="mt-9 flex w-full items-start justify-center gap-8 sm:mt-12 sm:justify-around sm:gap-12">
