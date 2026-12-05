@@ -159,36 +159,24 @@ const destinationLinks = [
   },
 ];
 
-const homeSlides = [
+const rooms = [
   {
-    eyebrow: "Your stay",
-    title: "A private home in Musanze",
-    description:
-      "A spacious chalet for gathering, resting, and feeling at home.",
-    image: "/images/ubuntu-residence/home-hero.jpg",
-    imageAlt: "Ubuntu Residence in Musanze, Rwanda",
-    link: "/about",
-    linkLabel: "Discover the residence",
+    name: "The Living Hall",
+    guests: "8 guests",
+    image: "/images/ubuntu-residence/photo-01.jpg",
+    imageAlt: "Living room at Ubuntu Residence",
   },
   {
-    eyebrow: "Rest & reconnect",
-    title: "Make time for well-being",
-    description:
-      "Slow down with a soak in the jacuzzi and evenings by the fireplace.",
-    image: "/images/ubuntu-residence/photo-08.jpg",
-    imageAlt: "A welcoming space at Ubuntu Residence",
-    link: "/experience",
-    linkLabel: "Explore the experience",
+    name: "The Courtyard",
+    guests: "8 guests",
+    image: "/images/ubuntu-residence/photo-04.jpg",
+    imageAlt: "Private courtyard at Ubuntu Residence",
   },
   {
-    eyebrow: "Find your way",
-    title: "Musanze is waiting",
-    description:
-      "Set out for Volcanoes National Park, the Twin Lakes, and the beauty of Rwanda.",
-    image: "/images/ubuntu-residence/photo-12.jpg",
-    imageAlt: "Ubuntu Residence and its surroundings in Musanze",
-    link: "/location",
-    linkLabel: "Explore the location",
+    name: "The Fireplace",
+    guests: "8 guests",
+    image: "/images/ubuntu-residence/photo-03.jpg",
+    imageAlt: "Fireplace at Ubuntu Residence",
   },
 ];
 
@@ -204,7 +192,7 @@ export default function Home() {
     }
 
     const timer = window.setInterval(() => {
-      setActiveSlide((current) => (current + 1) % homeSlides.length);
+      setActiveSlide((current) => (current + 1) % rooms.length);
     }, 6500);
 
     return () => window.clearInterval(timer);
@@ -213,7 +201,7 @@ export default function Home() {
   function moveSlide(direction) {
     setActiveSlide(
       (current) =>
-        (current + direction + homeSlides.length) % homeSlides.length,
+        (current + direction + rooms.length) % rooms.length,
     );
   }
 
@@ -442,7 +430,8 @@ export default function Home() {
       </section>
 
       <section
-        aria-label="Explore Ubuntu Residence"
+        className="relative overflow-hidden bg-forest text-white"
+        aria-label="Rooms and suites"
         onMouseEnter={() => setCarouselPaused(true)}
         onMouseLeave={() => setCarouselPaused(false)}
         onFocusCapture={() => setCarouselPaused(true)}
@@ -451,81 +440,99 @@ export default function Home() {
             setCarouselPaused(false);
           }
         }}
-        className="relative isolate flex min-h-[100dvh] items-center justify-center overflow-hidden bg-forest text-center text-white"
       >
-        <img
-          key={homeSlides[activeSlide].image}
-          src={homeSlides[activeSlide].image}
-          alt={homeSlides[activeSlide].imageAlt}
-          loading="lazy"
-          className="absolute inset-0 -z-20 h-full w-full object-cover"
-        />
-        <div className="absolute inset-0 -z-10 bg-gradient-to-b from-forest/45 via-forest/35 to-forest/65" />
-
-        <div
-          aria-live="off"
-          className="container-page flex flex-col items-center py-16"
-        >
-          <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-white/80">
-            {homeSlides[activeSlide].eyebrow}
-          </p>
-          <h2 className="mt-4 max-w-3xl font-display text-[clamp(2.4rem,5.5vw,4.8rem)] leading-[1.05] text-white">
-            {homeSlides[activeSlide].title}
-          </h2>
-          <p className="mt-5 max-w-xl text-sm leading-7 text-white/85 sm:text-base">
-            {homeSlides[activeSlide].description}
-          </p>
-          <div className="mt-8 flex w-full max-w-[440px] flex-col gap-3 sm:flex-row">
-            <Link
-              to="/stays"
-              className="inline-flex min-h-12 flex-1 items-center justify-center gap-2 rounded-full bg-brand px-6 text-xs font-semibold text-forest transition hover:bg-clay-dark hover:text-white"
-            >
-              Book your stay <ArrowRight size={15} />
-            </Link>
-            <Link
-              to={homeSlides[activeSlide].link}
-              className="inline-flex min-h-12 flex-1 items-center justify-center gap-2 rounded-full border border-white/65 px-6 text-xs font-semibold text-white transition hover:bg-white hover:text-forest"
-            >
-              {homeSlides[activeSlide].linkLabel}
-            </Link>
+        <div className="container-page py-16 sm:py-20 lg:py-24">
+          <div className="grid gap-10 lg:grid-cols-2 lg:items-end lg:gap-16">
+            <div className="max-w-[1180px]">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-white/60">
+                Rooms &amp; suites
+              </p>
+              <h2
+                id="rooms-suites-heading"
+                className="mt-6 font-display text-[clamp(3.2rem,10vw,10rem)] font-normal leading-[0.92] tracking-[-0.01em] text-white uppercase"
+              >
+                <span className="block">Rooms &amp;</span>
+                <span className="block pl-10">{" Suites"}</span>
+              </h2>
+            </div>
+            <Reveal className="max-w-[560px]">
+              <p className="text-[15px] leading-8 text-white/70 sm:text-base">
+                The residence is arranged as a sequence of quiet rooms and open
+                skies: the living hall, the sleeping quarters, and the private
+                courtyards that frame the hills. Whether you gather for slow
+                mornings, sleep off the fireplace, or let the courtyard host
+                your evenings, the rooms at Ubuntu Residence are shaped around
+                comfort, privacy, and the landscape.
+              </p>
+            </Reveal>
           </div>
         </div>
 
-        <div className="absolute inset-x-0 bottom-5 flex items-center justify-center gap-4">
-          <button
-            type="button"
-            onClick={() => moveSlide(-1)}
-            aria-label="Previous featured section"
-            className="grid h-10 w-10 place-items-center rounded-full border border-white/55 text-white transition hover:bg-white hover:text-forest"
-          >
-            <ChevronLeft size={18} />
-          </button>
-          <div className="flex items-center gap-2" aria-label="Slide position">
-            {homeSlides.map((slide, index) => (
-              <button
-                key={slide.eyebrow}
-                type="button"
-                onClick={() => setActiveSlide(index)}
-                aria-label={`Show ${slide.eyebrow} slide`}
-                aria-current={index === activeSlide ? "true" : undefined}
-                className={`h-1.5 rounded-full transition-all ${
-                  index === activeSlide
-                    ? "w-8 bg-brand"
-                    : "w-1.5 bg-white/70 hover:bg-white"
-                }`}
-              />
-            ))}
+        <div>
+          <div className="relative overflow-hidden">
+            <div
+              className="flex w-full transition-transform duration-700 ease-out"
+              style={{ transform: `translateX(-${activeSlide * 100}%)` }}
+            >
+              {Array.from({ length: rooms.length * 2 }, (_, index) => {
+                const room = rooms[index % rooms.length];
+                return (
+                  <div
+                    key={`${room.name}-${index}`}
+                    className="relative aspect-[16/9] w-full max-w-[1056px] shrink-0 overflow-hidden rounded-[8px]"
+                  >
+                    <img
+                      src={room.image}
+                      alt={room.imageAlt}
+                      loading="lazy"
+                      className="absolute inset-0 h-full w-full object-cover transition duration-700"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/30 to-black/60" />
+
+                    <div className="absolute inset-x-0 bottom-0 p-6 sm:p-8 lg:p-10">
+                      <h3 className="max-w-[560px] font-display text-[clamp(2.2rem,4.6vw,4.2rem)] font-normal uppercase leading-[0.95] text-white">
+                        {room.name}
+                      </h3>
+                      <p className="mt-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-white/60">
+                        {room.guests}
+                      </p>
+                    </div>
+
+                    <div className="absolute inset-x-0 bottom-0 flex justify-center pb-6 sm:pb-8">
+                      <Link
+                        to="/stays"
+                        className="inline-flex min-h-[44px] items-center justify-center bg-white px-6 text-[11px] font-bold uppercase tracking-[0.16em] text-forest transition hover:bg-white/90"
+                      >
+                        View rooms
+                      </Link>
+                    </div>
+
+                    <div className="absolute bottom-6 right-6 flex items-center gap-3">
+                      <button
+                        type="button"
+                        onClick={() => moveSlide(-1)}
+                        aria-label="Previous room"
+                        className="grid h-10 w-10 place-items-center rounded-full border border-white/55 text-white transition hover:bg-white hover:text-forest"
+                      >
+                        <ChevronLeft size={18} />
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => moveSlide(1)}
+                        aria-label="Next room"
+                        className="grid h-10 w-10 place-items-center rounded-full border border-white/55 text-white transition hover:bg-white hover:text-forest"
+                      >
+                        <ChevronRight size={18} />
+                      </button>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
           </div>
-          <button
-            type="button"
-            onClick={() => moveSlide(1)}
-            aria-label="Next featured section"
-            className="grid h-10 w-10 place-items-center rounded-full border border-white/55 text-white transition hover:bg-white hover:text-forest"
-          >
-            <ChevronRight size={18} />
-          </button>
         </div>
       </section>
+
 
       <section className="overflow-hidden bg-cream py-20 sm:py-24 lg:py-[120px]" aria-labelledby="welcome-ubuntu">
         <div className="container-page">
