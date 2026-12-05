@@ -1,4 +1,4 @@
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   ArrowRight,
   BedDouble,
@@ -35,6 +35,14 @@ const photos = [
     src: "/images/ubuntu-residence/photo-05.jpg",
     alt: "Ubuntu Residence in Musanze, Rwanda",
   },
+];
+
+const barrioPhotoOffsets = [
+  "lg:mt-8",
+  "lg:mt-0",
+  "lg:mt-6",
+  "lg:mt-14",
+  "lg:mt-2",
 ];
 
 const testimonials = [
@@ -122,9 +130,92 @@ const features = [
   },
 ];
 
+const destinationLinks = [
+  {
+    title: "Your Private Retreat",
+    image: "/images/ubuntu-residence/home-hero.jpg",
+    to: "/stays",
+    large: true,
+  },
+  {
+    title: "Gorilla Trekking",
+    image: "/images/ubuntu-residence/photo-04.jpg",
+    to: "/experience",
+  },
+  {
+    title: "Volcanoes National Park",
+    image: "/images/ubuntu-residence/photo-07.jpg",
+    to: "/experience",
+  },
+  {
+    title: "The Twin Lakes",
+    image: "/images/ubuntu-residence/photo-12.jpg",
+    to: "/location",
+  },
+  {
+    title: "Musanze, Rwanda",
+    image: "/images/ubuntu-residence/photo-08.jpg",
+    to: "/location",
+  },
+];
+
+const homeSlides = [
+  {
+    eyebrow: "Your stay",
+    title: "A private home in Musanze",
+    description:
+      "A spacious chalet for gathering, resting, and feeling at home.",
+    image: "/images/ubuntu-residence/home-hero.jpg",
+    imageAlt: "Ubuntu Residence in Musanze, Rwanda",
+    link: "/about",
+    linkLabel: "Discover the residence",
+  },
+  {
+    eyebrow: "Rest & reconnect",
+    title: "Make time for well-being",
+    description:
+      "Slow down with a soak in the jacuzzi and evenings by the fireplace.",
+    image: "/images/ubuntu-residence/photo-08.jpg",
+    imageAlt: "A welcoming space at Ubuntu Residence",
+    link: "/experience",
+    linkLabel: "Explore the experience",
+  },
+  {
+    eyebrow: "Find your way",
+    title: "Musanze is waiting",
+    description:
+      "Set out for Volcanoes National Park, the Twin Lakes, and the beauty of Rwanda.",
+    image: "/images/ubuntu-residence/photo-12.jpg",
+    imageAlt: "Ubuntu Residence and its surroundings in Musanze",
+    link: "/location",
+    linkLabel: "Explore the location",
+  },
+];
+
 export default function Home() {
   const testimonialTrackRef = useRef(null);
+  const [activeSlide, setActiveSlide] = useState(0);
+  const [carouselPaused, setCarouselPaused] = useState(false);
   useDocumentTitle("Luxury 4BR Chalet in Musanze | Ubuntu Residence");
+
+  useEffect(() => {
+    if (carouselPaused || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      return undefined;
+    }
+
+    const timer = window.setInterval(() => {
+      setActiveSlide((current) => (current + 1) % homeSlides.length);
+    }, 6500);
+
+    return () => window.clearInterval(timer);
+  }, [carouselPaused]);
+
+  function moveSlide(direction) {
+    setActiveSlide(
+      (current) =>
+        (current + direction + homeSlides.length) % homeSlides.length,
+    );
+  }
 
   function moveTestimonial(direction) {
     const track = testimonialTrackRef.current;
@@ -157,50 +248,128 @@ export default function Home() {
 
   return (
     <div className="bg-cream text-pine">
-      <section className="relative isolate min-h-[720px] overflow-visible bg-forest text-white lg:min-h-[780px]">
-        <div className="absolute inset-0 overflow-hidden">
+      <section
+        className="relative isolate flex min-h-[100svh] flex-col items-center justify-center overflow-hidden bg-[#2f4f3e] text-[#eee5d7]"
+        aria-label="Welcome to Ubuntu Residence"
+      >
+        <div className="absolute inset-0 -z-20">
           <img
             src="/images/ubuntu-residence/home-hero.jpg"
-            alt="Ubuntu Residence in Musanze, Rwanda"
+            alt=""
             fetchPriority="high"
             className="hero-image h-full w-full object-cover"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-black/60 via-black/25 to-black/5" />
-          <div className="absolute inset-0 bg-gradient-to-b from-black/20 via-transparent to-black/35" />
         </div>
+        <div className="absolute inset-0 -z-10 bg-black/40" />
 
-        <div className="container-page relative z-10 flex min-h-[720px] items-center pb-32 pt-32 lg:min-h-[780px]">
-          <Reveal className="max-w-[740px]">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-white/85">
-              Musanze, Rwanda
-            </p>
-            <h1 className="mt-5 font-display text-[clamp(2.8rem,6.8vw,5.6rem)] leading-[1.08] text-white">
-              Ikaze - Welcome
+        <div className="relative z-10 flex w-full max-w-[1180px] flex-col items-center px-5 pb-24 pt-[124px] text-center sm:px-8 lg:pb-28 lg:pt-[164px]">
+          <div className="w-full max-w-[1040px]">
+            <h1 className="font-display text-[clamp(3.4rem,15vw,11.25rem)] leading-[0.92] tracking-[-0.045em]">
+              <span className="font-sans font-normal">Your</span>{" "}
+              <span>home,</span>
             </h1>
-            <p className="mt-6 max-w-[650px] text-sm leading-7 text-white/90 sm:text-base">
-              Experience the majesty of Musanze with an exclusive stay at
-              Ubuntu Residence. Unlike a hotel, you enjoy the entire house to
-              yourself, offering total privacy and uninterrupted views of the
-              volcanoes. Whether you&apos;re here for the gorillas or a quiet
-              retreat, our doors are open.
-            </p>
-            <Link
-              to="/stays"
-              className="mt-8 inline-flex min-h-12 items-center gap-3 bg-brand px-6 text-sm font-semibold text-forest transition hover:bg-clay-dark"
-            >
-              Book your stay <ArrowRight size={16} />
-            </Link>
-          </Reveal>
-        </div>
 
-        <div className="absolute inset-x-0 bottom-0 z-20 translate-y-1/2 px-5 sm:px-8 lg:px-[58px]">
+            <div className="mt-9 flex w-full items-start justify-center gap-8 sm:mt-12 sm:justify-around sm:gap-12">
+              <p className="font-display text-[clamp(1.9rem,4.6vw,4rem)] italic leading-none text-[#eee5d7]/85">
+                Ikaze.
+              </p>
+              <ul className="flex flex-col gap-1 text-left">
+                {[
+                  { label: "In the hills.", to: "/location" },
+                  { label: "By the fire.", to: "/experience" },
+                  { label: "In every room.", to: "/about" },
+                  { label: "With us.", to: "/stays" },
+                ].map((link) => (
+                  <li key={link.label}>
+                    <Link
+                      to={link.to}
+                      className="group inline-block text-[clamp(1.05rem,2.2vw,1.55rem)] leading-tight text-[#eee5d7] transition hover:text-white"
+                    >
+                      <span className="border-b border-transparent pb-0.5 transition-colors duration-300 group-hover:border-current">
+                        {link.label}
+                      </span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section
+        aria-label="Check availability"
+        className="border-b border-line bg-cream py-8 sm:py-10"
+      >
+        <div className="container-page">
           <div className="mx-auto max-w-[1100px]">
             <SearchBar />
           </div>
         </div>
       </section>
 
-      <section className="container-page pb-16 pt-36 sm:pb-20 sm:pt-40 lg:pb-24">
+      <section className="bg-[#f5f2ef] py-16 sm:py-20 lg:py-24" aria-label="Explore Ubuntu">
+        <div className="mx-auto max-w-[1600px] px-5 sm:px-8">
+          <div className="grid gap-5">
+            <Link
+              to={destinationLinks[0].to}
+              className="group relative flex min-h-[320px] items-center justify-center overflow-hidden sm:min-h-[420px] lg:min-h-[620px]"
+            >
+              <img
+                src={destinationLinks[0].image}
+                alt=""
+                className="absolute inset-0 h-full w-full object-cover brightness-[0.62] transition duration-700 group-hover:scale-[1.02]"
+                loading="lazy"
+              />
+              <p className="relative z-10 px-6 py-10 text-center font-display text-[clamp(2.2rem,5vw,4.6rem)] italic leading-[1.05] text-white sm:py-14">
+                {destinationLinks[0].title}
+              </p>
+            </Link>
+
+            <div className="grid gap-5 md:grid-cols-2">
+              {destinationLinks.slice(1, 3).map((item) => (
+                <Link
+                  key={item.title}
+                  to={item.to}
+                  className="group relative flex min-h-[280px] items-center justify-center overflow-hidden sm:min-h-[380px] lg:min-h-[560px]"
+                >
+                  <img
+                    src={item.image}
+                    alt=""
+                    className="absolute inset-0 h-full w-full object-cover brightness-[0.62] transition duration-700 group-hover:scale-[1.02]"
+                    loading="lazy"
+                  />
+                  <p className="relative z-10 px-6 py-10 text-center font-display text-[clamp(2rem,4.2vw,4rem)] italic leading-[1.08] text-white sm:py-12">
+                    {item.title}
+                  </p>
+                </Link>
+              ))}
+            </div>
+
+            <div className="grid gap-5 md:grid-cols-2">
+              {destinationLinks.slice(3).map((item) => (
+                <Link
+                  key={item.title}
+                  to={item.to}
+                  className="group relative flex min-h-[280px] items-center justify-center overflow-hidden sm:min-h-[380px] lg:min-h-[560px]"
+                >
+                  <img
+                    src={item.image}
+                    alt=""
+                    className="absolute inset-0 h-full w-full object-cover brightness-[0.62] transition duration-700 group-hover:scale-[1.02]"
+                    loading="lazy"
+                  />
+                  <p className="relative z-10 px-6 py-10 text-center font-display text-[clamp(2rem,4.2vw,4rem)] italic leading-[1.08] text-white sm:py-12">
+                    {item.title}
+                  </p>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="container-page py-16 sm:py-20 lg:py-24">
         <Reveal className="mx-auto max-w-[880px] text-center">
           <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-brand">
             Welcome to Ubuntu Residence
@@ -272,40 +441,139 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="container-page py-16 sm:py-20 lg:py-24">
-        <div className="mb-8 flex flex-wrap items-end justify-between gap-5">
-          <div>
-            <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-brand">
-              A closer look
-            </p>
-            <h2 className="mt-3 font-display text-3xl text-forest sm:text-4xl">
-              Pictures of Ubuntu Residence
-            </h2>
-          </div>
-          <Link
-            to="/gallery"
-            className="inline-flex items-center gap-2 text-sm font-semibold text-brand transition hover:text-clay-dark"
-          >
-            View all pictures <ArrowRight size={15} />
-          </Link>
-        </div>
-        <div className="grid auto-rows-[135px] grid-cols-2 gap-3 sm:auto-rows-[190px] lg:auto-rows-[220px]">
-          {photos.map((photo, index) => (
+      <section
+        aria-label="Explore Ubuntu Residence"
+        onMouseEnter={() => setCarouselPaused(true)}
+        onMouseLeave={() => setCarouselPaused(false)}
+        onFocusCapture={() => setCarouselPaused(true)}
+        onBlurCapture={(event) => {
+          if (!event.currentTarget.contains(event.relatedTarget)) {
+            setCarouselPaused(false);
+          }
+        }}
+        className="relative isolate flex min-h-[100dvh] items-center justify-center overflow-hidden bg-forest text-center text-white"
+      >
+        <img
+          key={homeSlides[activeSlide].image}
+          src={homeSlides[activeSlide].image}
+          alt={homeSlides[activeSlide].imageAlt}
+          loading="lazy"
+          className="absolute inset-0 -z-20 h-full w-full object-cover"
+        />
+        <div className="absolute inset-0 -z-10 bg-gradient-to-b from-forest/45 via-forest/35 to-forest/65" />
+
+        <div
+          aria-live="off"
+          className="container-page flex flex-col items-center py-16"
+        >
+          <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-white/80">
+            {homeSlides[activeSlide].eyebrow}
+          </p>
+          <h2 className="mt-4 max-w-3xl font-display text-[clamp(2.4rem,5.5vw,4.8rem)] leading-[1.05] text-white">
+            {homeSlides[activeSlide].title}
+          </h2>
+          <p className="mt-5 max-w-xl text-sm leading-7 text-white/85 sm:text-base">
+            {homeSlides[activeSlide].description}
+          </p>
+          <div className="mt-8 flex w-full max-w-[440px] flex-col gap-3 sm:flex-row">
             <Link
-              key={photo.src}
-              to="/gallery"
-              className={`group overflow-hidden bg-sand ${
-                index === 0 ? "col-span-2 row-span-2" : ""
-              }`}
+              to="/stays"
+              className="inline-flex min-h-12 flex-1 items-center justify-center gap-2 rounded-full bg-brand px-6 text-xs font-semibold text-forest transition hover:bg-clay-dark hover:text-white"
             >
-              <img
-                src={photo.src}
-                alt={photo.alt}
-                loading="lazy"
-                className="h-full w-full object-cover transition duration-700 group-hover:scale-[1.03]"
-              />
+              Book your stay <ArrowRight size={15} />
             </Link>
-          ))}
+            <Link
+              to={homeSlides[activeSlide].link}
+              className="inline-flex min-h-12 flex-1 items-center justify-center gap-2 rounded-full border border-white/65 px-6 text-xs font-semibold text-white transition hover:bg-white hover:text-forest"
+            >
+              {homeSlides[activeSlide].linkLabel}
+            </Link>
+          </div>
+        </div>
+
+        <div className="absolute inset-x-0 bottom-5 flex items-center justify-center gap-4">
+          <button
+            type="button"
+            onClick={() => moveSlide(-1)}
+            aria-label="Previous featured section"
+            className="grid h-10 w-10 place-items-center rounded-full border border-white/55 text-white transition hover:bg-white hover:text-forest"
+          >
+            <ChevronLeft size={18} />
+          </button>
+          <div className="flex items-center gap-2" aria-label="Slide position">
+            {homeSlides.map((slide, index) => (
+              <button
+                key={slide.eyebrow}
+                type="button"
+                onClick={() => setActiveSlide(index)}
+                aria-label={`Show ${slide.eyebrow} slide`}
+                aria-current={index === activeSlide ? "true" : undefined}
+                className={`h-1.5 rounded-full transition-all ${
+                  index === activeSlide
+                    ? "w-8 bg-brand"
+                    : "w-1.5 bg-white/70 hover:bg-white"
+                }`}
+              />
+            ))}
+          </div>
+          <button
+            type="button"
+            onClick={() => moveSlide(1)}
+            aria-label="Next featured section"
+            className="grid h-10 w-10 place-items-center rounded-full border border-white/55 text-white transition hover:bg-white hover:text-forest"
+          >
+            <ChevronRight size={18} />
+          </button>
+        </div>
+      </section>
+
+      <section className="overflow-hidden bg-cream py-20 sm:py-24 lg:py-[120px]" aria-labelledby="welcome-ubuntu">
+        <div className="container-page">
+          <h2
+            id="welcome-ubuntu"
+            className="mx-auto max-w-[940px] text-center font-display text-[clamp(3.4rem,10.5vw,9.75rem)] italic leading-[0.88] text-forest"
+          >
+            Welcome to{" "}
+            <span className="block text-brand">Ubuntu</span>
+          </h2>
+
+          <div className="no-scrollbar -mx-5 mt-8 overflow-x-auto pb-4 sm:-mx-8 lg:-mt-12 lg:-mx-10">
+            <div className="flex min-w-max items-start gap-4 px-5 sm:gap-6 sm:px-8 lg:gap-8 lg:px-10">
+              {photos.map((photo, index) => (
+                <div
+                  key={photo.src}
+                  className={`w-[72vw] shrink-0 sm:w-[44vw] lg:w-[300px] ${barrioPhotoOffsets[index]}`}
+                >
+                  <div className="aspect-square overflow-hidden bg-sand">
+                    <img
+                      src={photo.src}
+                      alt={photo.alt}
+                      loading="lazy"
+                      className="h-full w-full object-cover transition duration-700 hover:scale-[1.03]"
+                    />
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div className="mx-auto mt-12 max-w-[820px] text-center lg:mt-16">
+            <h3 className="font-sans text-[clamp(1.65rem,3.5vw,3rem)] font-semibold uppercase leading-[1.05] tracking-[0.01em] text-forest">
+              A private home in Musanze. Musanze in every direction.
+            </h3>
+            <p className="mx-auto mt-6 max-w-[620px] text-[15px] leading-8 text-pine/70 sm:text-base">
+              A stay here only makes sense if you feel part of the place. Ubuntu
+              Residence is built around our commitment to guests, neighbours, and
+              the landscape — a slower, more thoughtful way of living, closely
+              tied to the hills and people of Musanze.
+            </p>
+            <Link
+              to="/location"
+              className="mt-10 inline-flex min-h-12 items-center justify-center bg-brand px-7 text-[11px] font-semibold uppercase tracking-[0.16em] text-forest transition hover:bg-clay-dark hover:text-cream"
+            >
+              Explore the neighbourhood
+            </Link>
+          </div>
         </div>
       </section>
 
