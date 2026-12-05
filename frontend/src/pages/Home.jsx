@@ -507,7 +507,7 @@ export default function Home() {
                       </Link>
                     </div>
 
-                    <div className="absolute bottom-6 right-6 flex items-center gap-3">
+                    <div className="absolute bottom-6 right-6 z-10 flex items-center gap-3">
                       <button
                         type="button"
                         onClick={() => moveSlide(-1)}
