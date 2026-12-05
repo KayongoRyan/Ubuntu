@@ -1,9 +1,8 @@
-import { ArrowUpRight, MapPin } from "lucide-react";
+import { ArrowUp, ArrowUpRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import Logo from "./Logo.jsx";
 
-const links = [
-  { label: "Home", to: "/" },
+const navigation = [
   { label: "The Residence", to: "/about" },
   { label: "Gallery", to: "/gallery" },
   { label: "Experience", to: "/experience" },
@@ -11,83 +10,134 @@ const links = [
   { label: "Book Now", to: "/stays" },
 ];
 
+const social = [
+  {
+    label: "Instagram",
+    href: "https://www.instagram.com/ubunturesidencerwanda",
+  },
+  { label: "Pinterest", href: "https://pin.it/6D4uTtIE6" },
+];
+
+const contact = [
+  { label: "Email us", href: "mailto:ubunturesidenceltd@gmail.com" },
+  { label: "Call us", href: "tel:+250783833360" },
+];
+
+const linkClass =
+  "group inline-flex w-fit items-center gap-[0.3em] font-sans text-[16px] font-semibold leading-[1.1] tracking-[-0.035em] text-forest transition-colors duration-300 hover:text-clay sm:text-[24px] lg:text-[32px]";
+
+function FooterColumn({ label, children }) {
+  return (
+    <div className="flex flex-col gap-6 sm:gap-8 lg:gap-12">
+      <p className="font-mono text-[10px] uppercase tracking-[-0.02em] text-pine/60 sm:text-[11px] lg:text-xs">
+        {label}
+      </p>
+      <div className="flex flex-col gap-1.5">{children}</div>
+    </div>
+  );
+}
+
+function ArrowIcon() {
+  return (
+    <ArrowUpRight
+      aria-hidden="true"
+      strokeWidth={2}
+      className="h-[0.45em] w-[0.45em] shrink-0 transition-transform duration-300 group-hover:-translate-y-[0.08em] group-hover:translate-x-[0.08em]"
+    />
+  );
+}
+
 export default function Footer() {
   return (
-    <footer className="border-t border-line bg-white text-pine">
-      <div className="container-page grid gap-10 py-10 sm:grid-cols-2 sm:py-12 lg:grid-cols-[1fr_1fr_1.2fr] lg:gap-16">
-        <div>
-          <Logo tone="dark" className="h-16 w-16" />
-          <p className="mt-4 flex items-center gap-2 text-sm text-pine/75">
-            <MapPin size={15} className="text-brand" />
-            Musanze, Rwanda.
-          </p>
-        </div>
-
-        <nav aria-label="Footer navigation">
-          <h2 className="text-xs font-bold uppercase tracking-[0.14em] text-forest">
-            Explore
-          </h2>
-          <ul className="mt-4 grid grid-cols-2 gap-x-5 gap-y-3">
-            {links.map(({ label, to }) => (
-              <li key={label}>
-                <Link
-                  to={to}
-                  className="text-sm text-pine/75 transition hover:text-brand"
-                >
+    <footer className="border-t border-line bg-cream text-pine">
+      <div className="container-page flex flex-col gap-16 py-12 lg:gap-[120px] lg:py-10">
+        <div className="grid grid-cols-3 gap-x-3 gap-y-10 sm:gap-x-4">
+          <nav aria-label="Footer navigation">
+            <FooterColumn label="Navigation">
+              {navigation.map(({ label, to }) => (
+                <Link key={label} to={to} className={linkClass}>
                   {label}
                 </Link>
-              </li>
-            ))}
-          </ul>
-        </nav>
+              ))}
+              <button
+                type="button"
+                onClick={() =>
+                  window.scrollTo({ top: 0, left: 0, behavior: "smooth" })
+                }
+                className={`${linkClass} text-left`}
+              >
+                Back to top
+                <ArrowUp
+                  aria-hidden="true"
+                  strokeWidth={2}
+                  className="h-[0.45em] w-[0.45em] shrink-0 transition-transform duration-300 group-hover:-translate-y-[0.08em]"
+                />
+              </button>
+            </FooterColumn>
+          </nav>
 
-        <div>
-          <h2 className="text-xs font-bold uppercase tracking-[0.14em] text-forest">
-            Contact
-          </h2>
-          <a
-            href="tel:+250783833360"
-            className="mt-4 block text-sm text-pine/75 transition hover:text-brand"
-          >
-            250783833360
-          </a>
-          <a
-            href="mailto:ubunturesidenceltd@gmail.com"
-            className="mt-2 block break-all text-sm text-pine/75 transition hover:text-brand"
-          >
-            ubunturesidenceltd@gmail.com
-          </a>
-          <div className="mt-4 flex flex-wrap gap-5">
-            {[
-              {
-                label: "Instagram",
-                href: "https://www.instagram.com/ubunturesidencerwanda",
-              },
-              { label: "Pinterest", href: "https://pin.it/6D4uTtIE6" },
-            ].map(({ label, href }) => (
+          <FooterColumn label="Social">
+            {social.map(({ label, href }) => (
               <a
                 key={label}
                 href={href}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-1 text-xs font-semibold text-brand transition hover:text-clay-dark"
+                className={linkClass}
               >
-                {label} <ArrowUpRight size={13} />
+                {label}
+                <ArrowIcon />
               </a>
             ))}
-          </div>
-        </div>
-      </div>
+          </FooterColumn>
 
-      <div className="border-t border-line">
-        <div className="container-page flex flex-col gap-3 py-5 text-[11px] text-pine/60 sm:flex-row sm:items-center sm:justify-between">
-          <p>© 2026 Ubuntu Residence Rwanda All rights reserved</p>
-          <Link
-            to="/admin/login"
-            className="w-fit transition hover:text-brand"
-          >
-            Staff login
-          </Link>
+          <FooterColumn label="Contact">
+            {contact.map(({ label, href }) => (
+              <a key={label} href={href} className={linkClass}>
+                {label}
+                <ArrowIcon />
+              </a>
+            ))}
+          </FooterColumn>
+        </div>
+
+        <div>
+          <div className="grid grid-cols-1 gap-2 font-mono text-[10px] uppercase tracking-[0.06em] text-pine/55 sm:grid-cols-3 sm:gap-4 sm:text-[11px] lg:text-xs">
+            <p>©2026 Ubuntu Residence</p>
+            <p className="sm:text-center">Musanze, Rwanda</p>
+            <Link
+              to="/admin/login"
+              className="w-fit transition-colors duration-300 hover:text-clay sm:ml-auto"
+            >
+              Staff login
+            </Link>
+          </div>
+
+          <div className="mt-4 mb-10 h-px bg-line" />
+
+          <div className="relative">
+            <div className="absolute bottom-0 left-0 z-10 hidden lg:block">
+              <Logo />
+            </div>
+            <Link
+              to="/"
+              aria-label="Ubuntu Residence home"
+              className="group flex w-full items-end justify-between gap-4 overflow-hidden lg:pl-[84px]"
+            >
+              <span
+                aria-hidden="true"
+                className="font-display text-[clamp(1.5rem,10.5vw,9.5rem)] leading-[0.8] tracking-[-0.04em] text-forest transition-colors duration-300 group-hover:text-clay"
+              >
+                Ubuntu
+              </span>
+              <span
+                aria-hidden="true"
+                className="font-display text-[clamp(1.5rem,10.5vw,9.5rem)] italic leading-[0.8] tracking-[-0.04em] text-forest transition-colors duration-300 group-hover:text-clay"
+              >
+                Residence
+              </span>
+            </Link>
+          </div>
         </div>
       </div>
     </footer>
