@@ -11,7 +11,6 @@ import {
 } from "lucide-react";
 import { Link } from "react-router-dom";
 import Reveal from "../components/Reveal.jsx";
-import SearchBar from "../components/SearchBar.jsx";
 import { useDocumentTitle } from "../lib/useDocumentTitle.js";
 
 const photos = [
@@ -130,32 +129,24 @@ const features = [
   },
 ];
 
-const destinationLinks = [
+const philosophies = [
   {
-    title: "Your Private Retreat",
-    image: "/images/ubuntu-residence/home-hero.jpg",
-    to: "/stays",
-    large: true,
+    title: "Design",
+    details: "Lived-in, not staged",
+    description:
+      "A chalet of quiet materials and carefully chosen details — comfort that feels found, not built.",
   },
   {
-    title: "Gorilla Trekking",
-    image: "/images/ubuntu-residence/photo-04.jpg",
-    to: "/experience",
+    title: "Warmth",
+    details: "Soft light, personal touch",
+    description:
+      "Fireplace, courtyard, and slow evenings turn a stay into a feeling of home.",
   },
   {
-    title: "Volcanoes National Park",
-    image: "/images/ubuntu-residence/photo-07.jpg",
-    to: "/experience",
-  },
-  {
-    title: "The Twin Lakes",
-    image: "/images/ubuntu-residence/photo-12.jpg",
-    to: "/location",
-  },
-  {
-    title: "Musanze, Rwanda",
-    image: "/images/ubuntu-residence/photo-08.jpg",
-    to: "/location",
+    title: "Landscape",
+    details: "The hills, always",
+    description:
+      "The residence is shaped by the hills of Musanze — stay, breathe, belong.",
   },
 ];
 
@@ -286,73 +277,63 @@ export default function Home() {
       </section>
 
       <section
-        aria-label="Check availability"
-        className="border-b border-line bg-cream py-8 sm:py-10"
+        className="relative isolate flex min-h-[78vh] items-center justify-center overflow-hidden bg-forest text-white"
+        aria-label="Boutique N°3 Living Room"
       >
-        <div className="container-page">
-          <div className="mx-auto max-w-[1100px]">
-            <SearchBar />
-          </div>
+        <img
+          src="/images/ubuntu-residence/photo-01.jpg"
+          alt=""
+          fetchPriority="high"
+          className="absolute inset-0 h-full w-full object-cover"
+        />
+        <div className="absolute inset-0 bg-black/55" />
+
+        <div className="relative z-10 flex w-full max-w-[1180px] flex-col items-center px-5 py-24 text-center sm:px-8">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-white/80">
+            Living room
+          </p>
+          <h2 className="mt-5 font-display text-[clamp(2.8rem,6vw,5.5rem)] font-normal leading-[0.95] tracking-[-0.01em] text-white">
+            The Living Room
+          </h2>
+          <p className="mt-6 max-w-[620px] text-[15px] leading-8 text-white/85 sm:text-base">
+            A quiet corner of the hills where comfort meets stillness — the room where the day slows down and the house exhales.
+          </p>
+          <Link to="/stays" className="btn btn-primary mt-10">
+            Book your stay
+          </Link>
         </div>
       </section>
 
-      <section className="bg-[#f5f2ef] py-16 sm:py-20 lg:py-24" aria-label="Explore Ubuntu">
-        <div className="mx-auto max-w-[1600px] px-5 sm:px-8">
-          <div className="grid gap-5">
-            <Link
-              to={destinationLinks[0].to}
-              className="group relative flex min-h-[320px] items-center justify-center overflow-hidden sm:min-h-[420px] lg:min-h-[620px]"
-            >
-              <img
-                src={destinationLinks[0].image}
-                alt=""
-                className="absolute inset-0 h-full w-full object-cover brightness-[0.62] transition duration-700 group-hover:scale-[1.02]"
-                loading="lazy"
-              />
-              <p className="relative z-10 px-6 py-10 text-center font-display text-[clamp(2.2rem,5vw,4.6rem)] italic leading-[1.05] text-white sm:py-14">
-                {destinationLinks[0].title}
-              </p>
-            </Link>
+      <section className="bg-[#f5f2ef] py-16 sm:py-20 lg:py-24" aria-label="Apartments">
+        <div className="container-page">
+          <Reveal className="mx-auto mb-10 max-w-2xl text-center">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-brand">
+              Apartments
+            </p>
+            <h2 className="mt-3 font-display text-3xl leading-tight text-forest sm:text-4xl">
+              Nine ways to stay
+            </h2>
+          </Reveal>
 
-            <div className="grid gap-5 md:grid-cols-2">
-              {destinationLinks.slice(1, 3).map((item) => (
-                <Link
-                  key={item.title}
-                  to={item.to}
-                  className="group relative flex min-h-[280px] items-center justify-center overflow-hidden sm:min-h-[380px] lg:min-h-[560px]"
-                >
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {rooms.map((room, index) => (
+              <Reveal key={room.name} delay={index * 65}>
+                <article className="group relative flex min-h-[260px] items-center justify-center overflow-hidden border border-line bg-white">
                   <img
-                    src={item.image}
-                    alt=""
-                    className="absolute inset-0 h-full w-full object-cover brightness-[0.62] transition duration-700 group-hover:scale-[1.02]"
+                    src={room.image}
+                    alt={room.imageAlt}
+                    className="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-[1.03]"
                     loading="lazy"
                   />
-                  <p className="relative z-10 px-6 py-10 text-center font-display text-[clamp(2rem,4.2vw,4rem)] italic leading-[1.08] text-white sm:py-12">
-                    {item.title}
+                  <p className="relative z-10 px-6 py-10 text-center font-display text-[clamp(1.8rem,3vw,2.6rem)] italic leading-[1.05] text-white">
+                    {room.name}
                   </p>
-                </Link>
-              ))}
-            </div>
-
-            <div className="grid gap-5 md:grid-cols-2">
-              {destinationLinks.slice(3).map((item) => (
-                <Link
-                  key={item.title}
-                  to={item.to}
-                  className="group relative flex min-h-[280px] items-center justify-center overflow-hidden sm:min-h-[380px] lg:min-h-[560px]"
-                >
-                  <img
-                    src={item.image}
-                    alt=""
-                    className="absolute inset-0 h-full w-full object-cover brightness-[0.62] transition duration-700 group-hover:scale-[1.02]"
-                    loading="lazy"
-                  />
-                  <p className="relative z-10 px-6 py-10 text-center font-display text-[clamp(2rem,4.2vw,4rem)] italic leading-[1.08] text-white sm:py-12">
-                    {item.title}
+                  <p className="absolute bottom-4 right-4 rounded-full bg-white/90 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-forest">
+                    {room.guests}
                   </p>
-                </Link>
-              ))}
-            </div>
+                </article>
+              </Reveal>
+            ))}
           </div>
         </div>
       </section>
@@ -360,32 +341,48 @@ export default function Home() {
       <section className="container-page py-16 sm:py-20 lg:py-24">
         <Reveal className="mx-auto max-w-[880px] text-center">
           <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-brand">
-            Welcome to Ubuntu Residence
+            Hi, I&apos;m the host
           </p>
-          <p className="mt-5 font-display text-[clamp(1.7rem,3.8vw,3rem)] leading-[1.35] text-forest">
-            &ldquo;Our home is your home. Feel free, feel at peace, and truly
-            feel at home.&rdquo;
+          <blockquote className="mt-5 font-display text-[clamp(1.7rem,3.8vw,3rem)] leading-[1.35] text-forest">
+            &ldquo;I believe a temporary home deserves just as much care as your
+            own home.&rdquo;
+          </blockquote>
+          <p className="mx-auto mt-5 max-w-[620px] text-[15px] leading-8 text-pine/75 sm:text-base">
+            Every stay at Ubuntu Residence is hosted slowly and personally — before,
+            during, and after your visit, as if it were our own home.
           </p>
+          <Link to="/stays" className="btn btn-primary mt-8">
+            Book your stay
+          </Link>
         </Reveal>
-        <div className="mt-14 grid grid-cols-2 border-y border-line sm:grid-cols-4">
-          {[
-            ["8", "Guests"],
-            ["4", "Bedrooms"],
-            ["4", "King beds"],
-            ["7", "Bathrooms"],
-          ].map(([value, label]) => (
-            <div
-              key={label}
-              className="border-b border-r border-line px-5 py-6 last:border-r-0 odd:border-r sm:border-b-0 sm:py-8"
-            >
-              <p className="font-display text-3xl text-forest sm:text-4xl">
-                {value}
-              </p>
-              <p className="mt-2 text-[10px] font-semibold uppercase tracking-[0.14em] text-pine/60">
-                {label}
-              </p>
-            </div>
-          ))}
+      </section>
+
+      <section className="py-16 sm:py-20 lg:py-24">
+        <div className="container-page">
+          <Reveal className="mx-auto mb-10 max-w-2xl text-center">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-brand">
+              The philosophy
+            </p>
+            <h2 className="mt-3 font-display text-3xl leading-tight text-forest sm:text-4xl">
+              Designed to be lived in
+            </h2>
+          </Reveal>
+
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {philosophies.map(({ title, details, description }, index) => (
+              <Reveal key={title} delay={index * 65}>
+                <article className="h-full border border-line bg-white p-6 text-center sm:p-7">
+                  <h3 className="font-display text-xl text-forest">{title}</h3>
+                  <p className="mt-2 text-[10px] font-semibold uppercase tracking-[0.12em] text-teal">
+                    {details}
+                  </p>
+                  <p className="mt-4 text-sm leading-6 text-pine/75">
+                    {description}
+                  </p>
+                </article>
+              </Reveal>
+            ))}
+          </div>
         </div>
       </section>
 
